@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: LGPL-2.1-only or LGPL-3.0-only or LicenseRef-KDE-Accepted-LGPL
 
 import QtQuick
-import QtQuick.Controls as QQC2
+import QtQuick.Controls as Controls
 import QtQuick.Layouts
 import Qt.labs.platform
 import org.kde.ki18n
@@ -92,7 +92,7 @@ Kirigami.ApplicationWindow {
         contentItem: ColumnLayout {
             spacing: 0
 
-            QQC2.ToolBar {
+            Controls.ToolBar {
                 Layout.fillWidth: true
                 Layout.preferredHeight: root.pageStack.globalToolBar.preferredHeight
 
@@ -101,36 +101,36 @@ Kirigami.ApplicationWindow {
                 topPadding: Kirigami.Units.smallSpacing
                 bottomPadding: Kirigami.Units.smallSpacing
 
-                contentItem: Kirigami.SearchField {
-                    TapHandler {
-                        onTapped: {
-                            searchDialog.open();
-                        }
-                        acceptedButtons: Qt.RightButton | Qt.LeftButton
-                    }
-                    Keys.onPressed: (event) => {
-                        if (event.key !== Qt.Key_Tab || event.key !== Qt.Key_Backtab) {
-                            searchDialog.open();
-                            searchDialog.text = text;
-                        }
-                    }
-                    Keys.priority: Keys.AfterItem
-                }
+                contentItem: Controls.SearchField {
+                    id: librarySearch
 
-                Kirigami.SearchDialog {
-                    id: searchDialog
+                    Accessible.name: KI18n.i18nc("@info:accessibility", "Search library")
+                    textRole: "title"
 
-                    parent: QQC2.Overlay.overlay
-
-                    onTextChanged: {
-                        searchFilterProxyModel.setFilterFixedString(text)
-                    }
-
-                    model: KItemModels.KSortFilterProxyModel {
+                    suggestionModel: KItemModels.KSortFilterProxyModel {
                         id: searchFilterProxyModel
                         sourceModel: root.bookListModel
                         filterRole: CategoryEntriesModel.TitleRole
                         filterCaseSensitivity: Qt.CaseInsensitive
+                    }
+
+                    onTextEdited: searchFilterProxyModel.setFilterFixedString(text)
+                    onClearButtonPressed: searchFilterProxyModel.setFilterFixedString("")
+                    onActivated: index => {
+                        const entry = searchFilterProxyModel.data(searchFilterProxyModel.index(index, 0), CategoryEntriesModel.EntryRole);
+                        if (!entry?.filename) {
+                            return;
+                        }
+
+                        text = "";
+                        searchFilterProxyModel.setFilterFixedString("");
+                        Navigation.openBook(entry.filename, entry.locations, entry.currentLocation, entry);
+                    }
+
+                    Shortcut {
+                        sequence: StandardKey.Find
+                        enabled: librarySearch.visible
+                        onActivated: librarySearch.forceActiveFocus()
                     }
 
                     delegate: Delegates.RoundedItemDelegate {
@@ -139,25 +139,18 @@ Kirigami.ApplicationWindow {
                         required property int index
                         required property string title
                         required property string author
-                        required property string filename
-                        required property string locations
-                        required property string currentLocation
-                        required property var entry
 
-                        highlighted: activeFocus
-
-                        onClicked: {
-                            Navigation.openBook(filename, locations, currentLocation, entry);
-                            searchDialog.close();
-                        }
+                        width: ListView.view?.width ?? implicitWidth
+                        highlighted: librarySearch.highlightedIndex === index
+                        hoverEnabled: librarySearch.hoverEnabled
 
                         contentItem: ColumnLayout {
-                            QQC2.Label {
+                            Controls.Label {
                                 Layout.fillWidth: true
                                 text: searchDelegate.title
                                 wrapMode: Text.WordWrap
                             }
-                            QQC2.Label {
+                            Controls.Label {
                                 Layout.fillWidth: true
                                 text: searchDelegate.author
                                 wrapMode: Text.WordWrap
@@ -165,16 +158,14 @@ Kirigami.ApplicationWindow {
                             }
                         }
                     }
-
-                    emptyText: KI18n.i18n("No search results")
                 }
             }
 
-            QQC2.ButtonGroup {
+            Controls.ButtonGroup {
                 id: placeGroup
             }
 
-            QQC2.ScrollView {
+            Controls.ScrollView {
                 id: scrollView
 
                 Layout.fillHeight: true
@@ -205,20 +196,20 @@ Kirigami.ApplicationWindow {
                         text: KI18n.i18nc("Switch to the listing page showing the most recently read books", "Home");
                         icon.name: "go-home";
                         checked: true
-                        QQC2.ButtonGroup.group: placeGroup
+                        Controls.ButtonGroup.group: placeGroup
                         onTriggered: Navigation.openLibrary(KI18n.i18n("Home"), bookListModel, true)
                     }
                     PlaceItem {
                         text: KI18n.i18nc("Switch to the listing page showing the most recently discovered books", "Recently Added Books");
                         icon.name: "appointment-new";
-                        QQC2.ButtonGroup.group: placeGroup
+                        Controls.ButtonGroup.group: placeGroup
                         onTriggered: Navigation.openLibrary(text, bookListModel.newlyAddedCategoryModel, true)
                     }
                     PlaceItem {
                         text: KI18n.i18nc("Open a book from somewhere on disk (uses the open dialog, or a drilldown on touch devices)", "Open Other...");
                         icon.name: "document-open";
                         action: addBookAction
-                        QQC2.ButtonGroup.group: null
+                        Controls.ButtonGroup.group: null
                         checkable: false
                     }
 
@@ -226,7 +217,7 @@ Kirigami.ApplicationWindow {
                         text: KI18n.i18nc("Open the settings page", "Settings");
                         icon.name: "configure"
                         onClicked: Navigation.openSettings()
-                        QQC2.ButtonGroup.group: placeGroup
+                        Controls.ButtonGroup.group: placeGroup
                         checkable: false
                         Layout.bottomMargin: Kirigami.Units.smallSpacing / 2
                     }
@@ -238,25 +229,25 @@ Kirigami.ApplicationWindow {
                         text: KI18n.i18nc("Switch to the listing page showing items grouped by author", "Author");
                         icon.name: "actor";
                         onTriggered: Navigation.openLibrary(text, bookListModel.authorCategoryModel, true)
-                        QQC2.ButtonGroup.group: placeGroup
+                        Controls.ButtonGroup.group: placeGroup
                     }
                     PlaceItem {
                         text: KI18n.i18nc("Switch to the listing page showing items grouped by series", "Series");
                         icon.name: "edit-group";
                         onTriggered: Navigation.openLibrary(KI18n.i18nc("Title of the page with books grouped by what series they are in", "Group by Series"), bookListModel.seriesCategoryModel, true)
-                        QQC2.ButtonGroup.group: placeGroup
+                        Controls.ButtonGroup.group: placeGroup
                     }
                     PlaceItem {
                         text: KI18n.i18nc("Switch to the listing page showing items grouped by publisher", "Publisher");
                         icon.name: "view-media-publisher";
                         onTriggered: Navigation.openLibrary(text, bookListModel.publisherCategoryModel, true)
-                        QQC2.ButtonGroup.group: placeGroup
+                        Controls.ButtonGroup.group: placeGroup
                     }
                     PlaceItem {
                         text: KI18n.i18nc("Switch to the listing page showing items grouped by genres", "Keywords");
                         icon.name: "tag";
                         onTriggered: Navigation.openLibrary(KI18n.i18nc("Title of the page with books grouped by genres", "Group by Genres"), bookListModel.keywordCategoryModel, true)
-                        QQC2.ButtonGroup.group: placeGroup
+                        Controls.ButtonGroup.group: placeGroup
                     }
                 }
             }
@@ -344,7 +335,7 @@ Kirigami.ApplicationWindow {
         text: KI18n.i18nc("@action:button", "Add Books…")
         icon.name: "list-add"
         onTriggered: {
-            const fileDialog = openFileDialog.createObject(QQC2.ApplicationWindow.overlay)
+            const fileDialog = openFileDialog.createObject(Controls.ApplicationWindow.overlay)
             fileDialog.accepted.connect(() => {
                 const files = fileDialog.files;
                 if (!files || files.length === 0) {
