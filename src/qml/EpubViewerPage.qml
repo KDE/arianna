@@ -137,6 +137,8 @@ Kirigami.Page {
             onTriggered: {
                 applicationWindow().pageStack.pushDialogLayer(Qt.resolvedUrl("./BookDetailsPage.qml"), {
                     metadata: root.entry,
+                    readerMetadata: backend.metadata,
+                    fallbackTitle: (root.filename || root.url).split('/').pop(),
                 })
             }
         }
