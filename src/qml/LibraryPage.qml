@@ -66,7 +66,7 @@ Kirigami.ScrollablePage {
             iconName: if (categoryEntriesModel !== '') {
                 return thumbnail;
             } else if (thumbnail === '') {
-                return 'application-epub+zip';
+                return bookDelegate.filename.toLowerCase().endsWith('.pdf') ? 'application-pdf' : 'application-epub+zip';
             } else {
                 return '';
             }

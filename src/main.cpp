@@ -56,8 +56,8 @@ int main(int argc, char *argv[])
     KLocalization::setupLocalizedContext(&engine);
 
     QCommandLineParser parser;
-    parser.setApplicationDescription(i18n("Epub reader"));
-    parser.addPositionalArgument(QStringLiteral("file"), i18n("Epub file to open"));
+    parser.setApplicationDescription(i18n("E-book reader"));
+    parser.addPositionalArgument(QStringLiteral("file"), i18n("Book file to open"));
 
     about.setupCommandLine(&parser);
     parser.process(app);

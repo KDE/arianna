@@ -208,7 +208,7 @@ Kirigami.Page {
             id: root
             parentWindow: applicationWindow()
             title: KI18n.i18n("Please choose a file")
-            nameFilters: [KI18n.i18nc("Name filter for EPUB files", "eBook files (*.epub *.cb* *.fb2 *.fb2zip)")]
+            nameFilters: [KI18n.i18nc("@item:inlistbox File format filter", "eBook files (%1)", Navigation.bookFilePatterns.join(" "))]
         }
     }
 
@@ -472,6 +472,7 @@ Kirigami.Page {
                 break;
             case 'book-error':
                 console.error('Book error', action.payload);
+                applicationWindow().showPassiveNotification(KI18n.i18nc("@info", "Could not open this book."));
                 break;
             case 'selection':
                 backend.selection = action.payload;

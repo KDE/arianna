@@ -2,10 +2,11 @@
 // SPDX-License-Identifier: LGPL-2.0-or-later
 
 #include "bookserver.h"
+#include "bookformats.h"
 
 using namespace Qt::StringLiterals;
 
-#include <QFileInfo>
+#include <QDir>
 #include <QTcpServer>
 
 BookServer::BookServer(const QString &token)
@@ -14,17 +15,12 @@ BookServer::BookServer(const QString &token)
         if (request.query().queryItemValue(u"token"_s) != token) {
             return QHttpServerResponse{QHttpServerResponder::StatusCode::Unauthorized};
         }
-        // + is an standing for %20
-        // fromPercentEncoded doesn't handle it but it needs to come first
-        // otherwise we end up with %2B -> + -> ' ' which won't be the correct path
-        const QByteArray spaceReplaced = request.query().queryItemValue(u"url"_s).toUtf8().replace('+', ' ');
-        const auto fileName = QUrl::fromPercentEncoding(spaceReplaced);
-        const auto suffix = QFileInfo(fileName).suffix();
-        if (!fileName.startsWith(u"file:///"_s)
-            || (suffix.compare(u"epub"_s, Qt::CaseInsensitive) != 0 && suffix.compare(u"pdf"_s, Qt::CaseInsensitive) != 0)) {
+        const auto bookUrl = request.query().queryItemValue(u"url"_s, QUrl::FullyDecoded);
+        const auto fileName = QUrl(bookUrl, QUrl::StrictMode).toLocalFile();
+        if (!bookUrl.startsWith("file:///"_L1) || !QDir::isAbsolutePath(fileName) || !BookFormats::supportsFileName(fileName)) {
             return QHttpServerResponse{QHttpServerResponder::StatusCode::Unauthorized};
         }
-        return QHttpServerResponse::fromFile(fileName.mid(7));
+        return QHttpServerResponse::fromFile(fileName);
     });
 
 #if QT_VERSION >= QT_VERSION_CHECK(6, 8, 0)

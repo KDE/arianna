@@ -10,6 +10,7 @@
 
 #include <QDateTime>
 #include <QDebug>
+#include <QDir>
 #include <QFileInfo>
 #include <QList>
 #include <QMimeDatabase>
@@ -117,15 +118,8 @@ void BalooContentLister::queryResult(const ContentQuery *query, const QString &l
     // Like the one above, this is also not nice: apparently Baloo can return results to
     // files that no longer exist on the file system. So we have to check manually whether
     // the results provided are actually sensible results...
-    if (!QFileInfo::exists(file)) {
+    if (!QFileInfo(file).isFile() || !query->matchesFile(file, d->mimeDatabase)) {
         return;
-    }
-
-    // It would be nice if Baloo could do mime type filtering on its own...
-    if (!query->mimeTypes().isEmpty()) {
-        const auto &mimeType = d->mimeDatabase.mimeTypeForFile(file).name();
-        if (!query->mimeTypes().contains(mimeType))
-            return;
     }
 
     auto metadata = metaDataForFile(file);
@@ -148,6 +142,9 @@ Baloo::QueryRunnable *BalooContentLister::Private::createQuery(ContentQuery *con
     auto balooQuery = Baloo::Query{};
 
     switch (contentQuery->type()) {
+    case ContentQuery::Books:
+        balooQuery.setIncludeFolder(location.isEmpty() ? QDir::homePath() : QDir(location).absolutePath());
+        break;
     case ContentQuery::Audio:
         balooQuery.setType(QStringLiteral("Audio"));
         break;
@@ -166,7 +163,9 @@ Baloo::QueryRunnable *BalooContentLister::Private::createQuery(ContentQuery *con
         break;
     }
 
-    balooQuery.setSearchString(QStringLiteral("epub"));
+    if (contentQuery->type() != ContentQuery::Books) {
+        balooQuery.setSearchString(QStringLiteral("epub"));
+    }
 
     auto runnable = new Baloo::QueryRunnable{balooQuery};
     connect(runnable, &Baloo::QueryRunnable::queryResult, q, [this, contentQuery, location](QRunnable *, const QString &file) {

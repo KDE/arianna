@@ -88,6 +88,7 @@ target_sources(arianna_static PRIVATE
     format.h
     bookdatabase.cpp
     bookdatabase.h
+    bookformats.h
     bookserver.cpp
     bookserver.h
     categoryentriesmodel.cpp

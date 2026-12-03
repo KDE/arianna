@@ -5,6 +5,7 @@
 
 #include <QObject>
 #include <QString>
+#include <QStringList>
 #include <qqmlintegration.h>
 
 #include "categoryentriesmodel.h"
@@ -16,11 +17,14 @@ class Navigation : public QObject
     QML_ELEMENT
 
     Q_PROPERTY(QString bookServerToken READ bookServerToken CONSTANT)
+    Q_PROPERTY(QStringList bookFilePatterns READ bookFilePatterns CONSTANT)
 
 public:
     explicit Navigation(QObject *parent = nullptr);
 
     QString bookServerToken() const;
+    QStringList bookFilePatterns() const;
+    Q_INVOKABLE QString bookUrl(const QString &fileName) const;
 
 Q_SIGNALS:
     void openBook(const QString &fileName, const QString &locations, const QString &currentLocation, const BookEntry &entry);

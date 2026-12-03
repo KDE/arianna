@@ -18,14 +18,14 @@ const isPDF = async file => {
 }
 
 const isCBZ = ({ name, type }) =>
-    type === 'application/vnd.comicbook+zip' || name.endsWith('.cbz')
+    type === 'application/vnd.comicbook+zip' || /\.cbz$/i.test(name)
 
 const isFB2 = ({ name, type }) =>
-    type === 'application/x-fictionbook+xml' || name.endsWith('.fb2')
+    type === 'application/x-fictionbook+xml' || /\.fb2$/i.test(name)
 
 const isFBZ = ({ name, type }) =>
     type === 'application/x-zip-compressed-fb2'
-    || name.endsWith('.fb2.zip') || name.endsWith('.fbz')
+    || /\.(?:fb2\.zip|fbz|fb2zip)$/i.test(name)
 
 const makeZipLoader = async file => {
     const { configure, ZipReader, BlobReader, TextWriter, BlobWriter } =
@@ -94,7 +94,7 @@ export const makeBook = async file => {
         else if (isFBZ(file)) {
             const { makeFB2 } = await import('./fb2.js')
             const { entries } = loader
-            const entry = entries.find(entry => entry.filename.endsWith('.fb2'))
+            const entry = entries.find(entry => /\.fb2$/i.test(entry.filename))
             const blob = await loader.loadBlob((entry ?? entries[0]).filename)
             book = await makeFB2(blob)
         }
