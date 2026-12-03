@@ -10,6 +10,7 @@
 #include <QDir>
 #include <QFileInfo>
 #include <QImage>
+#include <QSaveFile>
 #include <QStandardPaths>
 #include <QUuid>
 
@@ -144,12 +145,11 @@ QVariant CategoryEntriesModel::data(const QModelIndex &index, int role) const
                 return entry.thumbnail;
             }
 
-            QFile file(entry.thumbnail);
             EPubContainer epub(nullptr);
-            epub.openFile(entry.filename);
-            auto image = epub.image(epub.metadata(QStringLiteral("cover")).join(QChar()));
-            entry.saveCover(image, entry.thumbnail);
-            return entry.thumbnail;
+            if (!epub.openFile(entry.filename)) {
+                return {};
+            }
+            return entry.saveCover(epub.coverImage(), entry.thumbnail);
         }
         case DescriptionRole:
             return entry.description;
@@ -435,16 +435,12 @@ QString BookEntry::saveCover(const QImage &image, const QString &path) const
         fileName = path;
     }
 
-    QDir dir(cacheLocation);
-    if (!dir.exists(QStringLiteral("covers"))) {
-        dir.mkdir(QStringLiteral("covers"));
-    }
-    if (!image.save(fileName)) {
+    QSaveFile file(fileName);
+    if (!QDir().mkpath(QFileInfo(fileName).absolutePath()) || !file.open(QIODevice::WriteOnly) || !image.save(&file, "JPEG") || !file.commit()) {
         qCWarning(ARIANNA_LOG) << "Error saving image" << fileName;
         return {};
-    } else {
-        qCDebug(ARIANNA_LOG) << "saving cover to" << fileName;
     }
+    qCDebug(ARIANNA_LOG) << "saved cover to" << fileName;
     return fileName;
 }
 

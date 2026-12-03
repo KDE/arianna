@@ -62,7 +62,7 @@ Kirigami.ScrollablePage {
             width: Kirigami.Settings.isMobile ? contentDirectoryView.cellWidth : 170
             height: contentDirectoryView.cellHeight
 
-            imageUrl: categoryEntriesModel === '' ? ('file://' + thumbnail) : ''
+            imageUrl: categoryEntriesModel === '' && thumbnail ? 'file://' + thumbnail : ''
             iconName: if (categoryEntriesModel !== '') {
                 return thumbnail;
             } else if (thumbnail === '') {
