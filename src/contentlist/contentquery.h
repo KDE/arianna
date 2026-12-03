@@ -8,6 +8,8 @@
 #include <QObject>
 #include <qqmlintegration.h>
 
+class QMimeDatabase;
+
 /**
  * Encapsulates searching parameters for files on the file system.
  */
@@ -43,6 +45,7 @@ public:
         Images, ///< Only search for images.
         Comics, ///< Only search for comic books.
         Epub, ///< Only search for epub document.
+        Books, ///< Search for supported books and comics, excluding PDFs.
     };
     Q_ENUM(Type)
 
@@ -74,6 +77,7 @@ public:
      * Get the mimeTypes property.
      */
     QStringList mimeTypes() const;
+    bool matchesFile(const QString &filePath, const QMimeDatabase &mimeDatabase) const;
 
 public Q_SLOTS:
     /**

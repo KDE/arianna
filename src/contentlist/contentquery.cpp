@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: LGPL-2.1-only or LGPL-3.0-only or LicenseRef-KDE-Accepted-LGPL
 
 #include "contentquery.h"
+#include "bookformats.h"
 
 #include <QMimeDatabase>
 #include <QtGui/QImageReader>
@@ -49,6 +50,16 @@ QStringList ContentQuery::mimeTypes() const
         return d->mimeTypes;
 
     return d->mimeTypesForType(d->type);
+}
+
+bool ContentQuery::matchesFile(const QString &filePath, const QMimeDatabase &mimeDatabase) const
+{
+    if (type() == Books && !BookFormats::supportsDiscovery(filePath)) {
+        return false;
+    }
+
+    const auto types = mimeTypes();
+    return types.isEmpty() || types.contains(mimeDatabase.mimeTypeForFile(filePath).name());
 }
 
 void ContentQuery::setType(ContentQuery::Type type)
@@ -192,7 +203,8 @@ QStringList ContentQuery::Private::mimeTypesForType(ContentQuery::Type type)
         return contentQueryComics();
     case ContentQuery::Type::Epub:
         return contentQueryEpub();
-    case ContentQuery::Type::Any: /* do nothing */
+    case ContentQuery::Type::Books:
+    case ContentQuery::Type::Any:
         return {};
     }
     return {};

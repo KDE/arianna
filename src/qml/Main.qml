@@ -47,7 +47,7 @@ Kirigami.ApplicationWindow {
             onSearchCompleted: root.isLoading = false
 
             ContentQuery {
-                type: ContentQuery.Epub
+                type: ContentQuery.Books
                 locations: Config.bookLocations
             }
         }
@@ -275,7 +275,7 @@ Kirigami.ApplicationWindow {
                 filename: filename,
                 entry: entry,
                 // url change is a loading trigger so put this last
-                url: 'file://' + filename
+                url: Navigation.bookUrl(filename)
             });
 
             epubViewer.relocated.connect((newLocation, newProgress) => {
@@ -354,7 +354,9 @@ Kirigami.ApplicationWindow {
             id: root
             parentWindow: applicationWindow()
             title: KI18n.i18n("Please choose files")
-            nameFilters: [KI18n.i18nc("Name filter for EPUB files", "eBook files (*.epub *.cb* *.fb2 *.fb2zip)")]
+            // Keep the existing translation and substitute the supported file patterns.
+            nameFilters: [KI18n.i18nc("Name filter for EPUB files", "eBook files (*.epub *.cb* *.fb2 *.fb2zip)")
+                .replace(/\([^()]*\)\s*$/, "(" + Navigation.bookFilePatterns.join(" ") + ")")]
             fileMode: FileDialog.OpenFiles // Changed to support multiple files
         }
     }

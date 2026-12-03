@@ -180,7 +180,9 @@ Kirigami.Page {
             id: root
             parentWindow: applicationWindow()
             title: KI18n.i18n("Please choose a file")
-            nameFilters: [KI18n.i18nc("Name filter for EPUB files", "eBook files (*.epub *.cb* *.fb2 *.fb2zip)")]
+            // Keep the existing translation and substitute the supported file patterns.
+            nameFilters: [KI18n.i18nc("Name filter for EPUB files", "eBook files (*.epub *.cb* *.fb2 *.fb2zip)")
+                .replace(/\([^()]*\)\s*$/, "(" + Navigation.bookFilePatterns.join(" ") + ")")]
         }
     }
 

@@ -39,14 +39,8 @@ public:
             while (it.hasNext()) {
                 auto filePath = it.next();
 
-                if (it.fileInfo().isDir())
+                if (!it.fileInfo().isFile() || !m_query->matchesFile(filePath, mimeDb)) {
                     continue;
-
-                if (!m_query->mimeTypes().isEmpty()) {
-                    QString mimeType = mimeDb.mimeTypeForName(filePath).name();
-                    if (!m_query->mimeTypes().contains(mimeType)) {
-                        continue;
-                    }
                 }
 
                 auto metadata = ContentListerBase::metaDataForFile(filePath);
