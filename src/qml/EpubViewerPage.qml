@@ -50,6 +50,8 @@ Kirigami.Page {
     function reloadBook(): void {
         backend.canGoBack = false;
         backend.canGoForward = false;
+        backend.canSearch = false;
+        searchResultModel.reset();
         if (!root.url || view.loading) {
             return;
         }
@@ -71,17 +73,23 @@ Kirigami.Page {
     Kirigami.SearchDialog {
         id: searchDialog
 
-        onAccepted: if (text === '') {
-            view.runJavaScript(`find.clearHighlight()`)
-            searchResultModel.clear();
-        } else {
-            searchResultModel.search(text);
-            searchResultModel.loading = true;
+        onOpened: text = searchResultModel.query
+        onAccepted: searchResultModel.search(text)
+        onTextChanged: {
+            if (!text && searchResultModel.query) {
+                Qt.callLater(() => {
+                    if (searchDialog.opened && !searchDialog.text && searchResultModel.query) {
+                        searchResultModel.search("");
+                    }
+                });
+            }
         }
 
         emptyText: if (searchResultModel.loading) {
-            return KI18n.i18n("Loading");
-        } else if (count === 0 && searchDialog.text.length > 2) {
+            return KI18n.i18n("Searching…");
+        } else if (searchResultModel.failed) {
+            return KI18n.i18n("Could not search this book");
+        } else if (searchResultModel.query) {
             return KI18n.i18n("No search results");
         } else {
             return '';
@@ -92,12 +100,12 @@ Kirigami.Page {
         delegate: Delegates.RoundedItemDelegate {
             id: searchDelegate
 
-            required property string sectionMarkup
+            required property string section
             required property string markup
             required property string cfi
 
             onClicked: {
-                view.runJavaScript(`reader.view.goTo('${cfi}')`)
+                view.goTo(searchDelegate.cfi);
                 searchDialog.close();
             }
 
@@ -106,13 +114,15 @@ Kirigami.Page {
 
                 QQC2.Label {
                     Layout.fillWidth: true
-                    text: searchDelegate.sectionMarkup
+                    text: searchDelegate.section
+                    textFormat: Text.PlainText
                     wrapMode: Text.WordWrap
                     font: Kirigami.Theme.smallFont
                 }
                 QQC2.Label {
                     Layout.fillWidth: true
                     text: searchDelegate.markup
+                    textFormat: Text.StyledText
                     wrapMode: Text.WordWrap
                 }
             }
@@ -120,6 +130,7 @@ Kirigami.Page {
 
         Shortcut {
             sequence: "Ctrl+F"
+            enabled: backend.canSearch
             onActivated: searchDialog.open()
         }
     }
@@ -143,6 +154,7 @@ Kirigami.Page {
             text: KI18n.i18nc("@action:intoolbar", "Search")
             displayHint: Kirigami.DisplayHint.IconOnly
             icon.name: "system-search-symbolic"
+            enabled: backend.canSearch
             onTriggered: searchDialog.open();
         },
         Kirigami.Action {
@@ -163,8 +175,8 @@ Kirigami.Page {
     SearchModel {
         id: searchResultModel
 
-        onSearchTriggered: (text) => {
-            view.runJavaScript(`reader.search('${text}')`)
+        onSearchTriggered: (query, requestId) => {
+            view.runJavaScript(`globalThis.reader?.search(${JSON.stringify(query)}, ${requestId})`);
         }
     }
 
@@ -232,7 +244,7 @@ Kirigami.Page {
         }
 
         function goTo(cfi) {
-            view.runJavaScript('reader.view.goTo("' + cfi + '")');
+            view.runJavaScript(`reader.view.goTo(${JSON.stringify(cfi)})`);
         }
 
         QQC2.Menu {
@@ -255,7 +267,11 @@ Kirigami.Page {
             QQC2.MenuItem {
                 text: KI18n.i18n("Find")
                 icon.name: 'search'
-                onClicked: view.runJavaScript(`find.find(${JSON.stringify(backend.selection.text)}, true, true)`);
+                enabled: backend.canSearch
+                onClicked: {
+                    searchResultModel.search(backend.selection.text);
+                    searchDialog.open();
+                }
             }
 
             QQC2.MenuItem {
@@ -397,6 +413,7 @@ Kirigami.Page {
         property bool locationsReady: false
         property bool canGoBack: false
         property bool canGoForward: false
+        property bool canSearch: false
         property var metadata: null
         property var top: ({})
         property string file: root.url
@@ -434,8 +451,7 @@ Kirigami.Page {
                 view.runJavaScript(`init({'uiText': ${JSON.stringify(uiText)}})`)
                 break;
             case 'book-ready':
-                searchResultModel.clear();
-                searchResultModel.loading = false;
+                backend.canSearch = action.payload.canSearch;
 
                 const { book } = action.payload;
                 if (book && book.toc) {
@@ -485,7 +501,10 @@ Kirigami.Page {
                 backend.canGoForward = action.payload.canGoForward;
                 break;
             case 'find-results':
-                searchResultModel.resultFound(action.payload.q, action.payload.results);
+                searchResultModel.appendResults(action.payload);
+                break;
+            case 'find-finished':
+                searchResultModel.finish(action.payload.requestId, action.payload.failed);
                 break;
             case 'external-link':
                 Qt.openUrlExternally(action.payload.href)

@@ -4,8 +4,6 @@
 import './foliate-js/view.js'
 import { FootnoteHandler } from './foliate-js/footnotes.js'
 import { toPangoMarkup } from './markup.js'
-import { searchMatcher } from './foliate-js/search.js'
-import { textWalker } from './foliate-js/text-walker.js'
 
 let backend;
 window.onload = () => {
@@ -145,7 +143,8 @@ const open = async (url, initCfi) => {
     const reader = new Reader(book, initCfi)
     globalThis.reader = reader
     await reader.init()
-    dispatch({ type: 'book-ready', payload: { book, reader } })
+    const canSearch = book.sections.some(section => typeof section.createDocument === 'function')
+    dispatch({ type: 'book-ready', payload: { book, reader, canSearch } })
 }
 
 globalThis.openSync = function (url, initCfi) {
@@ -349,6 +348,8 @@ class Reader {
     #cursorAutohider = new CursorAutohider(
         document.documentElement, () => this.autohideCursor)
     #footnoteHandler = new FootnoteHandler()
+    #searchTask = Promise.resolve()
+    #searchRequest
     style = {
         spacing: 1.4,
         justify: true,
@@ -582,53 +583,36 @@ class Reader {
         }
     }
 
-    createTocMap() {
-        const map = new Map();
-        const processTocItem = (item) => {
-            // console.log(`Label: ${item.label}, Href: ${item.href}`);
-            const { index } = this.book.resolveHref(item.href);
-            if (index !== undefined) {
-                map.set(index, item.label);
+    search(query, requestId) {
+        this.#searchRequest = requestId
+        // Search and clearSearch share the viewer's highlight state.
+        this.#searchTask = this.#searchTask.then(async () => {
+            if (requestId !== this.#searchRequest) return
+            if (!query) {
+                this.view.clearSearch()
+                return
             }
-            // nested chapters/sections
-            if (item.subitems) {
-                item.subitems.forEach(processTocItem);
+
+            try {
+                for await (const result of this.view.search({ query, defaultLocale: this.view.language?.canonical })) {
+                    if (requestId !== this.#searchRequest) return
+                    if (result.subitems) {
+                        dispatch({ type: 'find-results', payload: { requestId, ...result } })
+                    } else if (result.progress !== undefined) {
+                        // Allow the browser to process new search requests between sections.
+                        await new Promise(resolve => setTimeout(resolve, 0))
+                    }
+                }
+                if (requestId === this.#searchRequest)
+                    dispatch({ type: 'find-finished', payload: { requestId, failed: false } })
+            } catch (error) {
+                console.error('Book search failed', error)
+                if (requestId === this.#searchRequest)
+                    dispatch({ type: 'find-finished', payload: { requestId, failed: true } })
             }
-        };
-        return map;
+        })
     }
 
-    async search(query, options = {}) {
-        const matcher = searchMatcher(textWalker, {
-            defaultLocale: this.book.language,
-            matchCase: options.matchCase,
-            matchDiacritics: options.matchDiacritics,
-            matchWholeWords: options.matchWholeWords
-        });
-
-        const results = [];
-        const tocMap = this.createTocMap();
-
-        for (const [index, section] of this.book.sections.entries()) {
-            const doc = await section.createDocument();
-            
-            // Get the chapter name(label) for this section from the TOC map
-            const chapterName = tocMap.get(index) || `Chapter ${index + 1}`;
-            
-            for (const result of matcher(doc, query)) {
-                const cfi = this.view.getCFI(index, result.range);
-                results.push({
-                    cfi,
-                    excerpt: result.excerpt,
-                    section: chapterName
-                });
-            }
-        }
-
-        dispatch({ type: 'find-results', payload: { query, results } });
-        return results;
-    }
-    
     printRange(doc, range) {
         const iframe = document.createElement('iframe')
         // NOTE: it needs `allow-scripts` to remove the frame after printing
@@ -682,10 +666,6 @@ class Reader {
     snap([x, y]) {
         return this.view.renderer.snap?.(x, y)
     }
-}
-
-globalThis.find = {
-    find: (query, inBook, highlight) => globalThis.reader.search(query)
 }
 
 const printf = (str, args) => {

@@ -6,10 +6,10 @@ const normalizeWhitespace = str => str.replace(/\s+/g, ' ')
 const makeExcerpt = (strs, { startIndex, startOffset, endIndex, endOffset }) => {
     const start = strs[startIndex]
     const end = strs[endIndex]
-    const match = start === end
+    const match = startIndex === endIndex
         ? start.slice(startOffset, endOffset)
         : start.slice(startOffset)
-            + strs.slice(start + 1, end).join('')
+            + strs.slice(startIndex + 1, endIndex).join('')
             + end.slice(0, endOffset)
     const trimmedStart = normalizeWhitespace(start.slice(0, startOffset)).trimStart()
     const trimmedEnd = normalizeWhitespace(end.slice(endOffset)).trimEnd()
@@ -88,8 +88,8 @@ const segmenterSearch = function* (strs, query, options = {}) {
         }
         const substr = substrArr.map(x => x.segment).join('')
         if (collator.compare(query, substr) === 0) {
-            const endIndex = strIndex
             const lastSeg = substrArr[substrArr.length - 1]
+            const endIndex = lastSeg.strIndex
             const endOffset = lastSeg.index + lastSeg.segment.length
             const startIndex = substrArr[0].strIndex
             const startOffset = substrArr[0].index
