@@ -24,16 +24,34 @@ SPDX-FileCopyrightText = "JsZip contributors <https://github.com/Stuk/jszip/grap
 SPDX-License-Identifier = "MIT or GPL-3.0-only"
 
 [[annotations]]
-path = [ "src/qml/foliate-js/vendor/pdfjs/pdf.js", "src/qml/foliate-js/vendor/pdfjs/pdf.worker.js" ]
-precedence = "aggregate"
-SPDX-FileCopyrightText = "PDF.js contributors"
-SPDX-License-Identifier = "Apache-2.0"
-
-[[annotations]]
 path = "src/qml/foliate-js/**"
 precedence = "aggregate"
 SPDX-FileCopyrightText = "John Factotum"
 SPDX-License-Identifier = "MIT"
+
+[[annotations]]
+path = ["src/qml/foliate-js/vendor/pdfjs/*.mjs", "src/qml/foliate-js/vendor/pdfjs/*.css"]
+precedence = "override"
+SPDX-FileCopyrightText = "PDF.js contributors"
+SPDX-License-Identifier = "Apache-2.0"
+
+[[annotations]]
+path = "src/qml/foliate-js/vendor/pdfjs/cmaps/**"
+precedence = "override"
+SPDX-FileCopyrightText = "1990-2009 Adobe Systems Incorporated"
+SPDX-License-Identifier = "BSD-3-Clause"
+
+[[annotations]]
+path = ["src/qml/foliate-js/vendor/pdfjs/standard_fonts/*.pfb", "src/qml/foliate-js/vendor/pdfjs/standard_fonts/LICENSE_FOXIT"]
+precedence = "override"
+SPDX-FileCopyrightText = "2014 PDFium Authors"
+SPDX-License-Identifier = "BSD-3-Clause"
+
+[[annotations]]
+path = ["src/qml/foliate-js/vendor/pdfjs/standard_fonts/*.ttf", "src/qml/foliate-js/vendor/pdfjs/standard_fonts/LICENSE_LIBERATION"]
+precedence = "override"
+SPDX-FileCopyrightText = ["2010 Google Corporation", "2012 Red Hat, Inc."]
+SPDX-License-Identifier = "OFL-1.1"
 
 [[annotations]]
 path = ["README.md", "screenshots/library.png", "screenshots/reader.png", "src/autotests/data/**"]
