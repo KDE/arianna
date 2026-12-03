@@ -156,7 +156,7 @@
     </screenshot>
   </screenshots>
   <releases>
-    <release version="26.11.70" type="snapshot">
+    <release version="26.12.0" date="2026-12-10">
       <description>
         <ul>
           <li>Added support for PDF, CBZ, FictionBook (FB2 and zipped FB2), MOBI, and Kindle AZW3 files.</li>
