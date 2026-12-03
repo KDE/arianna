@@ -240,7 +240,9 @@ Kirigami.Page {
             Connections {
                 target: backend
                 function onSelectionChanged() {
-                    selectionPopup.popup()
+                    if (backend.selection?.text) {
+                        selectionPopup.popup();
+                    }
                 }
             }
 
@@ -253,8 +255,37 @@ Kirigami.Page {
             QQC2.MenuItem {
                 text: KI18n.i18n("Find")
                 icon.name: 'search'
-                onClicked: view.runJavaScript(`find.find('${backend.selection.text}', true, true)`);
+                onClicked: view.runJavaScript(`find.find(${JSON.stringify(backend.selection.text)}, true, true)`);
             }
+
+            QQC2.MenuItem {
+                text: KI18n.i18nc("@action:inmenu", "Export Quote as Image…")
+                icon.name: "document-export"
+                enabled: !quoteImageDialog.visible && quoteImageDialog.destination.toString() === ""
+                onClicked: {
+                    quoteImageDialog.quote = backend.selection.text;
+                    quoteImageDialog.open();
+                }
+            }
+        }
+    }
+
+    FileDialog {
+        id: quoteImageDialog
+
+        property string quote
+        property url destination
+
+        parentWindow: applicationWindow()
+        title: KI18n.i18nc("@title:window", "Export Quote as Image")
+        fileMode: FileDialog.SaveFile
+        defaultSuffix: "png"
+        nameFilters: [KI18n.i18nc("@item:inlistbox File format filter", "PNG images (*.png)")]
+
+        onAccepted: {
+            destination = file;
+            const fallbackTitle = (root.filename || root.url).split('/').pop();
+            view.runJavaScript(`void reader.exportQuote(${JSON.stringify(quote)}, ${JSON.stringify(fallbackTitle)})`);
         }
     }
 
@@ -429,6 +460,18 @@ Kirigami.Page {
             case 'selection':
                 backend.selection = action.payload;
                 break;
+            case 'quote-image': {
+                const destination = quoteImageDialog.destination;
+                if (destination.toString() !== "") {
+                    quoteImageDialog.destination = "";
+                    if (action.payload && QuoteImage.save(destination, action.payload)) {
+                        applicationWindow().showPassiveNotification(KI18n.i18nc("@info", "Quote image saved."));
+                    } else {
+                        applicationWindow().showPassiveNotification(KI18n.i18nc("@info", "Could not save the quote image."));
+                    }
+                }
+                break;
+            }
             case 'relocate':
                 backend.progress = action.payload.fraction;
                 backend.location = action.payload;

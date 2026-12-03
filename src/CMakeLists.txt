@@ -82,6 +82,8 @@ ecm_qt_declare_logging_category(arianna_static
 target_sources(arianna_static PRIVATE
     clipboard.cpp
     clipboard.h
+    quoteimage.cpp
+    quoteimage.h
     format.cpp
     format.h
     bookdatabase.cpp

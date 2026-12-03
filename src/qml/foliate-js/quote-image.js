@@ -63,7 +63,8 @@ customElements.define('foliate-quoteimage', class extends HTMLElement {
         fit(this.#root.querySelector('main'))
 
         const img = document.createElement('img')
-        return new Promise(resolve => {
+        return new Promise((resolve, reject) => {
+            img.onerror = () => reject(new Error('Could not load quote image'))
             img.onload = () => {
                 const canvas = document.createElement('canvas')
                 canvas.width = pixelRatio * width
@@ -80,7 +81,7 @@ customElements.define('foliate-quoteimage', class extends HTMLElement {
             obj.append(doc.importNode(this.#root.querySelector('main'), true))
             doc.documentElement.append(obj)
             img.src = 'data:image/svg+xml;charset=utf-8,'
-                + new XMLSerializer().serializeToString(doc)
+                + encodeURIComponent(new XMLSerializer().serializeToString(doc))
         })
     }
 })

@@ -46,30 +46,17 @@ const getSelectionRange = sel => {
     return range
 }
 
-const getLang = el => {
-    const lang = el.lang || el?.getAttributeNS?.('http://www.w3.org/XML/1998/namespace', 'lang')
-    if (lang) return lang
-    if (el.parentElement) return getLang(el.parentElement)
-}
-
-const blobToBase64 = blob => new Promise(resolve => {
+const blobToBase64 = blob => new Promise((resolve, reject) => {
     const reader = new FileReader()
+    reader.onload = () => resolve(reader.result.split(',')[1])
+    reader.onerror = () => reject(reader.error)
     reader.readAsDataURL(blob)
-    reader.onloadend = () => resolve(reader.result.split(',')[1])
 })
 
-const embedImages = async doc => {
-    for (const el of doc.querySelectorAll('img[src]')) {
-        const res = await fetch(el.src)
-        const blob = await res.blob()
-        el.src = `data:${blob.type};base64,${await blobToBase64(blob)}`
-    }
-}
-
-const getHTML = async range => {
-    const fragment = range.cloneContents()
-    await embedImages(fragment)
-    return new XMLSerializer().serializeToString(fragment)
+const metadataName = value => {
+    if (typeof value === 'string') return value
+    if (Array.isArray(value)) return value.map(metadataName).filter(Boolean).join(', ')
+    return value ? metadataName(value.name ?? Object.values(value)[0]) : ''
 }
 
 const isZip = async file => {
@@ -417,6 +404,7 @@ class Reader {
     }
     async init() {
         this.view = document.createElement('foliate-view')
+        this.view.addEventListener('load', e => this.#onLoad(e))
         console.log('window.innerHeight', window.innerHeight)
         this.view.height = window.innerHeight;
         this.view.width = window.innerWidth;
@@ -517,7 +505,6 @@ class Reader {
                 console.warn(err)
                 this.view.goTo(e.detail.href)
             }))
-        this.view.addEventListener('load', e => this.#onLoad(e))
         this.view.history.addEventListener('index-change', e => {
             const { canGoBack, canGoForward } = e.target
             dispatch({ type: 'history-index-change', payload: { canGoBack, canGoForward } })
@@ -540,11 +527,8 @@ class Reader {
             const sel = doc.getSelection()
             const range = getSelectionRange(sel)
             if (!range) return
-            const pos = getPosition(range)
-            const value = this.view.getCFI(index, range)
-            const lang = getLang(range.commonAncestorContainer)
             const text = sel.toString()
-            this.#showSelection({ index, range, lang, value, pos, text })
+            if (text.trim()) dispatch({ type: 'selection', payload: { text } })
         })
 
         if (!this.view.isFixedLayout)
@@ -563,44 +547,39 @@ class Reader {
 
         this.#cursorAutohider.cloneFor(doc.documentElement)
     }
-    #showAnnotation({ index, range, value, pos }) {
+    #showAnnotation({ range, value, pos }) {
         globalThis.showSelection({ type: 'annotation', value, pos })
             .then(action => {
-                if (action === 'select')
-                    this.#showSelection({ index, range, value, pos })
+                if (action === 'select') {
+                    const selection = range.startContainer.ownerDocument.getSelection()
+                    selection.removeAllRanges()
+                    selection.addRange(range)
+                    dispatch({ type: 'selection', payload: { text: selection.toString() } })
+                }
             })
     }
-    #showSelection({ index, range, lang, value, pos, text }) {
-        if (!text) {
-            const sel = range.startContainer.ownerDocument.getSelection()
-            sel.removeAllRanges()
-            sel.addRange(range)
-            text = sel.toString()
-        }
-        const content = range.toString()
-        globalThis.showSelection({ type: 'selection', text, content, lang, value, pos }).then(action => {
-            switch (action) {
-                case 'copy': getHTML(range).then(html =>
-                    dispatch({ type: 'selection', payload: { action, text, html } }))
-                    break
-                case 'copy-citation':
-                    dispatch({ type: 'selection', payload: { action, text, value,
-                        ...this.view.getProgressOf(index, range) }})
-                    break
-                case 'highlight':
-                    this.#showAnnotation({ index, range, value, pos })
-                    break
-                case 'print':
-                    this.printRange(range.startContainer.ownerDocument, range)
-                    break
-                case 'speak-from-here':
-                    this.view.initTTS().then(() => dispatch({
-                        type: 'selection', payload: { action,
-                        ssml: this.view.tts.from(range),
-                    }}))
-                    break
+
+    async exportQuote(text, fallbackTitle) {
+        try {
+            await import('./foliate-js/quote-image.js')
+            const image = document.createElement('foliate-quoteimage')
+            document.body.append(image)
+            try {
+                const { title, author } = this.book.metadata ?? {}
+                const png = await image.getBlob({
+                    title: metadataName(title) || fallbackTitle,
+                    author: metadataName(author),
+                    text,
+                })
+                if (!png) throw new Error('Quote image has no PNG data')
+                dispatch({ type: 'quote-image', payload: await blobToBase64(png) })
+            } finally {
+                image.remove()
             }
-        })
+        } catch (error) {
+            console.error('Could not render quote image', error)
+            dispatch({ type: 'quote-image', payload: '' })
+        }
     }
 
     createTocMap() {
