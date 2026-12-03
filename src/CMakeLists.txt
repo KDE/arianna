@@ -9,6 +9,13 @@ ecm_add_qml_module(arianna_static
     URI org.kde.arianna
 )
 
+file(GLOB foliate_pdf_assets CONFIGURE_DEPENDS
+    RELATIVE ${CMAKE_CURRENT_SOURCE_DIR}
+    qml/foliate-js/vendor/pdfjs/cmaps/*.bcmap
+    qml/foliate-js/vendor/pdfjs/standard_fonts/*.pfb
+    qml/foliate-js/vendor/pdfjs/standard_fonts/*.ttf
+)
+
 qt_target_qml_sources(arianna_static
     QML_FILES
         qml/Main.qml
@@ -26,8 +33,14 @@ qt_target_qml_sources(arianna_static
         qml/foliate-js/reader.html
         qml/markup.js
 
-        qml/foliate-js/vendor/pdfjs/pdf.js
-        qml/foliate-js/vendor/pdfjs/pdf.worker.js
+        qml/foliate-js/vendor/pdfjs/pdf.mjs
+        qml/foliate-js/vendor/pdfjs/pdf.worker.mjs
+        qml/foliate-js/vendor/pdfjs/annotation_layer_builder.css
+        qml/foliate-js/vendor/pdfjs/text_layer_builder.css
+        qml/foliate-js/vendor/pdfjs/cmaps/LICENSE
+        qml/foliate-js/vendor/pdfjs/standard_fonts/LICENSE_FOXIT
+        qml/foliate-js/vendor/pdfjs/standard_fonts/LICENSE_LIBERATION
+        ${foliate_pdf_assets}
         qml/foliate-js/vendor/fflate.js
         qml/foliate-js/vendor/zip.js
 
@@ -43,6 +56,8 @@ qt_target_qml_sources(arianna_static
         qml/foliate-js/overlayer.js
         qml/foliate-js/paginator.js
         qml/foliate-js/pdf.js
+        qml/foliate-js/pdf-polyfill.mjs
+        qml/foliate-js/pdf-worker.mjs
         qml/foliate-js/progress.js
         qml/foliate-js/reader.js
         qml/foliate-js/search.js
