@@ -709,9 +709,6 @@ globalThis.find = {
     find: (query, inBook, highlight) => globalThis.reader.search(query)
 }
 
-globalThis.visualViewport.addEventListener('resize', () =>
-    dispatch({ type: 'pinch-zoom', payload: { scale: globalThis.visualViewport.scale }}))
-
 const printf = (str, args) => {
     for (const arg of args) str = str.replace('%s', arg)
     return str
