@@ -77,6 +77,7 @@ public:
 
     QSharedPointer<QIODevice> ioDevice(const QString &path);
     QImage image(const QString &id);
+    QImage coverImage();
     QList<Collection> collections() const;
     QStringList metadata(const QStringView &key);
     QStringList items() const
@@ -111,6 +112,7 @@ private:
     QList<Collection> m_collections;
 
     QHash<QString, EpubItem> m_items;
+    QString m_coverImageId;
     QStringList m_orderedItems;
     QSet<QString> m_unorderedItems;
 

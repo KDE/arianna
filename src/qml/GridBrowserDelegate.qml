@@ -69,7 +69,7 @@ Delegates.RoundedItemDelegate {
                 height: gridEntry.width - 2 * Kirigami.Units.largeSpacing
 
                 fillMode: Image.PreserveAspectFit
-                source: gridEntry.imageUrl != 'file://' ? gridEntry.imageUrl : ''
+                source: gridEntry.imageUrl
                 asynchronous: true
 
                 sourceSize {
@@ -107,8 +107,8 @@ Delegates.RoundedItemDelegate {
                     margins: Kirigami.Settings.isMobile ? 0 : Kirigami.Units.largeSpacing
                 }
 
-                source: gridEntry.iconName
-                visible: source !== undefined
+                source: gridEntry.iconName || "application-epub+zip"
+                visible: coverImage.status !== Image.Ready
             }
 
             Charts.PieChart {

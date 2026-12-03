@@ -15,6 +15,8 @@
 #include <QImageReader>
 #include <QScopedPointer>
 
+using namespace Qt::StringLiterals;
+
 #define METADATA_FOLDER QStringLiteral("META-INF")
 #define MIMETYPE_FILE QStringLiteral("mimetype")
 #define CONTAINER_FILE QStringLiteral("META-INF/container.xml")
@@ -29,6 +31,7 @@ EPubContainer::~EPubContainer() = default;
 
 bool EPubContainer::openFile(const QString &path)
 {
+    m_coverImageId.clear();
     m_archive = std::make_unique<KZip>(path);
 
     if (!m_archive->open(QIODevice::ReadOnly)) {
@@ -87,6 +90,19 @@ QImage EPubContainer::image(const QString &id)
     }
 
     return QImage::fromData(device->readAll());
+}
+
+QImage EPubContainer::coverImage()
+{
+    if (!m_coverImageId.isEmpty()) {
+        auto cover = image(m_coverImageId);
+        if (!cover.isNull()) {
+            return cover;
+        }
+    }
+
+    const auto coverId = metadata(u"cover").value(0);
+    return coverId.isEmpty() ? QImage{} : image(coverId);
 }
 
 QStringList EPubContainer::metadata(const QStringView &key)
@@ -181,7 +197,7 @@ bool EPubContainer::parseContentFile(const QString &filepath)
 
     // Extract current path, for resolving relative paths
     QString contentFileFolder;
-    int separatorIndex = filepath.lastIndexOf(QLatin1Char('/'));
+    int separatorIndex = filepath.lastIndexOf('/'_L1);
     if (separatorIndex > 0) {
         contentFileFolder = filepath.left(separatorIndex + 1);
     }
@@ -232,8 +248,8 @@ bool EPubContainer::parseContentFile(const QString &filepath)
 
 bool EPubContainer::parseMetadataPropertyItem(const QDomElement &metadataElement, const QDomNodeList &nodeList)
 {
-    if (metadataElement.attribute(QStringLiteral("property")) == QStringLiteral("belongs-to-collection")) {
-        const QString id = QStringLiteral("#") + metadataElement.attribute(QStringLiteral("id"));
+    if (metadataElement.attribute(QStringLiteral("property")) == "belongs-to-collection"_L1) {
+        const QString id = "#"_L1 + metadataElement.attribute(QStringLiteral("id"));
         const QString name = metadataElement.text();
         Collection::Type type = Collection::Type::Unknow;
         size_t position = 0;
@@ -246,7 +262,7 @@ bool EPubContainer::parseMetadataPropertyItem(const QDomElement &metadataElement
         for (int i = 0; i < nodeList.size(); i++) {
             const auto node = nodeList.at(i);
             const auto element = node.toElement();
-            if (element.tagName() != QStringLiteral("meta")) {
+            if (element.tagName() != "meta"_L1) {
                 continue;
             }
 
@@ -254,17 +270,17 @@ bool EPubContainer::parseMetadataPropertyItem(const QDomElement &metadataElement
                 continue;
             }
 
-            if (element.attribute(QStringLiteral("property")) == QStringLiteral("collection-type")) {
+            if (element.attribute(QStringLiteral("property")) == "collection-type"_L1) {
                 const auto typeString = element.text();
-                if (typeString == QStringLiteral("set")) {
+                if (typeString == "set"_L1) {
                     type = Collection::Type::Set;
-                } else if (typeString == QStringLiteral("series")) {
+                } else if (typeString == "series"_L1) {
                     type = Collection::Type::Series;
                 }
                 continue;
             }
 
-            if (element.attribute(QStringLiteral("property")) == QStringLiteral("group-position")) {
+            if (element.attribute(QStringLiteral("property")) == "group-position"_L1) {
                 position = element.text().toInt();
                 continue;
             }
@@ -285,17 +301,17 @@ bool EPubContainer::parseMetadataItem(const QDomNode &metadataNode, const QDomNo
     QString metaName;
     QString metaValue;
 
-    if (tagName == QStringLiteral("meta")) {
+    if (tagName == "meta"_L1) {
         bool foundProperty = parseMetadataPropertyItem(metadataElement, nodeList);
         if (foundProperty) {
             return true;
         }
         metaName = metadataElement.attribute(QStringLiteral("name"));
         metaValue = metadataElement.attribute(QStringLiteral("content"));
-    } else if (metadataElement.prefix() != QStringLiteral("dc")) {
+    } else if (metadataElement.prefix() != "dc"_L1) {
         qWarning() << "Unsupported metadata tag" << tagName;
         return false;
-    } else if (tagName == QStringLiteral("date")) {
+    } else if (tagName == "date"_L1) {
         metaName = metadataElement.attribute(QStringLiteral("event"));
         metaValue = metadataElement.text();
     } else {
@@ -310,12 +326,12 @@ bool EPubContainer::parseMetadataItem(const QDomNode &metadataNode, const QDomNo
         m_metadata[metaName] = QStringList{};
     }
 
-    if (metaName != QStringLiteral("subject")) {
+    if (metaName != "subject"_L1) {
         m_metadata[metaName].append(metaValue);
         return true;
     }
 
-    if (metaValue.contains(QStringLiteral("--"))) {
+    if (metaValue.contains("--"_L1)) {
         const auto metaValues = metaValue.split(QStringLiteral("--"));
         if (metaValues.count() <= 1) {
             return false;
@@ -352,6 +368,11 @@ bool EPubContainer::parseManifestItem(const QDomNode &manifestNode, const QStrin
     item.path = path;
     m_items[id] = item;
 
+    const auto properties = manifestElement.attribute(QStringLiteral("properties")).simplified().split(' '_L1);
+    if (m_coverImageId.isEmpty() && properties.contains("cover-image"_L1)) {
+        m_coverImageId = id;
+    }
+
     static QSet<QString> documentTypes(
         {QStringLiteral("text/x-oeb1-document"), QStringLiteral("application/x-dtbook+xml"), QStringLiteral("application/xhtml+xml")});
     // All items not listed in the spine should be in this
@@ -367,7 +388,7 @@ bool EPubContainer::parseSpineItem(const QDomNode &spineNode)
     QDomElement spineElement = spineNode.toElement();
 
     // Ignore this for now
-    if (spineElement.attribute(QStringLiteral("linear")) == QStringLiteral("no")) {
+    if (spineElement.attribute(QStringLiteral("linear")) == "no"_L1) {
         //        return true;
     }
 
@@ -423,7 +444,7 @@ const KArchiveFile *EPubContainer::file(const QString &path)
     const KArchiveDirectory *folder = m_rootFolder;
 
     // Try to walk down the correct path
-    QStringList pathParts = path.split(QLatin1Char('/'), Qt::SkipEmptyParts);
+    QStringList pathParts = path.split('/'_L1, Qt::SkipEmptyParts);
     for (int i = 0; i < pathParts.count() - 1; i++) {
         QString folderName = pathParts[i];
         const KArchiveEntry *entry = folder->entry(folderName);
@@ -480,39 +501,39 @@ const KArchiveFile *EPubContainer::file(const QString &path)
 
 EpubPageReference::StandardType EpubPageReference::typeFromString(const QString &name)
 {
-    if (name == QStringLiteral("cover")) {
+    if (name == "cover"_L1) {
         return CoverPage;
-    } else if (name == QStringLiteral("title-page")) {
+    } else if (name == "title-page"_L1) {
         return TitlePage;
-    } else if (name == QStringLiteral("toc")) {
+    } else if (name == "toc"_L1) {
         return TableOfContents;
-    } else if (name == QStringLiteral("index")) {
+    } else if (name == "index"_L1) {
         return Index;
-    } else if (name == QStringLiteral("glossary")) {
+    } else if (name == "glossary"_L1) {
         return Glossary;
-    } else if (name == QStringLiteral("acknowledgements")) {
+    } else if (name == "acknowledgements"_L1) {
         return Acknowledgements;
-    } else if (name == QStringLiteral("bibliography")) {
+    } else if (name == "bibliography"_L1) {
         return Bibliography;
-    } else if (name == QStringLiteral("colophon")) {
+    } else if (name == "colophon"_L1) {
         return Colophon;
-    } else if (name == QStringLiteral("copyright-page")) {
+    } else if (name == "copyright-page"_L1) {
         return CopyrightPage;
-    } else if (name == QStringLiteral("dedication")) {
+    } else if (name == "dedication"_L1) {
         return Dedication;
-    } else if (name == QStringLiteral("epigraph")) {
+    } else if (name == "epigraph"_L1) {
         return Epigraph;
-    } else if (name == QStringLiteral("foreword")) {
+    } else if (name == "foreword"_L1) {
         return Foreword;
-    } else if (name == QStringLiteral("loi")) {
+    } else if (name == "loi"_L1) {
         return ListOfIllustrations;
-    } else if (name == QStringLiteral("lot")) {
+    } else if (name == "lot"_L1) {
         return ListOfTables;
-    } else if (name == QStringLiteral("notes")) {
+    } else if (name == "notes"_L1) {
         return Notes;
-    } else if (name == QStringLiteral("preface")) {
+    } else if (name == "preface"_L1) {
         return Preface;
-    } else if (name == QStringLiteral("text")) {
+    } else if (name == "text"_L1) {
         return Text;
     } else {
         return Other;

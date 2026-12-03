@@ -22,6 +22,8 @@
 #include <QLoggingCategory>
 #include <arianna_debug.h>
 
+using namespace Qt::StringLiterals;
+
 class BookListModel::Private
 {
 public:
@@ -117,14 +119,24 @@ public:
         if (!entries.isEmpty()) {
             initializeSubModels(q);
         }
+        const QMimeDatabase mimeDatabase;
         int i = 0;
-        for (const BookEntry &entry : std::as_const(entries)) {
+        for (BookEntry &entry : entries) {
             /*
              * This might turn out a little slow, but we should avoid having entries
              * that do not exist. If we end up with slowdown issues when loading the
              * cache this would be a good place to start investigating.
              */
             if (QFileInfo::exists(entry.filename)) {
+                if (entry.thumbnail.isEmpty() && mimeDatabase.mimeTypeForFile(entry.filename).name() == "application/epub+zip"_L1) {
+                    EPubContainer epub(nullptr);
+                    if (epub.openFile(entry.filename)) {
+                        entry.thumbnail = entry.saveCover(epub.coverImage());
+                        if (!entry.thumbnail.isEmpty()) {
+                            BookDatabase::self().updateEntry(entry.filename, QStringLiteral("thumbnail"), entry.thumbnail);
+                        }
+                    }
+                }
                 addEntry(q, entry);
                 if (++i % 100 == 0) {
                     Q_EMIT q->countChanged();
@@ -231,7 +243,7 @@ void BookListModel::contentModelItemsInserted(QModelIndex index, int first, int 
         }
         QMimeDatabase db;
         QString mimetype = db.mimeTypeForFile(entry.filename).name();
-        if (mimetype == QStringLiteral("application/epub+zip")) {
+        if (mimetype == "application/epub+zip"_L1) {
             EPubContainer epub(nullptr);
             epub.openFile(entry.filename);
             const auto titles = epub.metadata(QStringLiteral("title"));
@@ -246,8 +258,7 @@ void BookListModel::contentModelItemsInserted(QModelIndex index, int first, int 
             entry.genres = epub.metadata(QStringLiteral("subject"));
             entry.publisher = epub.metadata(QStringLiteral("publisher")).join(QStringLiteral(", "));
 
-            auto image = epub.image(epub.metadata(QStringLiteral("cover")).join(QChar()));
-            entry.thumbnail = entry.saveCover(image);
+            entry.thumbnail = entry.saveCover(epub.coverImage());
 
             const auto collections = epub.collections();
             for (const auto &collection : collections) {
