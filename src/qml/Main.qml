@@ -104,7 +104,7 @@ Kirigami.ApplicationWindow {
                 contentItem: Controls.SearchField {
                     id: librarySearch
 
-                    Accessible.name: KI18n.i18nc("@info:accessibility", "Search library")
+                    Accessible.name: KI18n.i18nc("@action:intoolbar", "Search")
                     textRole: "title"
 
                     suggestionModel: KItemModels.KSortFilterProxyModel {
