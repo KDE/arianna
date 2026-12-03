@@ -156,6 +156,14 @@
     </screenshot>
   </screenshots>
   <releases>
+    <release version="26.11.70" type="snapshot">
+      <description>
+        <ul>
+          <li>Added support for PDF, CBZ, FictionBook (FB2 and zipped FB2), MOBI, and Kindle AZW3 files.</li>
+          <li>Generate cover thumbnails for EPUB 3 books, including books already in the library.</li>
+        </ul>
+      </description>
+    </release>
     <release version="26.08.3" date="2026-11-05"/>
     <release version="26.08.2" date="2026-10-08"/>
     <release version="26.08.1" date="2026-09-10"/>
