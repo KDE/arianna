@@ -19,7 +19,9 @@ BookServer::BookServer(const QString &token)
         // otherwise we end up with %2B -> + -> ' ' which won't be the correct path
         const QByteArray spaceReplaced = request.query().queryItemValue(u"url"_s).toUtf8().replace('+', ' ');
         const auto fileName = QUrl::fromPercentEncoding(spaceReplaced);
-        if (!fileName.endsWith(u".epub"_s)) {
+        const auto suffix = QFileInfo(fileName).suffix();
+        if (!fileName.startsWith(u"file:///"_s)
+            || (suffix.compare(u"epub"_s, Qt::CaseInsensitive) != 0 && suffix.compare(u"pdf"_s, Qt::CaseInsensitive) != 0)) {
             return QHttpServerResponse{QHttpServerResponder::StatusCode::Unauthorized};
         }
         return QHttpServerResponse::fromFile(fileName.mid(7));
