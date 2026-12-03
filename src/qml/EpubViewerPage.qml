@@ -48,6 +48,8 @@ Kirigami.Page {
     signal bookClosed()
 
     function reloadBook(): void {
+        backend.canGoBack = false;
+        backend.canGoForward = false;
         if (!root.url || view.loading) {
             return;
         }
@@ -123,6 +125,20 @@ Kirigami.Page {
     }
 
     actions: [
+        Kirigami.Action {
+            text: KI18n.i18nc("@action:intoolbar", "Back in Book")
+            displayHint: Kirigami.DisplayHint.IconOnly
+            icon.name: "go-previous-symbolic"
+            enabled: backend.canGoBack
+            onTriggered: view.runJavaScript("globalThis.reader?.view.history.back()")
+        },
+        Kirigami.Action {
+            text: KI18n.i18nc("@action:intoolbar", "Forward in Book")
+            displayHint: Kirigami.DisplayHint.IconOnly
+            icon.name: "go-next-symbolic"
+            enabled: backend.canGoForward
+            onTriggered: view.runJavaScript("globalThis.reader?.view.history.forward()")
+        },
         Kirigami.Action {
             text: KI18n.i18nc("@action:intoolbar", "Search")
             displayHint: Kirigami.DisplayHint.IconOnly
@@ -346,6 +362,8 @@ Kirigami.Page {
         property var location
         property var locations: root.locations
         property bool locationsReady: false
+        property bool canGoBack: false
+        property bool canGoForward: false
         property var metadata: null
         property var top: ({})
         property string file: root.url
@@ -416,6 +434,10 @@ Kirigami.Page {
                 backend.timeInBook = Math.round(action.payload.time.total * 60);
                 root.relocated(action.payload.cfi, action.payload.fraction * 100);
                 backend.locationsReady = true;
+                break;
+            case 'history-index-change':
+                backend.canGoBack = action.payload.canGoBack;
+                backend.canGoForward = action.payload.canGoForward;
                 break;
             case 'find-results':
                 searchResultModel.resultFound(action.payload.q, action.payload.results);
