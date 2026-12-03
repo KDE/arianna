@@ -13,67 +13,98 @@ FormCard.FormCardPage {
     id: root
 
     property var metadata
+    property var readerMetadata
+    property string fallbackTitle
+
+    function metadataText(value, separator = ", "): string {
+        if (typeof value === "string") {
+            return value.trim();
+        }
+        if (typeof value?.length === "number") {
+            return Array.from(value, item => root.metadataText(item, separator)).filter(Boolean).join(separator);
+        }
+        if (value && typeof value === "object") {
+            return root.metadataText(value.name ?? Object.values(value)[0], separator);
+        }
+        return "";
+    }
+
+    function field(name, separator = ", "): string {
+        return root.metadataText(root.metadata?.[name], separator) || root.metadataText(root.readerMetadata?.[name], separator);
+    }
 
     title: KI18n.i18nc("@info:title", "Book Details")
 
     FormCard.FormHeader {
-        title: root.metadata.title
+        title: root.field("title") || root.fallbackTitle
+        visible: title.length > 0
     }
 
     FormCard.FormCard {
+        visible: authorField.description.length > 0 || descriptionField.description.length > 0 || publisherField.description.length > 0
+            || languageField.description.length > 0 || publishingField.description.length > 0 || copyrightField.description.length > 0
+
         FormCard.FormTextDelegate {
             id: authorField
 
             text: KI18n.i18n("Author:")
-            description: root.metadata.author.join(', ')
+            description: root.field("author")
             visible: description.length > 0
         }
 
         FormCard.FormDelegateSeparator {
-            visible: authorField.visible
+            visible: authorField.visible && (descriptionField.visible || publisherField.visible || languageField.visible || publishingField.visible || copyrightField.visible)
         }
 
         FormCard.FormTextDelegate {
             id: descriptionField
 
             text: KI18n.i18n("Description:")
-            description: root.metadata.description
+            description: root.field("description", "\n")
             visible: description.length > 0
         }
 
         FormCard.FormDelegateSeparator {
-            visible: descriptionField.visible
+            visible: descriptionField.visible && (publisherField.visible || languageField.visible || publishingField.visible || copyrightField.visible)
         }
 
         FormCard.FormTextDelegate {
             id: publisherField
 
             text: KI18n.i18n("Publisher:")
-            description: root.metadata.publisher
+            description: root.field("publisher")
             visible: description.length > 0
         }
 
         FormCard.FormDelegateSeparator {
-            visible: publisherField.visible
+            visible: publisherField.visible && (languageField.visible || publishingField.visible || copyrightField.visible)
         }
 
         FormCard.FormTextDelegate {
             id: languageField
 
             text: KI18n.i18n("Language:")
-            description: Qt.locale(root.metadata.language).nativeLanguageName
+            description: root.field("language").split(", ").filter(Boolean)
+                .map(language => Qt.locale(language).nativeLanguageName || language).join(", ")
             visible: description.length > 0
         }
 
         FormCard.FormDelegateSeparator {
-            visible: languageField.visible
+            visible: languageField.visible && (publishingField.visible || copyrightField.visible)
         }
 
         FormCard.FormTextDelegate {
             id: publishingField
 
             text: KI18n.i18n("Publishing date:")
-            description: /^\d+$/.test(root.metadata.pubdate) ? root.metadata.pubdate : new Date(root.metadata.pubdate).toLocaleDateString()
+            description: {
+                const published = root.field("published");
+                if (!published || /^\d{4}$/.test(published)) {
+                    return published;
+                }
+                const date = new Date(published);
+                return isNaN(date.getTime()) ? published : date.toLocaleDateString();
+            }
             visible: description.length > 0
         }
 
@@ -84,7 +115,7 @@ FormCard.FormCardPage {
         FormCard.FormTextDelegate {
             id: copyrightField
             text: KI18n.i18n("Copyright:")
-            description: root.metadata.rights
+            description: root.field("rights")
             visible: description.length > 0
         }
     }
