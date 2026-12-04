@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: arianna\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-10-27 00:57+0000\n"
+"POT-Creation-Date: 2026-12-04 00:58+0000\n"
 "PO-Revision-Date: 2025-11-16 06:29+0100\n"
 "Last-Translator: Temuri Doghonadze <temuri.doghonadze@gmail.com>\n"
 "Language-Team: Georgian <kde-i18n-doc@kde.org>\n"
@@ -18,44 +18,44 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Poedit 3.8\n"
 
-#: epubcontainer.cpp:35
+#: epubcontainer.cpp:38
 #, kde-format
 msgid "Failed to open %1"
 msgstr "%1-ის გახსნის შეცდომა"
 
-#: epubcontainer.cpp:42
+#: epubcontainer.cpp:45
 #, kde-format
 msgid "Failed to read %1"
 msgstr "%1-ის წაკითხვის შეცდომა"
 
-#: epubcontainer.cpp:62
+#: epubcontainer.cpp:65
 #, kde-format
 msgid "Unable to open file %1"
 msgstr "ვერ გავხსენი ფაილი %1"
 
-#: epubcontainer.cpp:104
+#: epubcontainer.cpp:120
 #, kde-format
 msgid "Unable to find mimetype in file"
 msgstr "ფაილში MIME ტიპის აღმოჩენის შეცდომა"
 
-#: epubcontainer.cpp:124
+#: epubcontainer.cpp:140
 #, kde-format
 msgid "Unable to find container information"
 msgstr "კონტეინერის ინფორმაციის აღმოჩენა შეუძლებელია"
 
-#: epubcontainer.cpp:155
+#: epubcontainer.cpp:171
 #, kde-format
 msgid "Unable to find and use any content files"
 msgstr "შემცველობის ფაილების პოვნა და გამოყენება შეუძლებელია"
 
-#: epubcontainer.cpp:163
+#: epubcontainer.cpp:179
 #, kde-format
 msgid "Malformed metadata, unable to get content metadata path"
 msgstr ""
 "მეტამონაცემები არასწორია. შეუძლებელია შემცველობის მეტამონაცემების ბილიკის "
 "მიღება"
 
-#: epubcontainer.cpp:208
+#: epubcontainer.cpp:224
 #, kde-format
 msgid "Table of Contents"
 msgstr "სარჩევი"
@@ -88,47 +88,49 @@ msgid "Your emails"
 msgstr "Temuri.doghonadze@gmail.com"
 
 #: main.cpp:59
-#, kde-format
-msgid "Epub reader"
+#, fuzzy, kde-format
+#| msgid "Epub reader"
+msgid "E-book reader"
 msgstr "EPub -ის წამკითხველი"
 
 #: main.cpp:60
-#, kde-format
-msgid "Epub file to open"
+#, fuzzy, kde-format
+#| msgid "Epub file to open"
+msgid "Book file to open"
 msgstr "გასახსნელი Epub ფაილი"
 
-#: qml/BookDetailsPage.qml:17
+#: qml/BookDetailsPage.qml:36
 #, kde-format
 msgctxt "@info:title"
 msgid "Book Details"
 msgstr "წიგნის დეტალები"
 
-#: qml/BookDetailsPage.qml:27
+#: qml/BookDetailsPage.qml:50
 #, kde-format
 msgid "Author:"
 msgstr "ავტორი:"
 
-#: qml/BookDetailsPage.qml:39
+#: qml/BookDetailsPage.qml:62
 #, kde-format
 msgid "Description:"
 msgstr "აღწერა:"
 
-#: qml/BookDetailsPage.qml:51
+#: qml/BookDetailsPage.qml:74
 #, kde-format
 msgid "Publisher:"
 msgstr "გამომცემელი:"
 
-#: qml/BookDetailsPage.qml:63
+#: qml/BookDetailsPage.qml:86
 #, kde-format
 msgid "Language:"
 msgstr "ენა:"
 
-#: qml/BookDetailsPage.qml:75
+#: qml/BookDetailsPage.qml:99
 #, kde-format
 msgid "Publishing date:"
 msgstr "გამოცემის თარიღი:"
 
-#: qml/BookDetailsPage.qml:86
+#: qml/BookDetailsPage.qml:117
 #, kde-format
 msgid "Copyright:"
 msgstr "საავტორო უფლებები:"
@@ -138,154 +140,213 @@ msgstr "საავტორო უფლებები:"
 msgid "Color theme"
 msgstr "ფერის თემა"
 
-#: qml/EpubViewerPage.qml:81 qml/EpubViewerPage.qml:290
-#: qml/EpubViewerPage.qml:294
-#, kde-format
-msgid "Loading"
-msgstr "ჩატვირთვა"
+#: qml/EpubViewerPage.qml:89
+#, fuzzy, kde-format
+#| msgctxt "@action:intoolbar"
+#| msgid "Search"
+msgid "Searching…"
+msgstr "ძებნა"
 
-#: qml/EpubViewerPage.qml:83 qml/Main.qml:169
+#: qml/EpubViewerPage.qml:91
+#, kde-format
+msgid "Could not search this book"
+msgstr ""
+
+#: qml/EpubViewerPage.qml:93
 #, kde-format
 msgid "No search results"
 msgstr "ძებნის შედეგების გარეშე"
 
-#: qml/EpubViewerPage.qml:127
+#: qml/EpubViewerPage.qml:140
+#, kde-format
+msgctxt "@action:intoolbar"
+msgid "Back in Book"
+msgstr ""
+
+#: qml/EpubViewerPage.qml:147
+#, kde-format
+msgctxt "@action:intoolbar"
+msgid "Forward in Book"
+msgstr ""
+
+#: qml/EpubViewerPage.qml:154
 #, kde-format
 msgctxt "@action:intoolbar"
 msgid "Search"
 msgstr "ძებნა"
 
-#: qml/EpubViewerPage.qml:133
+#: qml/EpubViewerPage.qml:161
 #, kde-format
 msgid "Book Details"
 msgstr "წიგნის დეტალები"
 
-#: qml/EpubViewerPage.qml:156
+#: qml/EpubViewerPage.qml:186
 #, kde-format
 msgid "No book selected"
 msgstr "წიგნი არჩეული არაა"
 
-#: qml/EpubViewerPage.qml:159
+#: qml/EpubViewerPage.qml:189
 #, kde-format
 msgid "Open file"
 msgstr "ფაილის გახსნა"
 
-#: qml/EpubViewerPage.qml:180
+#: qml/EpubViewerPage.qml:210
 #, kde-format
 msgid "Please choose a file"
 msgstr "გთხოვთ, აირჩიოთ ფაილი"
 
-#: qml/EpubViewerPage.qml:181 qml/Main.qml:366
+#: qml/EpubViewerPage.qml:211 qml/Main.qml:357
 #, kde-format
-msgctxt "Name filter for EPUB files"
-msgid "eBook files (*.epub *.cb* *.fb2 *.fb2zip)"
-msgstr "eBook ფაილები (*.epub *.cb* *.fb2 *.fb2zip)"
+msgctxt "@item:inlistbox File format filter"
+msgid "eBook files (%1)"
+msgstr ""
 
-#: qml/EpubViewerPage.qml:230
+#: qml/EpubViewerPage.qml:262
 #, kde-format
 msgid "Copy"
 msgstr "კოპირება"
 
-#: qml/EpubViewerPage.qml:236
+#: qml/EpubViewerPage.qml:268
 #, kde-format
 msgid "Find"
 msgstr "მოძებნა"
 
-#: qml/EpubViewerPage.qml:269
+#: qml/EpubViewerPage.qml:278
+#, kde-format
+msgctxt "@action:inmenu"
+msgid "Export Quote as Image…"
+msgstr ""
+
+#: qml/EpubViewerPage.qml:296
+#, kde-format
+msgctxt "@title:window"
+msgid "Export Quote as Image"
+msgstr ""
+
+#: qml/EpubViewerPage.qml:299
+#, kde-format
+msgctxt "@item:inlistbox File format filter"
+msgid "PNG images (*.png)"
+msgstr ""
+
+#: qml/EpubViewerPage.qml:334
 #, kde-format
 msgctxt "Book reading progress"
 msgid "%1%"
 msgstr "%1%"
 
-#: qml/EpubViewerPage.qml:289
+#: qml/EpubViewerPage.qml:354
 #, kde-format
 msgid "Time left in chapter:"
 msgstr "თავში დარჩენილი დრო:"
 
-#: qml/EpubViewerPage.qml:293
+#: qml/EpubViewerPage.qml:355 qml/EpubViewerPage.qml:359
+#, kde-format
+msgid "Loading"
+msgstr "ჩატვირთვა"
+
+#: qml/EpubViewerPage.qml:358
 #, kde-format
 msgid "Time left in book:"
 msgstr "წიგნში დარჩენილი დრო:"
 
-#: qml/EpubViewerPage.qml:304
+#: qml/EpubViewerPage.qml:369
 #, kde-format
 msgid "Previous Page"
 msgstr "წინა გვერდი"
 
-#: qml/EpubViewerPage.qml:330
+#: qml/EpubViewerPage.qml:395
 #, kde-format
 msgid "Next Page"
 msgstr "შემდეგი გვერდი"
 
-#: qml/EpubViewerPage.qml:365
+#: qml/EpubViewerPage.qml:433
 #, kde-format
 msgid "Loc. %s of %s"
 msgstr "მდებ. %s %s-დან"
 
-#: qml/EpubViewerPage.qml:366
+#: qml/EpubViewerPage.qml:434
 #, kde-format
 msgid "Page %s of %s"
 msgstr "გვერდი %s %s-დან"
 
-#: qml/EpubViewerPage.qml:367
+#: qml/EpubViewerPage.qml:435
 #, kde-format
 msgid "Page %s"
 msgstr "გვერდი: %s"
 
-#: qml/EpubViewerPage.qml:368
+#: qml/EpubViewerPage.qml:436
 #, kde-format
 msgid "Close"
 msgstr "დახურვა"
 
-#: qml/EpubViewerPage.qml:370
+#: qml/EpubViewerPage.qml:438
 #, kde-format
 msgid "Footnote"
 msgstr "სქოლიო"
 
-#: qml/EpubViewerPage.qml:371
+#: qml/EpubViewerPage.qml:439
 #, kde-format
 msgid "Go to Footnote"
 msgstr "სქოლიოზე გადასვლა"
 
-#: qml/EpubViewerPage.qml:372
+#: qml/EpubViewerPage.qml:440
 #, kde-format
 msgid "Endnote"
 msgstr "განმარტებები და შენიშვნები"
 
-#: qml/EpubViewerPage.qml:373
+#: qml/EpubViewerPage.qml:441
 #, kde-format
 msgid "Go to Endnote"
 msgstr "გადასვლა განმარტებებზე და შენიშვნებზე"
 
-#: qml/EpubViewerPage.qml:374
+#: qml/EpubViewerPage.qml:442
 #, kde-format
 msgid "Note"
 msgstr "შენიშვნა"
 
-#: qml/EpubViewerPage.qml:375
+#: qml/EpubViewerPage.qml:443
 #, kde-format
 msgid "Go to Note"
 msgstr "შენიშვნაზე გადასვლა"
 
-#: qml/EpubViewerPage.qml:376
+#: qml/EpubViewerPage.qml:444
 #, kde-format
 msgid "Definition"
 msgstr "აღწერა"
 
-#: qml/EpubViewerPage.qml:377
+#: qml/EpubViewerPage.qml:445
 #, kde-format
 msgid "Go to Definition"
 msgstr "აღწერაზე გადასვლა"
 
-#: qml/EpubViewerPage.qml:378
+#: qml/EpubViewerPage.qml:446
 #, kde-format
 msgid "Bibliography"
 msgstr "ბიბლიოგრაფია"
 
-#: qml/EpubViewerPage.qml:379
+#: qml/EpubViewerPage.qml:447
 #, kde-format
 msgid "Go to Bibliography"
 msgstr "ბიბლიოგრაფიაზე გადასვლა"
+
+#: qml/EpubViewerPage.qml:475
+#, kde-format
+msgctxt "@info"
+msgid "Could not open this book."
+msgstr ""
+
+#: qml/EpubViewerPage.qml:485
+#, kde-format
+msgctxt "@info"
+msgid "Quote image saved."
+msgstr ""
+
+#: qml/EpubViewerPage.qml:487
+#, kde-format
+msgctxt "@info"
+msgid "Could not save the quote image."
+msgstr ""
 
 #: qml/GridBrowserDelegate.qml:147
 #, kde-format
@@ -310,29 +371,35 @@ msgctxt "@info placeholder"
 msgid "Add some books"
 msgstr "მეტი წიგნის დამატება"
 
-#: qml/Main.qml:20 qml/Main.qml:304
+#: qml/Main.qml:20 qml/Main.qml:295
 #, kde-format
 msgid "Arianna"
 msgstr "არიანა"
 
-#: qml/Main.qml:205
+#: qml/Main.qml:107
+#, kde-format
+msgctxt "@info:accessibility"
+msgid "Search library"
+msgstr ""
+
+#: qml/Main.qml:196
 #, kde-format
 msgctxt "Switch to the listing page showing the most recently read books"
 msgid "Home"
 msgstr "სახლი"
 
-#: qml/Main.qml:209
+#: qml/Main.qml:200
 #, kde-format
 msgid "Home"
 msgstr "სახლი"
 
-#: qml/Main.qml:212
+#: qml/Main.qml:203
 #, kde-format
 msgctxt "Switch to the listing page showing the most recently discovered books"
 msgid "Recently Added Books"
 msgstr "ახლახანს დამატებული წიგნები"
 
-#: qml/Main.qml:218
+#: qml/Main.qml:209
 #, kde-format
 msgctxt ""
 "Open a book from somewhere on disk (uses the open dialog, or a drilldown on "
@@ -340,13 +407,13 @@ msgctxt ""
 msgid "Open Other..."
 msgstr "სხვის გახსნა..."
 
-#: qml/Main.qml:226
+#: qml/Main.qml:217
 #, kde-format
 msgctxt "Open the settings page"
 msgid "Settings"
 msgstr "&მორგება"
 
-#: qml/Main.qml:235
+#: qml/Main.qml:226
 #, kde-format
 msgctxt ""
 "Heading for switching to listing page showing items grouped by some "
@@ -354,57 +421,63 @@ msgctxt ""
 msgid "Group By"
 msgstr "დაჯგუფების პირობა"
 
-#: qml/Main.qml:238
+#: qml/Main.qml:229
 #, kde-format
 msgctxt "Switch to the listing page showing items grouped by author"
 msgid "Author"
 msgstr "ავტორი"
 
-#: qml/Main.qml:244
+#: qml/Main.qml:235
 #, kde-format
 msgctxt "Switch to the listing page showing items grouped by series"
 msgid "Series"
 msgstr "სერია"
 
-#: qml/Main.qml:246
+#: qml/Main.qml:237
 #, kde-format
 msgctxt "Title of the page with books grouped by what series they are in"
 msgid "Group by Series"
 msgstr "სერიებით დაჯგუფება"
 
-#: qml/Main.qml:250
+#: qml/Main.qml:241
 #, kde-format
 msgctxt "Switch to the listing page showing items grouped by publisher"
 msgid "Publisher"
 msgstr "გამომცემელი"
 
-#: qml/Main.qml:256
+#: qml/Main.qml:247
 #, kde-format
 msgctxt "Switch to the listing page showing items grouped by genres"
 msgid "Keywords"
 msgstr "საკვანძო სიტყვები"
 
-#: qml/Main.qml:258
+#: qml/Main.qml:249
 #, kde-format
 msgctxt "Title of the page with books grouped by genres"
 msgid "Group by Genres"
 msgstr "ჟანრებით დაჯგუფება"
 
-#: qml/Main.qml:336 qml/SettingsPage.qml:17
+#: qml/Main.qml:327 qml/SettingsPage.qml:17
 #, kde-format
 msgid "Settings"
 msgstr "მორგება"
 
-#: qml/Main.qml:344
+#: qml/Main.qml:335
 #, kde-format
 msgctxt "@action:button"
 msgid "Add Books…"
 msgstr "წიგნის დამატება…"
 
-#: qml/Main.qml:365
+#: qml/Main.qml:356
 #, kde-format
 msgid "Please choose files"
 msgstr "გთხოვთ, აირჩიოთ ფაილები"
+
+#: qml/SearchModel.qml:38
+#, kde-format
+msgctxt "@item:inlistbox"
+msgid "Chapter %1"
+msgstr ""
 
 #: qml/SettingsPage.qml:20
 #, kde-format
@@ -503,6 +576,10 @@ msgstr "სარჩევის დახურვა"
 msgctxt "@info:title"
 msgid "Table of Contents"
 msgstr "სარჩევი"
+
+#~ msgctxt "Name filter for EPUB files"
+#~ msgid "eBook files (*.epub *.cb* *.fb2 *.fb2zip)"
+#~ msgstr "eBook ფაილები (*.epub *.cb* *.fb2 *.fb2zip)"
 
 #~ msgid "EPub Reader"
 #~ msgstr "EPub -ის წამკითხველი"
