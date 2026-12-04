@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: arianna\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-10-27 00:57+0000\n"
+"POT-Creation-Date: 2026-12-04 03:09+0000\n"
 "PO-Revision-Date: 2025-11-18 19:18+0200\n"
 "Last-Translator: Toms Trasuns <toms.trasuns@posteo.net>\n"
 "Language-Team: Latvian <kde-i18n-doc@kde.org>\n"
@@ -18,42 +18,42 @@ msgstr ""
 "2);\n"
 "X-Generator: Lokalize 25.08.3\n"
 
-#: epubcontainer.cpp:35
+#: epubcontainer.cpp:38
 #, kde-format
 msgid "Failed to open %1"
 msgstr "Neizdevās atvērt „%1“"
 
-#: epubcontainer.cpp:42
+#: epubcontainer.cpp:45
 #, kde-format
 msgid "Failed to read %1"
 msgstr "Neizdevās nolasīt „%1“"
 
-#: epubcontainer.cpp:62
+#: epubcontainer.cpp:65
 #, kde-format
 msgid "Unable to open file %1"
 msgstr "Neizdevās atvērt datni „%1“"
 
-#: epubcontainer.cpp:104
+#: epubcontainer.cpp:120
 #, kde-format
 msgid "Unable to find mimetype in file"
 msgstr "Neizdevās datnē atrast MIME tipu"
 
-#: epubcontainer.cpp:124
+#: epubcontainer.cpp:140
 #, kde-format
 msgid "Unable to find container information"
 msgstr "Neizdevās atrast informāciju par konteineru"
 
-#: epubcontainer.cpp:155
+#: epubcontainer.cpp:171
 #, kde-format
 msgid "Unable to find and use any content files"
 msgstr "Neizdevās atrast un izmantot satura datnes"
 
-#: epubcontainer.cpp:163
+#: epubcontainer.cpp:179
 #, kde-format
 msgid "Malformed metadata, unable to get content metadata path"
 msgstr "Nekorekti metadati — neizdodas iegūt ceļu uz satura metadatiem"
 
-#: epubcontainer.cpp:208
+#: epubcontainer.cpp:224
 #, kde-format
 msgid "Table of Contents"
 msgstr "Satura rādītājs"
@@ -95,38 +95,38 @@ msgstr "„Epub“ datņu lasītājs"
 msgid "Epub file to open"
 msgstr "Atveramā „Epub“ datne"
 
-#: qml/BookDetailsPage.qml:17
+#: qml/BookDetailsPage.qml:36
 #, kde-format
 msgctxt "@info:title"
 msgid "Book Details"
 msgstr "Vairāk par grāmatu"
 
-#: qml/BookDetailsPage.qml:27
+#: qml/BookDetailsPage.qml:50
 #, kde-format
 msgid "Author:"
 msgstr "Autors:"
 
-#: qml/BookDetailsPage.qml:39
+#: qml/BookDetailsPage.qml:62
 #, kde-format
 msgid "Description:"
 msgstr "Apraksts:"
 
-#: qml/BookDetailsPage.qml:51
+#: qml/BookDetailsPage.qml:74
 #, kde-format
 msgid "Publisher:"
 msgstr "Izdevējs:"
 
-#: qml/BookDetailsPage.qml:63
+#: qml/BookDetailsPage.qml:86
 #, kde-format
 msgid "Language:"
 msgstr "Valoda:"
 
-#: qml/BookDetailsPage.qml:75
+#: qml/BookDetailsPage.qml:99
 #, kde-format
 msgid "Publishing date:"
 msgstr "Izdošanas datums:"
 
-#: qml/BookDetailsPage.qml:86
+#: qml/BookDetailsPage.qml:117
 #, kde-format
 msgid "Copyright:"
 msgstr "Autortiesības:"
@@ -136,18 +136,18 @@ msgstr "Autortiesības:"
 msgid "Color theme"
 msgstr "Krāsu motīvs"
 
-#: qml/EpubViewerPage.qml:81 qml/EpubViewerPage.qml:290
-#: qml/EpubViewerPage.qml:294
+#: qml/EpubViewerPage.qml:81 qml/EpubViewerPage.qml:294
+#: qml/EpubViewerPage.qml:298
 #, kde-format
 msgid "Loading"
 msgstr "Ielādē"
 
-#: qml/EpubViewerPage.qml:83 qml/Main.qml:169
+#: qml/EpubViewerPage.qml:83
 #, kde-format
 msgid "No search results"
 msgstr "Neko neatrada"
 
-#: qml/EpubViewerPage.qml:127
+#: qml/EpubViewerPage.qml:127 qml/Main.qml:107
 #, kde-format
 msgctxt "@action:intoolbar"
 msgid "Search"
@@ -158,129 +158,129 @@ msgstr "Meklēt"
 msgid "Book Details"
 msgstr "Vairāk par grāmatu"
 
-#: qml/EpubViewerPage.qml:156
+#: qml/EpubViewerPage.qml:158
 #, kde-format
 msgid "No book selected"
 msgstr "Nav atlasīta grāmata"
 
-#: qml/EpubViewerPage.qml:159
+#: qml/EpubViewerPage.qml:161
 #, kde-format
 msgid "Open file"
 msgstr "Atvērt datni"
 
-#: qml/EpubViewerPage.qml:180
+#: qml/EpubViewerPage.qml:182
 #, kde-format
 msgid "Please choose a file"
 msgstr "Izvēlieties datni"
 
-#: qml/EpubViewerPage.qml:181 qml/Main.qml:366
+#: qml/EpubViewerPage.qml:184 qml/Main.qml:358
 #, kde-format
 msgctxt "Name filter for EPUB files"
 msgid "eBook files (*.epub *.cb* *.fb2 *.fb2zip)"
 msgstr "E-grāmatu datnes (*.epub *.cb* *.fb2 *.fb2zip)"
 
-#: qml/EpubViewerPage.qml:230
+#: qml/EpubViewerPage.qml:234
 #, kde-format
 msgid "Copy"
 msgstr "Kopēt"
 
-#: qml/EpubViewerPage.qml:236
+#: qml/EpubViewerPage.qml:240
 #, kde-format
 msgid "Find"
 msgstr "Atrast"
 
-#: qml/EpubViewerPage.qml:269
+#: qml/EpubViewerPage.qml:273
 #, kde-format
 msgctxt "Book reading progress"
 msgid "%1%"
 msgstr "%1%"
 
-#: qml/EpubViewerPage.qml:289
+#: qml/EpubViewerPage.qml:293
 #, kde-format
 msgid "Time left in chapter:"
 msgstr "Atlikušais laiks nodaļai"
 
-#: qml/EpubViewerPage.qml:293
+#: qml/EpubViewerPage.qml:297
 #, kde-format
 msgid "Time left in book:"
 msgstr "Atlikušais laiks grāmatai"
 
-#: qml/EpubViewerPage.qml:304
+#: qml/EpubViewerPage.qml:308
 #, kde-format
 msgid "Previous Page"
 msgstr "Iepriekšējā lapa"
 
-#: qml/EpubViewerPage.qml:330
+#: qml/EpubViewerPage.qml:334
 #, kde-format
 msgid "Next Page"
 msgstr "Nākamā lapa"
 
-#: qml/EpubViewerPage.qml:365
+#: qml/EpubViewerPage.qml:369
 #, kde-format
 msgid "Loc. %s of %s"
 msgstr "%s. vieta no %s"
 
-#: qml/EpubViewerPage.qml:366
+#: qml/EpubViewerPage.qml:370
 #, kde-format
 msgid "Page %s of %s"
 msgstr "%s. lapa no %s"
 
-#: qml/EpubViewerPage.qml:367
+#: qml/EpubViewerPage.qml:371
 #, kde-format
 msgid "Page %s"
 msgstr "%s. lapa"
 
-#: qml/EpubViewerPage.qml:368
+#: qml/EpubViewerPage.qml:372
 #, kde-format
 msgid "Close"
 msgstr "Aizvērt"
 
-#: qml/EpubViewerPage.qml:370
+#: qml/EpubViewerPage.qml:374
 #, kde-format
 msgid "Footnote"
 msgstr "Vēre"
 
-#: qml/EpubViewerPage.qml:371
+#: qml/EpubViewerPage.qml:375
 #, kde-format
 msgid "Go to Footnote"
 msgstr "Iet uz vēri"
 
-#: qml/EpubViewerPage.qml:372
+#: qml/EpubViewerPage.qml:376
 #, kde-format
 msgid "Endnote"
 msgstr "Beigu vēre"
 
-#: qml/EpubViewerPage.qml:373
+#: qml/EpubViewerPage.qml:377
 #, kde-format
 msgid "Go to Endnote"
 msgstr "Iet uz beigu vēri"
 
-#: qml/EpubViewerPage.qml:374
+#: qml/EpubViewerPage.qml:378
 #, kde-format
 msgid "Note"
 msgstr "Piezīme"
 
-#: qml/EpubViewerPage.qml:375
+#: qml/EpubViewerPage.qml:379
 #, kde-format
 msgid "Go to Note"
 msgstr "Iet uz piezīmi"
 
-#: qml/EpubViewerPage.qml:376
+#: qml/EpubViewerPage.qml:380
 #, kde-format
 msgid "Definition"
 msgstr "Definīcija"
 
-#: qml/EpubViewerPage.qml:377
+#: qml/EpubViewerPage.qml:381
 #, kde-format
 msgid "Go to Definition"
 msgstr "Iet uz definīciju"
 
-#: qml/EpubViewerPage.qml:378
+#: qml/EpubViewerPage.qml:382
 #, kde-format
 msgid "Bibliography"
 msgstr "Bibliogrāfija"
 
-#: qml/EpubViewerPage.qml:379
+#: qml/EpubViewerPage.qml:383
 #, kde-format
 msgid "Go to Bibliography"
 msgstr "Iet uz bibliogrāfiju"
@@ -308,29 +308,29 @@ msgctxt "@info placeholder"
 msgid "Add some books"
 msgstr "Pievienojiet grāmatas"
 
-#: qml/Main.qml:20 qml/Main.qml:304
+#: qml/Main.qml:20 qml/Main.qml:295
 #, kde-format
 msgid "Arianna"
 msgstr "Arianna"
 
-#: qml/Main.qml:205
+#: qml/Main.qml:196
 #, kde-format
 msgctxt "Switch to the listing page showing the most recently read books"
 msgid "Home"
 msgstr "Mājas"
 
-#: qml/Main.qml:209
+#: qml/Main.qml:200
 #, kde-format
 msgid "Home"
 msgstr "Mājas"
 
-#: qml/Main.qml:212
+#: qml/Main.qml:203
 #, kde-format
 msgctxt "Switch to the listing page showing the most recently discovered books"
 msgid "Recently Added Books"
 msgstr "Nesen pievienotās grāmatas"
 
-#: qml/Main.qml:218
+#: qml/Main.qml:209
 #, kde-format
 msgctxt ""
 "Open a book from somewhere on disk (uses the open dialog, or a drilldown on "
@@ -338,13 +338,13 @@ msgctxt ""
 msgid "Open Other..."
 msgstr "Atvērt citu..."
 
-#: qml/Main.qml:226
+#: qml/Main.qml:217
 #, kde-format
 msgctxt "Open the settings page"
 msgid "Settings"
 msgstr "Iestatījumi"
 
-#: qml/Main.qml:235
+#: qml/Main.qml:226
 #, kde-format
 msgctxt ""
 "Heading for switching to listing page showing items grouped by some "
@@ -352,54 +352,54 @@ msgctxt ""
 msgid "Group By"
 msgstr "Kārtot pēc"
 
-#: qml/Main.qml:238
+#: qml/Main.qml:229
 #, kde-format
 msgctxt "Switch to the listing page showing items grouped by author"
 msgid "Author"
 msgstr "Autors"
 
-#: qml/Main.qml:244
+#: qml/Main.qml:235
 #, kde-format
 msgctxt "Switch to the listing page showing items grouped by series"
 msgid "Series"
 msgstr "Sērija"
 
-#: qml/Main.qml:246
+#: qml/Main.qml:237
 #, kde-format
 msgctxt "Title of the page with books grouped by what series they are in"
 msgid "Group by Series"
 msgstr "Sakārtots pēc sērijas"
 
-#: qml/Main.qml:250
+#: qml/Main.qml:241
 #, kde-format
 msgctxt "Switch to the listing page showing items grouped by publisher"
 msgid "Publisher"
 msgstr "Izdevējs"
 
-#: qml/Main.qml:256
+#: qml/Main.qml:247
 #, kde-format
 msgctxt "Switch to the listing page showing items grouped by genres"
 msgid "Keywords"
 msgstr "Atslēgas vārdi"
 
-#: qml/Main.qml:258
+#: qml/Main.qml:249
 #, kde-format
 msgctxt "Title of the page with books grouped by genres"
 msgid "Group by Genres"
 msgstr "Sakārtots pēc žanra"
 
-#: qml/Main.qml:336 qml/SettingsPage.qml:17
+#: qml/Main.qml:327 qml/SettingsPage.qml:17
 #, kde-format
 msgid "Settings"
 msgstr "Iestatījumi"
 
-#: qml/Main.qml:344
+#: qml/Main.qml:335
 #, kde-format
 msgctxt "@action:button"
 msgid "Add Books…"
 msgstr "Pievienot grāmatas…"
 
-#: qml/Main.qml:365
+#: qml/Main.qml:356
 #, kde-format
 msgid "Please choose files"
 msgstr "Izvēlieties datnes"
