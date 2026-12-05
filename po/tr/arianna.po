@@ -7,7 +7,7 @@ msgstr ""
 "Project-Id-Version: arianna\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-04 00:58+0000\n"
-"PO-Revision-Date: 2026-11-23 17:55+0300\n"
+"PO-Revision-Date: 2026-12-04 17:33+0300\n"
 "Last-Translator: Emir SARI <emir_sari@icloud.com>\n"
 "Language-Team: Turkish <kde-l10n-tr@kde.org>\n"
 "Language: tr\n"
@@ -85,16 +85,14 @@ msgid "Your emails"
 msgstr "emir_sari@icloud.com"
 
 #: main.cpp:59
-#, fuzzy, kde-format
-#| msgid "Epub reader"
+#, kde-format
 msgid "E-book reader"
-msgstr "Epub Okuyucusu"
+msgstr "E-kitap Okuyucusu"
 
 #: main.cpp:60
-#, fuzzy, kde-format
-#| msgid "Epub file to open"
+#, kde-format
 msgid "Book file to open"
-msgstr "Açılacak Epub dosyası"
+msgstr "Açılacak kitap dosyası"
 
 #: qml/BookDetailsPage.qml:36
 #, kde-format
@@ -138,16 +136,14 @@ msgid "Color theme"
 msgstr "Renk şeması"
 
 #: qml/EpubViewerPage.qml:89
-#, fuzzy, kde-format
-#| msgctxt "@action:intoolbar"
-#| msgid "Search"
+#, kde-format
 msgid "Searching…"
-msgstr "Ara"
+msgstr "Aranıyor…"
 
 #: qml/EpubViewerPage.qml:91
 #, kde-format
 msgid "Could not search this book"
-msgstr ""
+msgstr "Bu kitap aranamadı"
 
 #: qml/EpubViewerPage.qml:93
 #, kde-format
@@ -158,13 +154,13 @@ msgstr "Arama sonucu yok"
 #, kde-format
 msgctxt "@action:intoolbar"
 msgid "Back in Book"
-msgstr ""
+msgstr "Kitapta Geriye"
 
 #: qml/EpubViewerPage.qml:147
 #, kde-format
 msgctxt "@action:intoolbar"
 msgid "Forward in Book"
-msgstr ""
+msgstr "Kitapta İleriye"
 
 #: qml/EpubViewerPage.qml:154
 #, kde-format
@@ -196,7 +192,7 @@ msgstr "Dosya Seç"
 #, kde-format
 msgctxt "@item:inlistbox File format filter"
 msgid "eBook files (%1)"
-msgstr ""
+msgstr "E-kitap dosyaları (%1)"
 
 #: qml/EpubViewerPage.qml:262
 #, kde-format
@@ -212,19 +208,19 @@ msgstr "Bul"
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Export Quote as Image…"
-msgstr ""
+msgstr "Alıntıyı Görsel Olarak Dışa Aktar…"
 
 #: qml/EpubViewerPage.qml:296
 #, kde-format
 msgctxt "@title:window"
 msgid "Export Quote as Image"
-msgstr ""
+msgstr "Alıntıyı Görsel Olarak Dışa Aktar…"
 
 #: qml/EpubViewerPage.qml:299
 #, kde-format
 msgctxt "@item:inlistbox File format filter"
 msgid "PNG images (*.png)"
-msgstr ""
+msgstr "PNG görselleri (*.png)"
 
 #: qml/EpubViewerPage.qml:334
 #, kde-format
@@ -260,12 +256,12 @@ msgstr "Sonraki Sayfa"
 #: qml/EpubViewerPage.qml:433
 #, kde-format
 msgid "Loc. %s of %s"
-msgstr "Konum %s/%s"
+msgstr "Konum %s / %s"
 
 #: qml/EpubViewerPage.qml:434
 #, kde-format
 msgid "Page %s of %s"
-msgstr "Sayfa %s/%s"
+msgstr "Sayfa %s / %s"
 
 #: qml/EpubViewerPage.qml:435
 #, kde-format
@@ -331,19 +327,19 @@ msgstr "Bibliyografyaya Git"
 #, kde-format
 msgctxt "@info"
 msgid "Could not open this book."
-msgstr ""
+msgstr "Bu kitap açılamadı."
 
 #: qml/EpubViewerPage.qml:485
 #, kde-format
 msgctxt "@info"
 msgid "Quote image saved."
-msgstr ""
+msgstr "Alıntı görseli kaydedildi."
 
 #: qml/EpubViewerPage.qml:487
 #, kde-format
 msgctxt "@info"
 msgid "Could not save the quote image."
-msgstr ""
+msgstr "Alıntı görseli kaydedilemedi."
 
 #: qml/GridBrowserDelegate.qml:147
 #, kde-format
@@ -377,7 +373,7 @@ msgstr "Arianna"
 #, kde-format
 msgctxt "@info:accessibility"
 msgid "Search library"
-msgstr ""
+msgstr "Kitaplıkta ara"
 
 #: qml/Main.qml:196
 #, kde-format
@@ -474,7 +470,7 @@ msgstr "Dosyalar Seç"
 #, kde-format
 msgctxt "@item:inlistbox"
 msgid "Chapter %1"
-msgstr ""
+msgstr "Fasıl %1"
 
 #: qml/SettingsPage.qml:20
 #, kde-format

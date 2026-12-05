@@ -7,7 +7,7 @@ msgstr ""
 "Project-Id-Version: arianna\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-04 00:58+0000\n"
-"PO-Revision-Date: 2025-11-16 08:21+0100\n"
+"PO-Revision-Date: 2026-12-04 07:31+0100\n"
 "Last-Translator: Matjaž Jeran <matjaz.jeran@amis.net>\n"
 "Language-Team: Slovenian <lugos-slo@lugos.si>\n"
 "Language: sl\n"
@@ -16,7 +16,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=4; plural=(n%100==1 ? 1 : n%100==2 ? 2 : n%100==3 || n"
 "%100==4 ? 3 : 0);\n"
-"X-Generator: Poedit 3.8\n"
+"X-Generator: Poedit 3.10\n"
 
 #: epubcontainer.cpp:38
 #, kde-format
@@ -87,16 +87,14 @@ msgid "Your emails"
 msgstr "matjaz.jeran@amis.net"
 
 #: main.cpp:59
-#, fuzzy, kde-format
-#| msgid "Epub reader"
+#, kde-format
 msgid "E-book reader"
-msgstr "Bralnik Epub"
+msgstr "Bralnik e-knjig"
 
 #: main.cpp:60
-#, fuzzy, kde-format
-#| msgid "Epub file to open"
+#, kde-format
 msgid "Book file to open"
-msgstr "Datoteka epub za odpiranje"
+msgstr "Datoteka knjige za odpiranje"
 
 #: qml/BookDetailsPage.qml:36
 #, kde-format
@@ -140,16 +138,14 @@ msgid "Color theme"
 msgstr "Barvna tema"
 
 #: qml/EpubViewerPage.qml:89
-#, fuzzy, kde-format
-#| msgctxt "@action:intoolbar"
-#| msgid "Search"
+#, kde-format
 msgid "Searching…"
-msgstr "Išči"
+msgstr "Iskanje…"
 
 #: qml/EpubViewerPage.qml:91
 #, kde-format
 msgid "Could not search this book"
-msgstr ""
+msgstr "Te knjige ni bilo mogoče preiskati"
 
 #: qml/EpubViewerPage.qml:93
 #, kde-format
@@ -160,13 +156,13 @@ msgstr "Ni zadetkov iskanja"
 #, kde-format
 msgctxt "@action:intoolbar"
 msgid "Back in Book"
-msgstr ""
+msgstr "Nazaj v knjigi"
 
 #: qml/EpubViewerPage.qml:147
 #, kde-format
 msgctxt "@action:intoolbar"
 msgid "Forward in Book"
-msgstr ""
+msgstr "Naprej v knjigi"
 
 #: qml/EpubViewerPage.qml:154
 #, kde-format
@@ -198,7 +194,7 @@ msgstr "Izberite datoteko"
 #, kde-format
 msgctxt "@item:inlistbox File format filter"
 msgid "eBook files (%1)"
-msgstr ""
+msgstr "datoteke eBook (%1)"
 
 #: qml/EpubViewerPage.qml:262
 #, kde-format
@@ -214,19 +210,19 @@ msgstr "Najdi"
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Export Quote as Image…"
-msgstr ""
+msgstr "Izvozi navedek kot sliko…"
 
 #: qml/EpubViewerPage.qml:296
 #, kde-format
 msgctxt "@title:window"
 msgid "Export Quote as Image"
-msgstr ""
+msgstr "Izvozi navedek kot sliko"
 
 #: qml/EpubViewerPage.qml:299
 #, kde-format
 msgctxt "@item:inlistbox File format filter"
 msgid "PNG images (*.png)"
-msgstr ""
+msgstr "Slike PNG (*.png)"
 
 #: qml/EpubViewerPage.qml:334
 #, kde-format
@@ -333,19 +329,19 @@ msgstr "Pojdi na biliografijo"
 #, kde-format
 msgctxt "@info"
 msgid "Could not open this book."
-msgstr ""
+msgstr "Te knjige ni bilo mogoče odpreti."
 
 #: qml/EpubViewerPage.qml:485
 #, kde-format
 msgctxt "@info"
 msgid "Quote image saved."
-msgstr ""
+msgstr "Slika navedka je shranjena."
 
 #: qml/EpubViewerPage.qml:487
 #, kde-format
 msgctxt "@info"
 msgid "Could not save the quote image."
-msgstr ""
+msgstr "Slike z navedkom ni bilo mogoče shraniti."
 
 #: qml/GridBrowserDelegate.qml:147
 #, kde-format
@@ -379,7 +375,7 @@ msgstr "Arianna"
 #, kde-format
 msgctxt "@info:accessibility"
 msgid "Search library"
-msgstr ""
+msgstr "Preišči knjižnico"
 
 #: qml/Main.qml:196
 #, kde-format
@@ -476,7 +472,7 @@ msgstr "Izberite datoteke"
 #, kde-format
 msgctxt "@item:inlistbox"
 msgid "Chapter %1"
-msgstr ""
+msgstr "Poglavje %1"
 
 #: qml/SettingsPage.qml:20
 #, kde-format

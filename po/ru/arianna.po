@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: arianna\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-04 00:58+0000\n"
-"PO-Revision-Date: 2026-11-11 22:59+0200\n"
+"PO-Revision-Date: 2026-12-04 07:44+0200\n"
 "Last-Translator: Alexander Yavorsky <kekcuha@gmail.com>\n"
 "Language-Team: Russian <kde-russian@lists.kde.ru>\n"
 "Language: ru\n"
@@ -87,16 +87,14 @@ msgid "Your emails"
 msgstr "translation-team@basealt.ru"
 
 #: main.cpp:59
-#, fuzzy, kde-format
-#| msgid "Epub reader"
+#, kde-format
 msgid "E-book reader"
-msgstr "Программа для чтения EPub"
+msgstr "Программа для чтения электронных книг"
 
 #: main.cpp:60
-#, fuzzy, kde-format
-#| msgid "Epub file to open"
+#, kde-format
 msgid "Book file to open"
-msgstr "Файл EPub, который следует открыть"
+msgstr "Файл книги, который следует открыть"
 
 #: qml/BookDetailsPage.qml:36
 #, kde-format
@@ -140,16 +138,14 @@ msgid "Color theme"
 msgstr "Цветовая схема"
 
 #: qml/EpubViewerPage.qml:89
-#, fuzzy, kde-format
-#| msgctxt "@action:intoolbar"
-#| msgid "Search"
+#, kde-format
 msgid "Searching…"
-msgstr "Поиск"
+msgstr "Поиск…"
 
 #: qml/EpubViewerPage.qml:91
 #, kde-format
 msgid "Could not search this book"
-msgstr ""
+msgstr "Не удалось выполнить поиск по этой книге"
 
 #: qml/EpubViewerPage.qml:93
 #, kde-format
@@ -160,13 +156,13 @@ msgstr "Поиск не принёс результатов"
 #, kde-format
 msgctxt "@action:intoolbar"
 msgid "Back in Book"
-msgstr ""
+msgstr "Назад по книге"
 
 #: qml/EpubViewerPage.qml:147
 #, kde-format
 msgctxt "@action:intoolbar"
 msgid "Forward in Book"
-msgstr ""
+msgstr "Вперёд по книге"
 
 #: qml/EpubViewerPage.qml:154
 #, kde-format
@@ -198,7 +194,7 @@ msgstr "Выберите файл"
 #, kde-format
 msgctxt "@item:inlistbox File format filter"
 msgid "eBook files (%1)"
-msgstr ""
+msgstr "Электронные книги (%1)"
 
 #: qml/EpubViewerPage.qml:262
 #, kde-format
@@ -214,19 +210,19 @@ msgstr "Найти"
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Export Quote as Image…"
-msgstr ""
+msgstr "Экспортировать цитату как изображение…"
 
 #: qml/EpubViewerPage.qml:296
 #, kde-format
 msgctxt "@title:window"
 msgid "Export Quote as Image"
-msgstr ""
+msgstr "Экспорт цитаты как изображения"
 
 #: qml/EpubViewerPage.qml:299
 #, kde-format
 msgctxt "@item:inlistbox File format filter"
 msgid "PNG images (*.png)"
-msgstr ""
+msgstr "Изображения PNG (*.png)"
 
 #: qml/EpubViewerPage.qml:334
 #, kde-format
@@ -333,19 +329,19 @@ msgstr "Перейти к библиографии"
 #, kde-format
 msgctxt "@info"
 msgid "Could not open this book."
-msgstr ""
+msgstr "Не удалось открыть эту книгу."
 
 #: qml/EpubViewerPage.qml:485
 #, kde-format
 msgctxt "@info"
 msgid "Quote image saved."
-msgstr ""
+msgstr "Изображение цитаты сохранено."
 
 #: qml/EpubViewerPage.qml:487
 #, kde-format
 msgctxt "@info"
 msgid "Could not save the quote image."
-msgstr ""
+msgstr "Не удалось сохранить изображение цитаты."
 
 #: qml/GridBrowserDelegate.qml:147
 #, kde-format
@@ -379,7 +375,7 @@ msgstr "Arianna"
 #, kde-format
 msgctxt "@info:accessibility"
 msgid "Search library"
-msgstr ""
+msgstr "Поиск по библиотеке"
 
 #: qml/Main.qml:196
 #, kde-format
@@ -476,7 +472,7 @@ msgstr "Выберите файлы"
 #, kde-format
 msgctxt "@item:inlistbox"
 msgid "Chapter %1"
-msgstr ""
+msgstr "Глава %1"
 
 #: qml/SettingsPage.qml:20
 #, kde-format

@@ -1,14 +1,14 @@
 # Spanish translations for arianna.po package.
-# Copyright (C) 2022-2025 This file is copyright:
+# Copyright (C) 2022-2026 This file is copyright:
 # This file is distributed under the same license as the arianna package.
 #
-# SPDX-FileCopyrightText: 2022, 2023, 2024, 2025 Eloy Cuadra <ecuadra@eloihr.net>
+# SPDX-FileCopyrightText: 2022-2026 Eloy Cuadra <ecuadra@eloihr.net>
 msgid ""
 msgstr ""
 "Project-Id-Version: arianna\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-04 00:58+0000\n"
-"PO-Revision-Date: 2025-11-19 00:54+0100\n"
+"PO-Revision-Date: 2026-12-05 00:20+0100\n"
 "Last-Translator: Eloy Cuadra <ecuadra@eloihr.net>\n"
 "Language-Team: Spanish <kde-l10n-es@kde.org>\n"
 "Language: es\n"
@@ -16,7 +16,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Lokalize 25.08.3\n"
+"X-Generator: Lokalize 26.08.3\n"
 
 #: epubcontainer.cpp:38
 #, kde-format
@@ -88,16 +88,14 @@ msgid "Your emails"
 msgstr "ecuadra@eloihr.net"
 
 #: main.cpp:59
-#, fuzzy, kde-format
-#| msgid "Epub reader"
+#, kde-format
 msgid "E-book reader"
-msgstr "Lector de EPub"
+msgstr "Lector de libros electrónicos"
 
 #: main.cpp:60
-#, fuzzy, kde-format
-#| msgid "Epub file to open"
+#, kde-format
 msgid "Book file to open"
-msgstr "Archivo EPub a abrir"
+msgstr "Archivo de libro a abrir"
 
 #: qml/BookDetailsPage.qml:36
 #, kde-format
@@ -141,16 +139,14 @@ msgid "Color theme"
 msgstr "Tema de color"
 
 #: qml/EpubViewerPage.qml:89
-#, fuzzy, kde-format
-#| msgctxt "@action:intoolbar"
-#| msgid "Search"
+#, kde-format
 msgid "Searching…"
-msgstr "Buscar"
+msgstr "Buscando…"
 
 #: qml/EpubViewerPage.qml:91
 #, kde-format
 msgid "Could not search this book"
-msgstr ""
+msgstr "No se ha podido buscar este libro"
 
 #: qml/EpubViewerPage.qml:93
 #, kde-format
@@ -161,13 +157,13 @@ msgstr "La búsqueda no ha producido ningún resultado"
 #, kde-format
 msgctxt "@action:intoolbar"
 msgid "Back in Book"
-msgstr ""
+msgstr "Retroceder en el libro"
 
 #: qml/EpubViewerPage.qml:147
 #, kde-format
 msgctxt "@action:intoolbar"
 msgid "Forward in Book"
-msgstr ""
+msgstr "Avanzar en el libro"
 
 #: qml/EpubViewerPage.qml:154
 #, kde-format
@@ -199,7 +195,7 @@ msgstr "Escoja un archivo"
 #, kde-format
 msgctxt "@item:inlistbox File format filter"
 msgid "eBook files (%1)"
-msgstr ""
+msgstr "Archivos de libros electrónicos (%1)"
 
 #: qml/EpubViewerPage.qml:262
 #, kde-format
@@ -215,19 +211,19 @@ msgstr "Buscar"
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Export Quote as Image…"
-msgstr ""
+msgstr "Exportar cita como imagen…"
 
 #: qml/EpubViewerPage.qml:296
 #, kde-format
 msgctxt "@title:window"
 msgid "Export Quote as Image"
-msgstr ""
+msgstr "Exportar cita como imagen"
 
 #: qml/EpubViewerPage.qml:299
 #, kde-format
 msgctxt "@item:inlistbox File format filter"
 msgid "PNG images (*.png)"
-msgstr ""
+msgstr "Imágenes PNG (*.png)"
 
 #: qml/EpubViewerPage.qml:334
 #, kde-format
@@ -334,19 +330,19 @@ msgstr "Ir a bibliografía"
 #, kde-format
 msgctxt "@info"
 msgid "Could not open this book."
-msgstr ""
+msgstr "No se ha podido abrir este libro."
 
 #: qml/EpubViewerPage.qml:485
 #, kde-format
 msgctxt "@info"
 msgid "Quote image saved."
-msgstr ""
+msgstr "Imagen de la cita guardada."
 
 #: qml/EpubViewerPage.qml:487
 #, kde-format
 msgctxt "@info"
 msgid "Could not save the quote image."
-msgstr ""
+msgstr "No se ha podido guardar la imagen de la cita."
 
 #: qml/GridBrowserDelegate.qml:147
 #, kde-format
@@ -380,7 +376,7 @@ msgstr "Arianna"
 #, kde-format
 msgctxt "@info:accessibility"
 msgid "Search library"
-msgstr ""
+msgstr "Buscar en la biblioteca"
 
 #: qml/Main.qml:196
 #, kde-format
@@ -477,7 +473,7 @@ msgstr "Escoja archivos"
 #, kde-format
 msgctxt "@item:inlistbox"
 msgid "Chapter %1"
-msgstr ""
+msgstr "Capítulo %1"
 
 #: qml/SettingsPage.qml:20
 #, kde-format
@@ -576,13 +572,3 @@ msgstr "Cerrar el índice"
 msgctxt "@info:title"
 msgid "Table of Contents"
 msgstr "Índice"
-
-#~ msgctxt "Name filter for EPUB files"
-#~ msgid "eBook files (*.epub *.cb* *.fb2 *.fb2zip)"
-#~ msgstr "Archivos eBook (*.epub *.cb* *.fb2 *.fb2zip)"
-
-#~ msgid "EPub Reader"
-#~ msgstr "Lector de EPub"
-
-#~ msgid "2022 Niccolò Venerandi <niccolo@venerandi.com>"
-#~ msgstr "2022 Niccolò Venerandi <niccolo@venerandi.com>"

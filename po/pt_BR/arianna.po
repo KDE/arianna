@@ -3,22 +3,22 @@
 #
 # Luiz Fernando Ranghetti <elchevive@opensuse.org>, 2023.
 # SPDX-FileCopyrightText: 2024 Geraldo Simiao <geraldosimiao@fedoraproject.org>
-# SPDX-FileCopyrightText: 2025 Marcus Gama <marcus.gama@kde.org>
+# SPDX-FileCopyrightText: 2025-2026 Marcus Gama <marcus.gama@kde.org>
 # SPDX-FileCopyrightText: 2025, 2026 Guilherme Marçal Silva <guimarcalsilva@gmail.com>
 msgid ""
 msgstr ""
 "Project-Id-Version: arianna\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-04 00:58+0000\n"
-"PO-Revision-Date: 2026-03-06 15:57-0300\n"
-"Last-Translator: Guilherme Marçal Silva <guimarcalsilva@gmail.com>\n"
+"PO-Revision-Date: 2026-12-04 09:14-0300\n"
+"Last-Translator: Marcus Gama <marcus.gama@kde.org>\n"
 "Language-Team: Brazilian Portuguese <kde-i18n-pt_BR@kde.org>\n"
 "Language: pt_BR\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
-"X-Generator: Lokalize 25.12.2\n"
+"X-Generator: Lokalize 26.08.3\n"
 
 #: epubcontainer.cpp:38
 #, kde-format
@@ -90,16 +90,14 @@ msgid "Your emails"
 msgstr "geraldosimiao@fedoraproject.org"
 
 #: main.cpp:59
-#, fuzzy, kde-format
-#| msgid "Epub reader"
+#, kde-format
 msgid "E-book reader"
-msgstr "Leitor de epub"
+msgstr "Leitor de e-book"
 
 #: main.cpp:60
-#, fuzzy, kde-format
-#| msgid "Epub file to open"
+#, kde-format
 msgid "Book file to open"
-msgstr "Arquivo epub a abrir"
+msgstr "Arquivo de livro a abrir"
 
 #: qml/BookDetailsPage.qml:36
 #, kde-format
@@ -143,16 +141,14 @@ msgid "Color theme"
 msgstr "Tema de cores"
 
 #: qml/EpubViewerPage.qml:89
-#, fuzzy, kde-format
-#| msgctxt "@action:intoolbar"
-#| msgid "Search"
+#, kde-format
 msgid "Searching…"
-msgstr "Pesquisar"
+msgstr "Pesquisando…"
 
 #: qml/EpubViewerPage.qml:91
 #, kde-format
 msgid "Could not search this book"
-msgstr ""
+msgstr "Não foi possível pesquisar neste livro"
 
 #: qml/EpubViewerPage.qml:93
 #, kde-format
@@ -163,13 +159,13 @@ msgstr "Nenhum resultado na pesquisa"
 #, kde-format
 msgctxt "@action:intoolbar"
 msgid "Back in Book"
-msgstr ""
+msgstr "Para trás no livro"
 
 #: qml/EpubViewerPage.qml:147
 #, kde-format
 msgctxt "@action:intoolbar"
 msgid "Forward in Book"
-msgstr ""
+msgstr "Para frente no livro"
 
 #: qml/EpubViewerPage.qml:154
 #, kde-format
@@ -201,7 +197,7 @@ msgstr "Escolha um arquivo"
 #, kde-format
 msgctxt "@item:inlistbox File format filter"
 msgid "eBook files (%1)"
-msgstr ""
+msgstr "Arquivos eBook (%1)"
 
 #: qml/EpubViewerPage.qml:262
 #, kde-format
@@ -217,19 +213,19 @@ msgstr "Localizar"
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Export Quote as Image…"
-msgstr ""
+msgstr "Exportar citação como imagem…"
 
 #: qml/EpubViewerPage.qml:296
 #, kde-format
 msgctxt "@title:window"
 msgid "Export Quote as Image"
-msgstr ""
+msgstr "Exportar citação como imagem"
 
 #: qml/EpubViewerPage.qml:299
 #, kde-format
 msgctxt "@item:inlistbox File format filter"
 msgid "PNG images (*.png)"
-msgstr ""
+msgstr "Imagens PNG (*.png)"
 
 #: qml/EpubViewerPage.qml:334
 #, kde-format
@@ -336,19 +332,19 @@ msgstr "Ir para a bibliografia"
 #, kde-format
 msgctxt "@info"
 msgid "Could not open this book."
-msgstr ""
+msgstr "Não foi possível abrir este livro."
 
 #: qml/EpubViewerPage.qml:485
 #, kde-format
 msgctxt "@info"
 msgid "Quote image saved."
-msgstr ""
+msgstr "Imagem da citação salva."
 
 #: qml/EpubViewerPage.qml:487
 #, kde-format
 msgctxt "@info"
 msgid "Could not save the quote image."
-msgstr ""
+msgstr "Não foi possível salvar a imagem da citação."
 
 #: qml/GridBrowserDelegate.qml:147
 #, kde-format
@@ -382,7 +378,7 @@ msgstr "Arianna"
 #, kde-format
 msgctxt "@info:accessibility"
 msgid "Search library"
-msgstr ""
+msgstr "Pesquisar biblioteca"
 
 #: qml/Main.qml:196
 #, kde-format
@@ -479,7 +475,7 @@ msgstr "Escolha os arquivos"
 #, kde-format
 msgctxt "@item:inlistbox"
 msgid "Chapter %1"
-msgstr ""
+msgstr "Capítulo %1"
 
 #: qml/SettingsPage.qml:20
 #, kde-format
