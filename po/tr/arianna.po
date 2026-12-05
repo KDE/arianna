@@ -7,7 +7,7 @@ msgstr ""
 "Project-Id-Version: arianna\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-04 03:09+0000\n"
-"PO-Revision-Date: 2026-11-15 19:55+0300\n"
+"PO-Revision-Date: 2026-12-04 17:33+0300\n"
 "Last-Translator: Emir SARI <emir_sari@icloud.com>\n"
 "Language-Team: Turkish <kde-l10n-tr@kde.org>\n"
 "Language: tr\n"
@@ -217,12 +217,12 @@ msgstr "Sonraki Sayfa"
 #: qml/EpubViewerPage.qml:369
 #, kde-format
 msgid "Loc. %s of %s"
-msgstr "Konum %s/%s"
+msgstr "Konum %s / %s"
 
 #: qml/EpubViewerPage.qml:370
 #, kde-format
 msgid "Page %s of %s"
-msgstr "Sayfa %s/%s"
+msgstr "Sayfa %s / %s"
 
 #: qml/EpubViewerPage.qml:371
 #, kde-format
