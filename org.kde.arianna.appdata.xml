@@ -161,7 +161,9 @@
         <ul>
           <li>Added support for PDF, CBZ, FictionBook (FB2 and zipped FB2), MOBI, and Kindle AZW3 files.</li>
           <li xml:lang="ca">S'ha afegit la implementació per als fitxers PDF, CBZ, FictionBook (FB2 i FB2 comprimit), MOBI i AZW3 del Kindle.</li>
+          <li xml:lang="cs">Přidána podpora souborů ve formátech PDF, CBZ, FictionBook (FB2 a FB2 v komprimaci ZIP), MOBI a Kindle AZW3.</li>
           <li xml:lang="es">Añadida compatibilidad con archivos PDF, CBZ, FictionBook (FB2 y FB2 en zip), MOBI y AZW3 de Kindle.</li>
+          <li xml:lang="ka">დამატებულია მხარდაჭერა PDF, CBZ, FictionBook (FB2 და zip FB2), MOBI და Kindle AZW3 ფაილებისთვის.</li>
           <li xml:lang="nl">Ondersteuning toegevoegd voor PDF-, CBZ-, FictionBook- (FB2 en gezipte FB2), MOBI- en Kindle AZW3-bestanden.</li>
           <li xml:lang="pt-BR">Adicionado suporte para arquivos PDF, CBZ, FictionBook (FB2 e FB2 compactado), MOBI e Kindle AZW3.</li>
           <li xml:lang="ru">Добавлена поддержка файлов PDF, CBZ, FictionBook (FB2 и FB2 в архиве ZIP), MOBI и Kindle AZW3.</li>
@@ -170,7 +172,9 @@
           <li xml:lang="uk">Додано підтримку PDF, CBZ, FictionBook (FB2 і стиснутих zip FB2), MOBI і файлів AZW3 Kindle.</li>
           <li>Generate cover thumbnails for EPUB 3 books, including books already in the library.</li>
           <li xml:lang="ca">Genera miniatures de portada per a llibres EPUB 3, inclosos els que ja es troben a la biblioteca.</li>
+          <li xml:lang="cs">Vygenerujte náhledy obálek pro knihy ve formátu EPUB 3, včetně knih, které již jsou v knihovně.</li>
           <li xml:lang="es">Generación de miniaturas de portadas para libros EPUB 3, incluidos los que ya están en la biblioteca.</li>
+          <li xml:lang="ka">შექმენით EPUB 3 წიგნების ყდის მინიატურები, მათ შორის უკვე ბიბლიოთეკაში არსებული წიგნებისთვის.</li>
           <li xml:lang="nl">Genereer omslagminiaturen voor EPUB 3-boeken, inclusief boeken die zich al in de bibliotheek bevinden.</li>
           <li xml:lang="pt-BR">Gera miniaturas de capa para livros no formato EPUB 3, incluindo livros que já estão na biblioteca.</li>
           <li xml:lang="ru">Создание миниатюр обложек для книг EPUB 3, в том числе уже добавленных в библиотеку.</li>
