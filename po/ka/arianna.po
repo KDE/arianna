@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: arianna\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-04 00:58+0000\n"
-"PO-Revision-Date: 2025-11-16 06:29+0100\n"
+"PO-Revision-Date: 2026-12-05 06:40+0100\n"
 "Last-Translator: Temuri Doghonadze <temuri.doghonadze@gmail.com>\n"
 "Language-Team: Georgian <kde-i18n-doc@kde.org>\n"
 "Language: ka\n"
@@ -16,7 +16,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
-"X-Generator: Poedit 3.8\n"
+"X-Generator: Poedit 3.10\n"
 
 #: epubcontainer.cpp:38
 #, kde-format
@@ -88,16 +88,14 @@ msgid "Your emails"
 msgstr "Temuri.doghonadze@gmail.com"
 
 #: main.cpp:59
-#, fuzzy, kde-format
-#| msgid "Epub reader"
+#, kde-format
 msgid "E-book reader"
-msgstr "EPub -ის წამკითხველი"
+msgstr "ელწიგნების წამკითხავი"
 
 #: main.cpp:60
-#, fuzzy, kde-format
-#| msgid "Epub file to open"
+#, kde-format
 msgid "Book file to open"
-msgstr "გასახსნელი Epub ფაილი"
+msgstr "წიგნის ფაილი გასახსნელად"
 
 #: qml/BookDetailsPage.qml:36
 #, kde-format
@@ -141,16 +139,14 @@ msgid "Color theme"
 msgstr "ფერის თემა"
 
 #: qml/EpubViewerPage.qml:89
-#, fuzzy, kde-format
-#| msgctxt "@action:intoolbar"
-#| msgid "Search"
+#, kde-format
 msgid "Searching…"
-msgstr "ძებნა"
+msgstr "ძებნა…"
 
 #: qml/EpubViewerPage.qml:91
 #, kde-format
 msgid "Could not search this book"
-msgstr ""
+msgstr "ამ წიგნში ძებნა შეუძლებელია"
 
 #: qml/EpubViewerPage.qml:93
 #, kde-format
@@ -161,13 +157,13 @@ msgstr "ძებნის შედეგების გარეშე"
 #, kde-format
 msgctxt "@action:intoolbar"
 msgid "Back in Book"
-msgstr ""
+msgstr "წიგნში უკან"
 
 #: qml/EpubViewerPage.qml:147
 #, kde-format
 msgctxt "@action:intoolbar"
 msgid "Forward in Book"
-msgstr ""
+msgstr "წიგნში წინ"
 
 #: qml/EpubViewerPage.qml:154
 #, kde-format
@@ -199,7 +195,7 @@ msgstr "გთხოვთ, აირჩიოთ ფაილი"
 #, kde-format
 msgctxt "@item:inlistbox File format filter"
 msgid "eBook files (%1)"
-msgstr ""
+msgstr "eBook ფაილები (%1)"
 
 #: qml/EpubViewerPage.qml:262
 #, kde-format
@@ -215,19 +211,19 @@ msgstr "მოძებნა"
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Export Quote as Image…"
-msgstr ""
+msgstr "ციტატის გატანა გამოსახულების სახით…"
 
 #: qml/EpubViewerPage.qml:296
 #, kde-format
 msgctxt "@title:window"
 msgid "Export Quote as Image"
-msgstr ""
+msgstr "ციტატის გატანა გამოსახულების სახით"
 
 #: qml/EpubViewerPage.qml:299
 #, kde-format
 msgctxt "@item:inlistbox File format filter"
 msgid "PNG images (*.png)"
-msgstr ""
+msgstr "PNG გამოსახულებები (*.png)"
 
 #: qml/EpubViewerPage.qml:334
 #, kde-format
@@ -334,19 +330,19 @@ msgstr "ბიბლიოგრაფიაზე გადასვლა"
 #, kde-format
 msgctxt "@info"
 msgid "Could not open this book."
-msgstr ""
+msgstr "ამ წიგნის გახსნა შეუძლებელია."
 
 #: qml/EpubViewerPage.qml:485
 #, kde-format
 msgctxt "@info"
 msgid "Quote image saved."
-msgstr ""
+msgstr "ციტატის სურათი შენახულია."
 
 #: qml/EpubViewerPage.qml:487
 #, kde-format
 msgctxt "@info"
 msgid "Could not save the quote image."
-msgstr ""
+msgstr "ციტატის სურათის შენახვა ვერ მოხერხდა."
 
 #: qml/GridBrowserDelegate.qml:147
 #, kde-format
@@ -380,7 +376,7 @@ msgstr "არიანა"
 #, kde-format
 msgctxt "@info:accessibility"
 msgid "Search library"
-msgstr ""
+msgstr "ბიბლიოთეკაში ძებნა"
 
 #: qml/Main.qml:196
 #, kde-format
@@ -477,7 +473,7 @@ msgstr "გთხოვთ, აირჩიოთ ფაილები"
 #, kde-format
 msgctxt "@item:inlistbox"
 msgid "Chapter %1"
-msgstr ""
+msgstr "თავი %1"
 
 #: qml/SettingsPage.qml:20
 #, kde-format
