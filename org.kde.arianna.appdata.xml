@@ -165,6 +165,7 @@
           <li xml:lang="es">Añadida compatibilidad con archivos PDF, CBZ, FictionBook (FB2 y FB2 en zip), MOBI y AZW3 de Kindle.</li>
           <li xml:lang="ia">Addite  supporto pro PDF, CBZ, FictionBook (FB2 e comprimite con zip FB2), MOBI, e files de Kindle AZW3.</li>
           <li xml:lang="ka">დაემატა PDF, CBZ, FictionBook (FB2 და FB2 zip-ში), MOBI, და Kindle AZW3 ფაილების მხარდაჭერა.</li>
+          <li xml:lang="lt">Pridėtas PDF, CBZ, FictionBook (FB2 ir užsegtų FB2), MOBI ir Kindle AZW3 failų palaikymas.</li>
           <li xml:lang="nl">Ondersteuning toegevoegd voor PDF-, CBZ-, FictionBook- (FB2 en gezipte FB2), MOBI- en Kindle AZW3-bestanden.</li>
           <li xml:lang="pt-BR">Adicionado suporte para arquivos PDF, CBZ, FictionBook (FB2 e FB2 compactado), MOBI e Kindle AZW3.</li>
           <li xml:lang="ru">Добавлена поддержка файлов PDF, CBZ, FictionBook (FB2 и FB2 в архиве ZIP), MOBI и Kindle AZW3.</li>
@@ -178,6 +179,7 @@
           <li xml:lang="es">Generación de miniaturas de portadas para libros EPUB 3, incluidos los que ya están en la biblioteca.</li>
           <li xml:lang="ia">Genera miniaturas de copertura prolibros de EPUB 3,includente libros ja in le bibliotheca.</li>
           <li xml:lang="ka">ყდის მინიატურების გენერაცია EPUB 3 წიგნებისთვის იმ წიგნების ჩათვლით რომლებიც უკვე ბიბლიოთეკაშია.</li>
+          <li xml:lang="lt">Generuoti EPUB 3 knygų viršelių miniatiūras, įskaitant knygas, kurios jau yra bibliotekoje.</li>
           <li xml:lang="nl">Genereer omslagminiaturen voor EPUB 3-boeken, inclusief boeken die zich al in de bibliotheek bevinden.</li>
           <li xml:lang="pt-BR">Gera miniaturas de capa para livros no formato EPUB 3, incluindo livros que já estão na biblioteca.</li>
           <li xml:lang="ru">Создание миниатюр обложек для книг EPUB 3, в том числе уже добавленных в библиотеку.</li>
