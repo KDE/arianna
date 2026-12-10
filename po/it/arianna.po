@@ -1,13 +1,13 @@
 # Copyright (C) 2024 This file is copyright:
 # This file is distributed under the same license as the arianna package.
-# SPDX-FileCopyrightText: 2022, 2023, 2024, 2025 Vincenzo Reale <smart2128vr@gmail.com>
+# SPDX-FileCopyrightText: 2022-2026 Vincenzo Reale <smart2128vr@gmail.com>
 #
 msgid ""
 msgstr ""
 "Project-Id-Version: arianna\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-04 00:58+0000\n"
-"PO-Revision-Date: 2025-11-18 10:14+0100\n"
+"PO-Revision-Date: 2026-12-05 10:38+0100\n"
 "Last-Translator: Vincenzo Reale <smart2128vr@gmail.com>\n"
 "Language-Team: Italian <kde-i18n-it@kde.org>\n"
 "Language: it\n"
@@ -15,7 +15,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
-"X-Generator: Lokalize 25.08.3\n"
+"X-Generator: Lokalize 26.08.3\n"
 
 #: epubcontainer.cpp:38
 #, kde-format
@@ -87,16 +87,14 @@ msgid "Your emails"
 msgstr "smart2128vr@gmail.com"
 
 #: main.cpp:59
-#, fuzzy, kde-format
-#| msgid "Epub reader"
+#, kde-format
 msgid "E-book reader"
-msgstr "Lettore Epub"
+msgstr "Lettore di e-book"
 
 #: main.cpp:60
-#, fuzzy, kde-format
-#| msgid "Epub file to open"
+#, kde-format
 msgid "Book file to open"
-msgstr "File epub da aprire"
+msgstr "File del libro da aprire"
 
 #: qml/BookDetailsPage.qml:36
 #, kde-format
@@ -140,16 +138,14 @@ msgid "Color theme"
 msgstr "Tema di colori"
 
 #: qml/EpubViewerPage.qml:89
-#, fuzzy, kde-format
-#| msgctxt "@action:intoolbar"
-#| msgid "Search"
+#, kde-format
 msgid "Searching…"
-msgstr "Cerca"
+msgstr "Ricerca…"
 
 #: qml/EpubViewerPage.qml:91
 #, kde-format
 msgid "Could not search this book"
-msgstr ""
+msgstr "Impossibile ricercare in questo libro"
 
 #: qml/EpubViewerPage.qml:93
 #, kde-format
@@ -160,13 +156,13 @@ msgstr "Nessun risultato trovato"
 #, kde-format
 msgctxt "@action:intoolbar"
 msgid "Back in Book"
-msgstr ""
+msgstr "Indietro nel libro"
 
 #: qml/EpubViewerPage.qml:147
 #, kde-format
 msgctxt "@action:intoolbar"
 msgid "Forward in Book"
-msgstr ""
+msgstr "Avanti nel libro"
 
 #: qml/EpubViewerPage.qml:154
 #, kde-format
@@ -198,7 +194,7 @@ msgstr "Scegli un file"
 #, kde-format
 msgctxt "@item:inlistbox File format filter"
 msgid "eBook files (%1)"
-msgstr ""
+msgstr "File eBook (%1)"
 
 #: qml/EpubViewerPage.qml:262
 #, kde-format
@@ -214,19 +210,19 @@ msgstr "Trova"
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Export Quote as Image…"
-msgstr ""
+msgstr "Esporta citazione come immagine…"
 
 #: qml/EpubViewerPage.qml:296
 #, kde-format
 msgctxt "@title:window"
 msgid "Export Quote as Image"
-msgstr ""
+msgstr "Esporta citazione come immagine"
 
 #: qml/EpubViewerPage.qml:299
 #, kde-format
 msgctxt "@item:inlistbox File format filter"
 msgid "PNG images (*.png)"
-msgstr ""
+msgstr "Immagini PNG (*.png)"
 
 #: qml/EpubViewerPage.qml:334
 #, kde-format
@@ -333,19 +329,19 @@ msgstr "Vai alla bibliografia"
 #, kde-format
 msgctxt "@info"
 msgid "Could not open this book."
-msgstr ""
+msgstr "Impossibile aprire questo libro."
 
 #: qml/EpubViewerPage.qml:485
 #, kde-format
 msgctxt "@info"
 msgid "Quote image saved."
-msgstr ""
+msgstr "Immagine della citazione salvata."
 
 #: qml/EpubViewerPage.qml:487
 #, kde-format
 msgctxt "@info"
 msgid "Could not save the quote image."
-msgstr ""
+msgstr "Impossibile salvare l'immagine della citazione."
 
 #: qml/GridBrowserDelegate.qml:147
 #, kde-format
@@ -379,7 +375,7 @@ msgstr "Arianna"
 #, kde-format
 msgctxt "@info:accessibility"
 msgid "Search library"
-msgstr ""
+msgstr "Cerca nella libreria"
 
 #: qml/Main.qml:196
 #, kde-format
@@ -476,7 +472,7 @@ msgstr "Scegli i file"
 #, kde-format
 msgctxt "@item:inlistbox"
 msgid "Chapter %1"
-msgstr ""
+msgstr "Capitolo %1"
 
 #: qml/SettingsPage.qml:20
 #, kde-format
