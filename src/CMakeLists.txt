@@ -123,7 +123,6 @@ target_link_libraries(arianna_static PUBLIC
     Qt6::Gui
     Qt6::HttpServer
     Qt6::Network
-    Qt6::WebSockets
     Qt6::QuickControls2
     Qt6::Svg
     Qt6::Sql
