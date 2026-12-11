@@ -160,6 +160,7 @@
       <description>
         <ul>
           <li>Added support for PDF, CBZ, FictionBook (FB2 and zipped FB2), MOBI, and Kindle AZW3 files.</li>
+          <li xml:lang="ar">أُضيف دعم ملفات PDF وCBZ وFictionBook (FB2 وFB2 المضغوطة) وMOBI وKindle AZW3.</li>
           <li xml:lang="ca">S'ha afegit la implementació per als fitxers PDF, CBZ, FictionBook (FB2 i FB2 comprimit), MOBI i AZW3 del Kindle.</li>
           <li xml:lang="cs">Přidána podpora souborů ve formátech PDF, CBZ, FictionBook (FB2 a FB2 v komprimaci ZIP), MOBI a Kindle AZW3.</li>
           <li xml:lang="es">Añadida compatibilidad con archivos PDF, CBZ, FictionBook (FB2 y FB2 en zip), MOBI y AZW3 de Kindle.</li>
@@ -175,6 +176,7 @@
           <li xml:lang="tr">PDF, CBZ, FictionBook (FB2 ve ZIP’lenmiş FB2), MOBI ve Kindle AZW3 dosyaları için destek eklendi.</li>
           <li xml:lang="uk">Додано підтримку PDF, CBZ, FictionBook (FB2 і стиснутих zip FB2), MOBI і файлів AZW3 Kindle.</li>
           <li>Generate cover thumbnails for EPUB 3 books, including books already in the library.</li>
+          <li xml:lang="ar">توليد صور مصغرة للأغلفة لكتب EPUB 3، بما فيها الكتب الموجودة في المكتبة.</li>
           <li xml:lang="ca">Genera miniatures de portada per a llibres EPUB 3, inclosos els que ja es troben a la biblioteca.</li>
           <li xml:lang="cs">Vygenerujte náhledy obálek pro knihy ve formátu EPUB 3, včetně knih, které již jsou v knihovně.</li>
           <li xml:lang="es">Generación de miniaturas de portadas para libros EPUB 3, incluidos los que ya están en la biblioteca.</li>
