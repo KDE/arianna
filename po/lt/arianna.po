@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: arianna\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-04 00:58+0000\n"
-"PO-Revision-Date: 2026-01-31 14:57+0200\n"
+"PO-Revision-Date: 2026-12-11 01:42+0200\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
 "Language: lt\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=4; plural=(n==1 ? 0 : n%10>=2 && (n%100<10 || n"
 "%100>=20) ? 1 : n%10==0 || (n%100>10 && n%100<20) ? 2 : 3);\n"
-"X-Generator: Poedit 3.8\n"
+"X-Generator: Poedit 3.10\n"
 
 #: epubcontainer.cpp:38
 #, kde-format
@@ -87,16 +87,14 @@ msgid "Your emails"
 msgstr "<>"
 
 #: main.cpp:59
-#, fuzzy, kde-format
-#| msgid "Epub reader"
+#, kde-format
 msgid "E-book reader"
-msgstr "Epub skaitytuvė"
+msgstr "El. knygų skaitytuvė"
 
 #: main.cpp:60
-#, fuzzy, kde-format
-#| msgid "Epub file to open"
+#, kde-format
 msgid "Book file to open"
-msgstr "Epub failas, kurį atverti"
+msgstr "Knyga, kurią atverti"
 
 #: qml/BookDetailsPage.qml:36
 #, kde-format
@@ -140,16 +138,14 @@ msgid "Color theme"
 msgstr "Spalvų rinkinys"
 
 #: qml/EpubViewerPage.qml:89
-#, fuzzy, kde-format
-#| msgctxt "@action:intoolbar"
-#| msgid "Search"
+#, kde-format
 msgid "Searching…"
-msgstr "Ieškoti"
+msgstr "Ieškoma…"
 
 #: qml/EpubViewerPage.qml:91
 #, kde-format
 msgid "Could not search this book"
-msgstr ""
+msgstr "Nepavyko atlikti paieškos šioje knygoje"
 
 #: qml/EpubViewerPage.qml:93
 #, kde-format
@@ -160,13 +156,13 @@ msgstr "Nėra paieškos rezultatų"
 #, kde-format
 msgctxt "@action:intoolbar"
 msgid "Back in Book"
-msgstr ""
+msgstr "Atgal knygoje"
 
 #: qml/EpubViewerPage.qml:147
 #, kde-format
 msgctxt "@action:intoolbar"
 msgid "Forward in Book"
-msgstr ""
+msgstr "Pirmyn knygoje"
 
 #: qml/EpubViewerPage.qml:154
 #, kde-format
@@ -198,7 +194,7 @@ msgstr "Pasirinkite failą"
 #, kde-format
 msgctxt "@item:inlistbox File format filter"
 msgid "eBook files (%1)"
-msgstr ""
+msgstr "eBook failai (%1)"
 
 #: qml/EpubViewerPage.qml:262
 #, kde-format
@@ -214,19 +210,19 @@ msgstr "Rasti"
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Export Quote as Image…"
-msgstr ""
+msgstr "Eksportuoti citatą kaip paveikslą…"
 
 #: qml/EpubViewerPage.qml:296
 #, kde-format
 msgctxt "@title:window"
 msgid "Export Quote as Image"
-msgstr ""
+msgstr "Eksportuoti citatą kaip paveikslą"
 
 #: qml/EpubViewerPage.qml:299
 #, kde-format
 msgctxt "@item:inlistbox File format filter"
 msgid "PNG images (*.png)"
-msgstr ""
+msgstr "PNG paveikslai (*.png)"
 
 #: qml/EpubViewerPage.qml:334
 #, kde-format
@@ -333,19 +329,19 @@ msgstr "Eiti į bibliografiją"
 #, kde-format
 msgctxt "@info"
 msgid "Could not open this book."
-msgstr ""
+msgstr "Nepavyko atverti šios knygos."
 
 #: qml/EpubViewerPage.qml:485
 #, kde-format
 msgctxt "@info"
 msgid "Quote image saved."
-msgstr ""
+msgstr "Citatos paveikslas įrašytas."
 
 #: qml/EpubViewerPage.qml:487
 #, kde-format
 msgctxt "@info"
 msgid "Could not save the quote image."
-msgstr ""
+msgstr "Nepavyko įrašyti citatos paveikslo."
 
 #: qml/GridBrowserDelegate.qml:147
 #, kde-format
@@ -379,7 +375,7 @@ msgstr "Arianna"
 #, kde-format
 msgctxt "@info:accessibility"
 msgid "Search library"
-msgstr ""
+msgstr "Ieškoti bibliotekoje"
 
 #: qml/Main.qml:196
 #, kde-format
@@ -476,7 +472,7 @@ msgstr "Pasirinkite failus"
 #, kde-format
 msgctxt "@item:inlistbox"
 msgid "Chapter %1"
-msgstr ""
+msgstr "Skyrius %1"
 
 #: qml/SettingsPage.qml:20
 #, kde-format
