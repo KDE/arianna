@@ -85,16 +85,14 @@ msgid "Your emails"
 msgstr "kde-china@kde.org, zhaojiale20060708@outlook.com, , , ,"
 
 #: main.cpp:59
-#, fuzzy, kde-format
-#| msgid "Epub reader"
+#, kde-format
 msgid "E-book reader"
-msgstr "EPub 阅读器"
+msgstr ""
 
 #: main.cpp:60
-#, fuzzy, kde-format
-#| msgid "Epub file to open"
+#, kde-format
 msgid "Book file to open"
-msgstr "要打开的 Epub 文件"
+msgstr ""
 
 #: qml/BookDetailsPage.qml:36
 #, kde-format
@@ -138,11 +136,9 @@ msgid "Color theme"
 msgstr "颜色主题"
 
 #: qml/EpubViewerPage.qml:89
-#, fuzzy, kde-format
-#| msgctxt "@action:intoolbar"
-#| msgid "Search"
+#, kde-format
 msgid "Searching…"
-msgstr "搜索"
+msgstr ""
 
 #: qml/EpubViewerPage.qml:91
 #, kde-format
@@ -573,7 +569,3 @@ msgstr "关闭目录"
 msgctxt "@info:title"
 msgid "Table of Contents"
 msgstr "目录"
-
-#~ msgctxt "Name filter for EPUB files"
-#~ msgid "eBook files (*.epub *.cb* *.fb2 *.fb2zip)"
-#~ msgstr "eBook 文件 (*.epub *.cb* *.fb2 *.fb2zip)"

@@ -84,16 +84,14 @@ msgid "Your emails"
 msgstr "wizzardsk@gmail.com,galko.ferdinand@gmail.com"
 
 #: main.cpp:59
-#, fuzzy, kde-format
-#| msgid "Epub reader"
+#, kde-format
 msgid "E-book reader"
-msgstr "Čítačka Epub"
+msgstr "Čítačka e-kníh"
 
 #: main.cpp:60
-#, fuzzy, kde-format
-#| msgid "Epub file to open"
+#, kde-format
 msgid "Book file to open"
-msgstr "Súbor Epub, ktorý sa má otvoriť"
+msgstr "Súbor knihy, ktorý sa má otvoriť"
 
 #: qml/BookDetailsPage.qml:36
 #, kde-format
@@ -137,16 +135,14 @@ msgid "Color theme"
 msgstr "Farebná téma"
 
 #: qml/EpubViewerPage.qml:89
-#, fuzzy, kde-format
-#| msgctxt "@action:intoolbar"
-#| msgid "Search"
+#, kde-format
 msgid "Searching…"
-msgstr "Hľadať"
+msgstr "Hľadá sa..."
 
 #: qml/EpubViewerPage.qml:91
 #, kde-format
 msgid "Could not search this book"
-msgstr ""
+msgstr "V tejto knihe sa nepodarilo vyhľadávať"
 
 #: qml/EpubViewerPage.qml:93
 #, kde-format
@@ -157,13 +153,13 @@ msgstr "Žiadne výsledky hľadania"
 #, kde-format
 msgctxt "@action:intoolbar"
 msgid "Back in Book"
-msgstr ""
+msgstr "Späť v knihe"
 
 #: qml/EpubViewerPage.qml:147
 #, kde-format
 msgctxt "@action:intoolbar"
 msgid "Forward in Book"
-msgstr ""
+msgstr "Dopredu v knihe"
 
 #: qml/EpubViewerPage.qml:154
 #, kde-format
@@ -195,7 +191,7 @@ msgstr "Prosím, vyberte súbor"
 #, kde-format
 msgctxt "@item:inlistbox File format filter"
 msgid "eBook files (%1)"
-msgstr ""
+msgstr "Súbory e-kníh (%1)"
 
 #: qml/EpubViewerPage.qml:262
 #, kde-format
@@ -211,19 +207,19 @@ msgstr "Nájsť"
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Export Quote as Image…"
-msgstr ""
+msgstr "Exportovať citát ako obrázok…"
 
 #: qml/EpubViewerPage.qml:296
 #, kde-format
 msgctxt "@title:window"
 msgid "Export Quote as Image"
-msgstr ""
+msgstr "Exportovať citát ako obrázok"
 
 #: qml/EpubViewerPage.qml:299
 #, kde-format
 msgctxt "@item:inlistbox File format filter"
 msgid "PNG images (*.png)"
-msgstr ""
+msgstr "Obrázky PNG (*.png)"
 
 #: qml/EpubViewerPage.qml:334
 #, kde-format
@@ -330,19 +326,19 @@ msgstr "Prejsť na bibliografiu"
 #, kde-format
 msgctxt "@info"
 msgid "Could not open this book."
-msgstr ""
+msgstr "Túto knihu sa nepodarilo otvoriť."
 
 #: qml/EpubViewerPage.qml:485
 #, kde-format
 msgctxt "@info"
 msgid "Quote image saved."
-msgstr ""
+msgstr "Obrázok citátu bol uložený."
 
 #: qml/EpubViewerPage.qml:487
 #, kde-format
 msgctxt "@info"
 msgid "Could not save the quote image."
-msgstr ""
+msgstr "Obrázok citátu sa nepodarilo uložiť."
 
 #: qml/GridBrowserDelegate.qml:147
 #, kde-format
@@ -376,7 +372,7 @@ msgstr "Arianna"
 #, kde-format
 msgctxt "@info:accessibility"
 msgid "Search library"
-msgstr ""
+msgstr "Hľadať v knižnici"
 
 #: qml/Main.qml:196
 #, kde-format
@@ -473,7 +469,7 @@ msgstr "Prosím, vyberte súbor"
 #, kde-format
 msgctxt "@item:inlistbox"
 msgid "Chapter %1"
-msgstr ""
+msgstr "Kapitola %1"
 
 #: qml/SettingsPage.qml:20
 #, kde-format
