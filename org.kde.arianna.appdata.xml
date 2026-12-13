@@ -172,6 +172,7 @@
           <li xml:lang="nl">Ondersteuning toegevoegd voor PDF-, CBZ-, FictionBook- (FB2 en gezipte FB2), MOBI- en Kindle AZW3-bestanden.</li>
           <li xml:lang="pt-BR">Adicionado suporte para arquivos PDF, CBZ, FictionBook (FB2 e FB2 compactado), MOBI e Kindle AZW3.</li>
           <li xml:lang="ru">Добавлена поддержка файлов PDF, CBZ, FictionBook (FB2 и FB2 в архиве ZIP), MOBI и Kindle AZW3.</li>
+          <li xml:lang="sk">Pridaná podpora súborov PDF, CBZ, FictionBook (FB2 aj zbalené FB2), MOBI a Kindle AZW3.</li>
           <li xml:lang="sl">Dodana je podpora za datoteke PDF, CBZ, FictionBook (FB2 in stisnjeni FB2), MOBI ter Kindle AZW3.</li>
           <li xml:lang="sv">Tillägg av stöd för filformaten PDF, CBZ, FictionBook (FB2 och komprimerad FB2), MOBI samt Kindle AZW3-filer.</li>
           <li xml:lang="tr">PDF, CBZ, FictionBook (FB2 ve ZIP’lenmiş FB2), MOBI ve Kindle AZW3 dosyaları için destek eklendi.</li>
@@ -189,6 +190,7 @@
           <li xml:lang="nl">Genereer omslagminiaturen voor EPUB 3-boeken, inclusief boeken die zich al in de bibliotheek bevinden.</li>
           <li xml:lang="pt-BR">Gera miniaturas de capa para livros no formato EPUB 3, incluindo livros que já estão na biblioteca.</li>
           <li xml:lang="ru">Создание миниатюр обложек для книг EPUB 3, в том числе уже добавленных в библиотеку.</li>
+          <li xml:lang="sk">Generovanie miniatúr obálok pre knihy EPUB 3 vrátane kníh, ktoré už sú v knižnici.</li>
           <li xml:lang="sl">Ustvari sličice naslovnic za knjige EPUB 3, vključno s knjigami, ki so že v knjižnici.</li>
           <li xml:lang="sv">Skapa omslagsminiatyrbilder för EPUB 3-böcker, inklusive böcker som redan finns i biblioteket.</li>
           <li xml:lang="tr">Kitaplıkta hâlihazırda bulunan kitaplar da içerilmek üzere, EPUB 3 kitapları için kapak görseli üretme desteği eklendi.</li>
