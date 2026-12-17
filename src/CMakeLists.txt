@@ -104,6 +104,8 @@ target_sources(arianna_static PRIVATE
     tableofcontentmodel.h
     navigation.cpp
     navigation.h
+    mpris2.cpp
+    mpris2.h
     contentlist/contentlist.cpp
     contentlist/contentlist.h
     contentlist/contentquery.cpp
@@ -115,6 +117,12 @@ target_sources(arianna_static PRIVATE
     contentlist/manualcontentlister.cpp
     contentlist/manualcontentlister.h
 )
+
+if (CMAKE_SYSTEM_NAME MATCHES "^(Linux|FreeBSD)$")
+    find_package(Qt6 ${QT_MIN_VERSION} REQUIRED COMPONENTS DBus)
+    target_link_libraries(arianna_static PRIVATE Qt6::DBus)
+    target_compile_definitions(arianna_static PUBLIC HAVE_MPRIS2)
+endif()
 
 kconfig_add_kcfg_files(arianna_static GENERATE_MOC config.kcfgc)
 

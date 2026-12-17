@@ -40,6 +40,10 @@ Kirigami.ScrollablePage {
     property bool positionChangedByUser: false
     property real savedPosition: initialPosition
 
+    function updateMpris(): void {
+        Mpris2.setPlayer(player, output, root.title, root.author, root.coverSource);
+    }
+
     title: entry.title
     Kirigami.ColumnView.fillWidth: true
     Kirigami.ColumnView.reservedSpace: 0
@@ -80,7 +84,15 @@ Kirigami.ScrollablePage {
         root.library.setBookData(root.filename, "currentProgress", String(root.progress));
     }
 
-    Component.onDestruction: root.savePosition()
+    Component.onCompleted: root.updateMpris()
+    Component.onDestruction: {
+        root.savePosition();
+        Mpris2.clearPlayer(player);
+    }
+
+    onTitleChanged: root.updateMpris()
+    onAuthorChanged: root.updateMpris()
+    onCoverSourceChanged: root.updateMpris()
 
     MediaPlayer {
         id: player
