@@ -31,10 +31,9 @@ using namespace Qt::StringLiterals;
 
 namespace
 {
-KFileMetaData::SimpleExtractionResult extractAudiobook(const QString &fileName, KFileMetaData::ExtractionResult::Flags flags)
+KFileMetaData::SimpleExtractionResult extractMetadata(const QString &fileName, KFileMetaData::ExtractionResult::Flags flags)
 {
-    // M4B uses the same container and tags as other MP4 audio files.
-    const auto mimeType = u"audio/mp4"_s;
+    const auto mimeType = QMimeDatabase().mimeTypeForFile(fileName).name();
     static const KFileMetaData::ExtractorCollection extractors;
     KFileMetaData::SimpleExtractionResult result(fileName, mimeType, flags);
     for (auto *extractor : extractors.fetchExtractors(mimeType)) {
@@ -43,9 +42,66 @@ KFileMetaData::SimpleExtractionResult extractAudiobook(const QString &fileName, 
     return result;
 }
 
-QImage audiobookCover(const KFileMetaData::SimpleExtractionResult &result)
+void applyMetadata(BookEntry &entry, const KFileMetaData::SimpleExtractionResult &result)
 {
-    return QImage::fromData(result.imageData().value(KFileMetaData::EmbeddedImageData::FrontCover));
+    using namespace KFileMetaData;
+    const auto properties = result.properties();
+
+    auto title = properties.value(Property::Title).toString().trimmed();
+    if (title.isEmpty()) {
+        title = properties.value(Property::Album).toString().trimmed();
+    }
+    if (entry.title == QFileInfo(entry.filename).completeBaseName() && !title.isEmpty()) {
+        entry.title = title;
+    }
+    if (entry.author.isEmpty()) {
+        auto authors = properties.values(Property::Author);
+        if (authors.isEmpty()) {
+            authors = properties.values(Property::AlbumArtist);
+        }
+        if (authors.isEmpty()) {
+            authors = properties.values(Property::Artist);
+        }
+        for (const auto &author : authors) {
+            const auto name = author.toString().trimmed();
+            if (!name.isEmpty() && !entry.author.contains(name)) {
+                entry.author.append(name);
+            }
+        }
+    }
+    if (entry.publisher.isEmpty()) {
+        entry.publisher = properties.value(Property::Publisher).toString().trimmed();
+    }
+    if (entry.language.isEmpty()) {
+        entry.language = properties.value(Property::Language).toString().trimmed();
+    }
+    if (entry.rights.isEmpty()) {
+        entry.rights = properties.value(Property::Copyright).toString().trimmed();
+    }
+    if (entry.description.isEmpty()) {
+        const auto description = properties.value(Property::Description).toString().trimmed();
+        if (!description.isEmpty()) {
+            entry.description = description.split(QLatin1Char('\n'), Qt::SkipEmptyParts);
+        }
+    }
+    if (entry.genres.isEmpty()) {
+        auto subjects = properties.values(Property::Subject);
+        if (subjects.isEmpty()) {
+            subjects = properties.values(Property::Genre);
+        }
+        if (subjects.isEmpty()) {
+            subjects = properties.values(Property::Keywords);
+        }
+        for (const auto &subject : subjects) {
+            const auto value = subject.toString().trimmed();
+            if (!value.isEmpty() && !entry.genres.contains(value)) {
+                entry.genres.append(value);
+            }
+        }
+    }
+    if (entry.thumbnail.isEmpty()) {
+        entry.thumbnail = entry.saveCover(QImage::fromData(result.imageData().value(EmbeddedImageData::FrontCover)));
+    }
 }
 }
 
@@ -155,8 +211,9 @@ public:
             if (QFileInfo::exists(entry.filename)) {
                 if (BookFormats::isAudiobook(entry.filename)) {
                     if (!entry.thumbnail.isEmpty() && !QFileInfo::exists(entry.thumbnail)) {
-                        const auto result = extractAudiobook(entry.filename, KFileMetaData::ExtractionResult::ExtractImageData);
-                        entry.thumbnail = entry.saveCover(audiobookCover(result), entry.thumbnail);
+                        const auto result = extractMetadata(entry.filename, KFileMetaData::ExtractionResult::ExtractImageData);
+                        entry.thumbnail =
+                            entry.saveCover(QImage::fromData(result.imageData().value(KFileMetaData::EmbeddedImageData::FrontCover)), entry.thumbnail);
                     }
                 } else if (entry.thumbnail.isEmpty() && mimeDatabase.mimeTypeForFile(entry.filename).name() == "application/epub+zip"_L1) {
                     EPubContainer epub(nullptr);
@@ -272,29 +329,7 @@ void BookListModel::contentModelItemsInserted(QModelIndex index, int first, int 
                 entry.rating = it.value().toInt();
             }
         }
-        if (BookFormats::isAudiobook(entry.filename)) {
-            using namespace KFileMetaData;
-            const auto result = extractAudiobook(entry.filename, ExtractionResult::ExtractMetaData | ExtractionResult::ExtractImageData);
-            const auto properties = result.properties();
-            const auto title = properties.value(Property::Title).toString().trimmed();
-            const auto album = properties.value(Property::Album).toString().trimmed();
-            if (!title.isEmpty()) {
-                entry.title = title;
-            } else if (!album.isEmpty()) {
-                entry.title = album;
-            }
-            const auto authors = properties.values(Property::AlbumArtist);
-            for (const auto &author : authors.isEmpty() ? properties.values(Property::Artist) : authors) {
-                const auto name = author.toString().trimmed();
-                if (!name.isEmpty() && !entry.author.contains(name)) {
-                    entry.author.append(name);
-                }
-            }
-            for (const auto &genre : properties.values(Property::Genre)) {
-                entry.genres.append(genre.toString());
-            }
-            entry.thumbnail = entry.saveCover(audiobookCover(result));
-        } else if (QMimeDatabase().mimeTypeForFile(entry.filename).name() == "application/epub+zip"_L1) {
+        if (QMimeDatabase().mimeTypeForFile(entry.filename).name() == "application/epub+zip"_L1) {
             EPubContainer epub(nullptr);
             epub.openFile(entry.filename);
             const auto titles = epub.metadata(QStringLiteral("title"));
@@ -316,6 +351,10 @@ void BookListModel::contentModelItemsInserted(QModelIndex index, int first, int 
                 entry.series.append(collection.name);
                 entry.seriesVolumes.append(QString::number(collection.position));
             }
+        } else {
+            const auto result =
+                extractMetadata(entry.filename, KFileMetaData::ExtractionResult::ExtractMetaData | KFileMetaData::ExtractionResult::ExtractImageData);
+            applyMetadata(entry, result);
         }
 
         newEntries.append(entry);
