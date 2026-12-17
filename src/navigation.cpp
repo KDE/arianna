@@ -33,4 +33,9 @@ QString Navigation::bookUrl(const QString &fileName) const
     return QUrl::fromLocalFile(QFileInfo(fileName).absoluteFilePath()).toString(QUrl::FullyEncoded);
 }
 
+bool Navigation::isAudiobook(const QString &fileName) const
+{
+    return BookFormats::isAudiobook(fileName);
+}
+
 #include "moc_navigation.cpp"

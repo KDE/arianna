@@ -6,6 +6,7 @@
 #include <QObject>
 #include <QString>
 #include <QStringList>
+#include <QUrl>
 #include <qqmlintegration.h>
 
 #include "categoryentriesmodel.h"
@@ -26,7 +27,10 @@ public:
     QStringList bookFilePatterns() const;
     Q_INVOKABLE QString bookUrl(const QString &fileName) const;
 
+    Q_INVOKABLE bool isAudiobook(const QString &fileName) const;
+
 Q_SIGNALS:
+    void importAudiobook(const QUrl &fileUrl);
     void openBook(const QString &fileName, const QString &locations, const QString &currentLocation, const BookEntry &entry);
 
     void openLibrary(const QString &title, CategoryEntriesModel *model, bool replace);

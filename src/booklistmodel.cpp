@@ -4,11 +4,16 @@
 #include "booklistmodel.h"
 
 #include "bookdatabase.h"
+#include "bookformats.h"
 
+#include <KFileMetaData/Extractor>
+#include <KFileMetaData/ExtractorCollection>
+#include <KFileMetaData/SimpleExtractionResult>
 #include <KFileMetaData/UserMetaData>
 
 #include <QCoreApplication>
 #include <QDir>
+#include <QFileInfo>
 #include <QImage>
 #include <QMimeDatabase>
 #include <QStandardPaths>
@@ -23,6 +28,26 @@
 #include <arianna_debug.h>
 
 using namespace Qt::StringLiterals;
+
+namespace
+{
+KFileMetaData::SimpleExtractionResult extractAudiobook(const QString &fileName, KFileMetaData::ExtractionResult::Flags flags)
+{
+    // M4B uses the same container and tags as other MP4 audio files.
+    const auto mimeType = u"audio/mp4"_s;
+    static const KFileMetaData::ExtractorCollection extractors;
+    KFileMetaData::SimpleExtractionResult result(fileName, mimeType, flags);
+    for (auto *extractor : extractors.fetchExtractors(mimeType)) {
+        extractor->extract(&result);
+    }
+    return result;
+}
+
+QImage audiobookCover(const KFileMetaData::SimpleExtractionResult &result)
+{
+    return QImage::fromData(result.imageData().value(KFileMetaData::EmbeddedImageData::FrontCover));
+}
+}
 
 class BookListModel::Private
 {
@@ -128,7 +153,12 @@ public:
              * cache this would be a good place to start investigating.
              */
             if (QFileInfo::exists(entry.filename)) {
-                if (entry.thumbnail.isEmpty() && mimeDatabase.mimeTypeForFile(entry.filename).name() == "application/epub+zip"_L1) {
+                if (BookFormats::isAudiobook(entry.filename)) {
+                    if (!entry.thumbnail.isEmpty() && !QFileInfo::exists(entry.thumbnail)) {
+                        const auto result = extractAudiobook(entry.filename, KFileMetaData::ExtractionResult::ExtractImageData);
+                        entry.thumbnail = entry.saveCover(audiobookCover(result), entry.thumbnail);
+                    }
+                } else if (entry.thumbnail.isEmpty() && mimeDatabase.mimeTypeForFile(entry.filename).name() == "application/epub+zip"_L1) {
                     EPubContainer epub(nullptr);
                     if (epub.openFile(entry.filename)) {
                         entry.thumbnail = entry.saveCover(epub.coverImage());
@@ -197,7 +227,8 @@ void BookListModel::contentModelItemsInserted(QModelIndex index, int first, int 
     newEntries.reserve(last - first + 1);
 
     for (int i = first; i < last + 1; ++i) {
-        QVariant filePath = d->contentModel->data(d->contentModel->index(first, 0, index), ContentList::FilePathRole);
+        const auto contentIndex = d->contentModel->index(i, 0, index);
+        QVariant filePath = d->contentModel->data(contentIndex, ContentList::FilePathRole);
         BookEntry entry;
         entry.filename = filePath.toUrl().toLocalFile();
         QStringList splitName = entry.filename.split(QLatin1Char('/'));
@@ -218,7 +249,7 @@ void BookListModel::contentModelItemsInserted(QModelIndex index, int first, int 
         entry.comment = data.userComment();
         entry.tags = data.tags();
 
-        QVariantHash metadata = d->contentModel->data(d->contentModel->index(first, 0, index), Qt::UserRole + 2).toHash();
+        QVariantHash metadata = d->contentModel->data(contentIndex, ContentList::MetadataRole).toHash();
         QVariantHash::const_iterator it = metadata.constBegin();
         for (; it != metadata.constEnd(); it++) {
             if (it.key() == QLatin1String("author")) {
@@ -241,9 +272,29 @@ void BookListModel::contentModelItemsInserted(QModelIndex index, int first, int 
                 entry.rating = it.value().toInt();
             }
         }
-        QMimeDatabase db;
-        QString mimetype = db.mimeTypeForFile(entry.filename).name();
-        if (mimetype == "application/epub+zip"_L1) {
+        if (BookFormats::isAudiobook(entry.filename)) {
+            using namespace KFileMetaData;
+            const auto result = extractAudiobook(entry.filename, ExtractionResult::ExtractMetaData | ExtractionResult::ExtractImageData);
+            const auto properties = result.properties();
+            const auto title = properties.value(Property::Title).toString().trimmed();
+            const auto album = properties.value(Property::Album).toString().trimmed();
+            if (!title.isEmpty()) {
+                entry.title = title;
+            } else if (!album.isEmpty()) {
+                entry.title = album;
+            }
+            const auto authors = properties.values(Property::AlbumArtist);
+            for (const auto &author : authors.isEmpty() ? properties.values(Property::Artist) : authors) {
+                const auto name = author.toString().trimmed();
+                if (!name.isEmpty() && !entry.author.contains(name)) {
+                    entry.author.append(name);
+                }
+            }
+            for (const auto &genre : properties.values(Property::Genre)) {
+                entry.genres.append(genre.toString());
+            }
+            entry.thumbnail = entry.saveCover(audiobookCover(result));
+        } else if (QMimeDatabase().mimeTypeForFile(entry.filename).name() == "application/epub+zip"_L1) {
             EPubContainer epub(nullptr);
             epub.openFile(entry.filename);
             const auto titles = epub.metadata(QStringLiteral("title"));

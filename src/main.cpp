@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: LGPL-2.1-only or LGPL-3.0-only or LicenseRef-KDE-Accepted-LGPL
 
 #include <QCommandLineParser>
+#include <QDir>
 #include <QFontDatabase>
 #include <QNetworkProxy>
 #include <QNetworkProxyFactory>
@@ -25,6 +26,7 @@
 
 #include "arianna-version.h"
 #include "bookdatabase.h"
+#include "bookformats.h"
 #include "bookserver.h"
 #include "navigation.h"
 
@@ -72,38 +74,41 @@ int main(int argc, char *argv[])
 
     BookServer bookServer(navigation->bookServerToken());
 
-    QObject::connect(&service,
-                     &KDBusService::activateRequested,
-                     &engine,
-                     [&engine, navigation](const QStringList &arguments, const QString & /*workingDirectory*/) {
-                         const auto rootObjects = engine.rootObjects();
-                         for (auto obj : rootObjects) {
-                             auto view = qobject_cast<QQuickWindow *>(obj);
-                             if (view) {
-                                 KWindowSystem::updateStartupId(view);
-                                 KWindowSystem::activateWindow(view);
+    const auto openBook = [navigation](const QString &fileName, const QString &workingDirectory) {
+        const QUrl url(fileName);
+        const auto localFile = url.isLocalFile() ? url.toLocalFile() : fileName;
+        if (BookFormats::isAudiobook(localFile)) {
+            Q_EMIT navigation->importAudiobook(QUrl::fromLocalFile(QDir(workingDirectory).absoluteFilePath(localFile)));
+            return;
+        }
 
-                                 if (arguments.count() > 1) {
-                                     const auto entry = BookDatabase::self().loadEntry(arguments[1]);
-                                     if (entry) {
-                                         Q_EMIT navigation->openBook(arguments[1], entry->locations, entry->currentLocation, *entry);
-                                     } else {
-                                         Q_EMIT navigation->openBook(arguments[1], {}, {}, BookEntry{});
-                                     }
-                                 }
-                                 return;
-                             }
-                         }
-                     });
+        const auto entry = BookDatabase::self().loadEntry(fileName);
+        if (entry) {
+            Q_EMIT navigation->openBook(fileName, entry->locations, entry->currentLocation, *entry);
+        } else {
+            Q_EMIT navigation->openBook(fileName, {}, {}, BookEntry{});
+        }
+    };
+
+    QObject::connect(&service, &KDBusService::activateRequested, &engine, [&engine, openBook](const QStringList &arguments, const QString &workingDirectory) {
+        const auto rootObjects = engine.rootObjects();
+        for (auto obj : rootObjects) {
+            auto view = qobject_cast<QQuickWindow *>(obj);
+            if (view) {
+                KWindowSystem::updateStartupId(view);
+                KWindowSystem::activateWindow(view);
+
+                if (arguments.count() > 1) {
+                    openBook(arguments[1], workingDirectory);
+                }
+                return;
+            }
+        }
+    });
 
     const QStringList args = parser.positionalArguments();
     if (!args.isEmpty()) {
-        const auto entry = BookDatabase::self().loadEntry(args[0]);
-        if (entry) {
-            Q_EMIT navigation->openBook(args[0], entry->locations, entry->currentLocation, *entry);
-        } else {
-            Q_EMIT navigation->openBook(args[0], {}, {}, BookEntry{});
-        }
+        openBook(args[0], QDir::currentPath());
     }
 
     return QCoreApplication::exec();

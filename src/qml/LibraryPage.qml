@@ -65,6 +65,8 @@ Kirigami.ScrollablePage {
             imageUrl: categoryEntriesModel === '' && thumbnail ? 'file://' + thumbnail : ''
             iconName: if (categoryEntriesModel !== '') {
                 return thumbnail;
+            } else if (Navigation.isAudiobook(bookDelegate.filename)) {
+                return "audio-mp4";
             } else if (thumbnail === '') {
                 return bookDelegate.filename.toLowerCase().endsWith('.pdf') ? 'application-pdf' : 'application-epub+zip';
             } else {

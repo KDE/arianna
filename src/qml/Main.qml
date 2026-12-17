@@ -16,6 +16,15 @@ Kirigami.ApplicationWindow {
     id: root
 
     property bool isLoading: true;
+    property list<url> pendingImports
+
+    function importBooks(files): void {
+        if (root.bookListModel.cacheLoaded) {
+            contentList.addFiles(files);
+        } else {
+            root.pendingImports = root.pendingImports.concat(files);
+        }
+    }
 
     title: KI18n.i18n("Arianna")
 
@@ -56,6 +65,8 @@ Kirigami.ApplicationWindow {
                 return;
             }
             contentModel.setKnownFiles(knownBookFiles());
+            contentModel.addFiles(root.pendingImports);
+            root.pendingImports = [];
             contentModel.startSearch()
         }
     }
@@ -268,7 +279,18 @@ Kirigami.ApplicationWindow {
     Connections {
         target: Navigation
 
+        function onImportAudiobook(fileUrl) {
+            root.importBooks([fileUrl]);
+        }
+
         function onOpenBook(filename, locations, currentLocation, entry) {
+            if (Navigation.isAudiobook(filename)) {
+                root.pageStack.pushDialogLayer(Qt.resolvedUrl("./BookDetailsPage.qml"), {
+                    metadata: entry
+                });
+                return;
+            }
+
             const epubViewer = root.pageStack.layers.push('./EpubViewerPage.qml', {
                 currentLocation: currentLocation,
                 locations: locations,
@@ -341,7 +363,7 @@ Kirigami.ApplicationWindow {
                 if (!files || files.length === 0) {
                     return;
                 }
-                contentList.addFiles(files)
+                root.importBooks(files);
             })
             fileDialog.open();
         }
@@ -354,7 +376,7 @@ Kirigami.ApplicationWindow {
             id: root
             parentWindow: applicationWindow()
             title: KI18n.i18n("Please choose files")
-            nameFilters: [KI18n.i18nc("@item:inlistbox File format filter", "eBook files (%1)", Navigation.bookFilePatterns.join(" "))]
+            nameFilters: [KI18n.i18nc("@item:inlistbox File format filter", "Book files (%1)", Navigation.bookFilePatterns.join(" "))]
             fileMode: FileDialog.OpenFiles // Changed to support multiple files
         }
     }

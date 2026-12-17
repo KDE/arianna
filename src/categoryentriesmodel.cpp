@@ -139,7 +139,7 @@ QVariant CategoryEntriesModel::data(const QModelIndex &index, int role) const
             return QVariant::fromValue<int>(0);
         case ThumbnailRole: {
             if (entry.thumbnail.isEmpty()) {
-                return {};
+                return QString{};
             }
             if (QFileInfo::exists(entry.thumbnail)) {
                 return entry.thumbnail;

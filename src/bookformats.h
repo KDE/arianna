@@ -14,7 +14,14 @@ namespace BookFormats
 using namespace Qt::StringLiterals;
 
 inline constexpr auto pdfSuffix = ".pdf"_L1;
-inline constexpr std::array suffixes{".epub"_L1, pdfSuffix, ".cbz"_L1, ".fb2"_L1, ".fb2.zip"_L1, ".fbz"_L1, ".fb2zip"_L1, ".mobi"_L1, ".azw3"_L1};
+inline constexpr auto audiobookSuffix = ".m4b"_L1;
+inline constexpr std::array
+    suffixes{".epub"_L1, pdfSuffix, ".cbz"_L1, ".fb2"_L1, ".fb2.zip"_L1, ".fbz"_L1, ".fb2zip"_L1, ".mobi"_L1, ".azw3"_L1, audiobookSuffix};
+
+inline bool isAudiobook(const QString &fileName)
+{
+    return fileName.endsWith(audiobookSuffix, Qt::CaseInsensitive);
+}
 
 inline bool supportsFileName(const QString &fileName)
 {
