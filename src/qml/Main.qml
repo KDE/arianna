@@ -78,7 +78,7 @@ Kirigami.ApplicationWindow {
         drawerOpen: !Kirigami.Settings.isMobile && enabled
         enabled: pageStack.currentItem && pageStack.currentItem.hideSidebar !== true && pageStack.layers.currentItem.hideSidebar !== true
         onEnabledChanged: drawerOpen = !Kirigami.Settings.isMobile && enabled
-        width: Kirigami.Units.gridUnit * 16
+        width: root.pageStack.currentItem?.hideSidebar === true ? 0 : Kirigami.Units.gridUnit * 16
         Behavior on width {
             NumberAnimation {
                 duration: Kirigami.Units.longDuration
@@ -276,6 +276,12 @@ Kirigami.ApplicationWindow {
         handleVisible: enabled
     }
 
+    Component {
+        id: audiobookPage
+
+        AudiobookPage {}
+    }
+
     Connections {
         target: Navigation
 
@@ -285,9 +291,20 @@ Kirigami.ApplicationWindow {
 
         function onOpenBook(filename, locations, currentLocation, entry) {
             if (Navigation.isAudiobook(filename)) {
-                root.pageStack.pushDialogLayer(Qt.resolvedUrl("./BookDetailsPage.qml"), {
-                    metadata: entry
+                const page = audiobookPage.createObject(root.pageStack, {
+                    filename: filename,
+                    entry: entry,
+                    initialPosition: Number(currentLocation) || 0,
+                    library: root.bookListModel
                 });
+                const releasePage = removedPage => {
+                    if (removedPage === page) {
+                        root.pageStack.pageRemoved.disconnect(releasePage);
+                        page.destroy();
+                    }
+                };
+                root.pageStack.pageRemoved.connect(releasePage);
+                root.pageStack.push(page);
                 return;
             }
 

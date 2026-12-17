@@ -19,6 +19,7 @@ file(GLOB foliate_pdf_assets CONFIGURE_DEPENDS
 qt_target_qml_sources(arianna_static
     QML_FILES
         qml/Main.qml
+        qml/AudiobookPage.qml
         qml/BookDetailsPage.qml
         qml/SettingsPage.qml
         qml/ColorSchemeDelegate.qml
@@ -122,6 +123,7 @@ target_link_libraries(arianna_static PUBLIC
     Qt6::Qml
     Qt6::Gui
     Qt6::HttpServer
+    Qt6::Multimedia
     Qt6::Network
     Qt6::QuickControls2
     Qt6::Svg
@@ -143,6 +145,11 @@ target_link_libraries(arianna_static PUBLIC
 )
 
 target_link_libraries(arianna_static PUBLIC Qt::WebEngineQuick)
+
+if (FFmpeg_FOUND)
+    target_link_libraries(arianna_static PRIVATE FFmpeg::FFmpeg)
+    target_compile_definitions(arianna_static PRIVATE HAVE_FFMPEG)
+endif()
 
 if (NOT WIN32)
     target_link_libraries(arianna_static PUBLIC KF6::Baloo)
