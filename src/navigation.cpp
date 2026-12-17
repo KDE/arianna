@@ -49,7 +49,7 @@ QList<AudiobookChapter> Navigation::audiobookChapters(const QString &fileName) c
 {
     QList<AudiobookChapter> chapters;
 #ifdef HAVE_FFMPEG
-    if (!QFileInfo(fileName).isFile()) {
+    if (!BookFormats::hasAudiobookChapters(fileName) || !QFileInfo(fileName).isFile()) {
         return chapters;
     }
 

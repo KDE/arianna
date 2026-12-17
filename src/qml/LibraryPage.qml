@@ -66,7 +66,7 @@ Kirigami.ScrollablePage {
             iconName: if (categoryEntriesModel !== '') {
                 return thumbnail;
             } else if (Navigation.isAudiobook(bookDelegate.filename)) {
-                return "audio-mp4";
+                return bookDelegate.filename.toLowerCase().endsWith('.m4b') || bookDelegate.filename.toLowerCase().endsWith('.m4a') ? 'audio-mp4' : 'audio-x-generic';
             } else if (thumbnail === '') {
                 return bookDelegate.filename.toLowerCase().endsWith('.pdf') ? 'application-pdf' : 'application-epub+zip';
             } else {
