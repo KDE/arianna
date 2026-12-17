@@ -41,8 +41,11 @@ FormCard.FormCardPage {
     }
 
     FormCard.FormCard {
-        visible: authorField.description.length > 0 || descriptionField.description.length > 0 || publisherField.description.length > 0
-            || languageField.description.length > 0 || publishingField.description.length > 0 || copyrightField.description.length > 0
+        autoSeparators: true
+
+        visible: authorField.description.length > 0 || narratorField.description.length > 0 || seriesField.description.length > 0
+            || descriptionField.description.length > 0 || publisherField.description.length > 0 || languageField.description.length > 0
+            || publishingField.description.length > 0 || copyrightField.description.length > 0
 
         FormCard.FormTextDelegate {
             id: authorField
@@ -52,8 +55,20 @@ FormCard.FormCardPage {
             visible: description.length > 0
         }
 
-        FormCard.FormDelegateSeparator {
-            visible: authorField.visible && (descriptionField.visible || publisherField.visible || languageField.visible || publishingField.visible || copyrightField.visible)
+        FormCard.FormTextDelegate {
+            id: narratorField
+
+            text: KI18n.i18n("Narrator:")
+            description: root.metadataText(root.metadata?.narrator)
+            visible: description.length > 0
+        }
+
+        FormCard.FormTextDelegate {
+            id: seriesField
+
+            text: KI18n.i18n("Series:")
+            description: root.metadataText(root.metadata?.series)
+            visible: description.length > 0
         }
 
         FormCard.FormTextDelegate {
@@ -64,20 +79,12 @@ FormCard.FormCardPage {
             visible: description.length > 0
         }
 
-        FormCard.FormDelegateSeparator {
-            visible: descriptionField.visible && (publisherField.visible || languageField.visible || publishingField.visible || copyrightField.visible)
-        }
-
         FormCard.FormTextDelegate {
             id: publisherField
 
             text: KI18n.i18n("Publisher:")
             description: root.field("publisher")
             visible: description.length > 0
-        }
-
-        FormCard.FormDelegateSeparator {
-            visible: publisherField.visible && (languageField.visible || publishingField.visible || copyrightField.visible)
         }
 
         FormCard.FormTextDelegate {
@@ -87,10 +94,6 @@ FormCard.FormCardPage {
             description: root.field("language").split(", ").filter(Boolean)
                 .map(language => Qt.locale(language).nativeLanguageName || language).join(", ")
             visible: description.length > 0
-        }
-
-        FormCard.FormDelegateSeparator {
-            visible: languageField.visible && (publishingField.visible || copyrightField.visible)
         }
 
         FormCard.FormTextDelegate {
@@ -106,10 +109,6 @@ FormCard.FormCardPage {
                 return isNaN(date.getTime()) ? published : date.toLocaleDateString();
             }
             visible: description.length > 0
-        }
-
-        FormCard.FormDelegateSeparator {
-            visible: publishingField.visible && copyrightField.visible
         }
 
         FormCard.FormTextDelegate {

@@ -45,6 +45,15 @@ public:
 
         const QStringList tables = db.tables();
         if (tables.contains(QStringLiteral("books"), Qt::CaseInsensitive)) {
+            QSqlQuery columns(QStringLiteral("PRAGMA table_info(books)"));
+            bool hasNarrator = false;
+            while (columns.next()) {
+                hasNarrator |= columns.value(1).toString() == QStringLiteral("narrator");
+            }
+            if (!hasNarrator && !QSqlQuery(QStringLiteral("ALTER TABLE books ADD COLUMN narrator varchar")).exec()) {
+                qCDebug(ARIANNA_LOG) << "Could not add narrator column" << db.lastError();
+                return false;
+            }
             if (fieldNames.isEmpty()) {
                 QSqlQuery qu(QStringLiteral("SELECT * FROM books"));
                 for (int i = 0; i < qu.record().count(); i++) {
@@ -69,6 +78,7 @@ public:
                    << QStringLiteral("seriesNumbers varchar")
                    << QStringLiteral("seriesVolumes varchar")
                    << QStringLiteral("author varchar")
+                   << QStringLiteral("narrator varchar")
                    << QStringLiteral("publisher varchar")
                    << QStringLiteral("created datetime")
                    << QStringLiteral("lastOpenedTime datetime")
@@ -111,6 +121,7 @@ public:
         entry.title = query.value(fieldNames.indexOf(QStringLiteral("title"))).toString();
         entry.series = query.value(fieldNames.indexOf(QStringLiteral("series"))).toString().split(QLatin1Char(','), Qt::SkipEmptyParts);
         entry.author = query.value(fieldNames.indexOf(QStringLiteral("author"))).toString().split(QLatin1Char(','), Qt::SkipEmptyParts);
+        entry.narrator = query.value(fieldNames.indexOf(QStringLiteral("narrator"))).toString().split(QLatin1Char(','), Qt::SkipEmptyParts);
         entry.publisher = query.value(fieldNames.indexOf(QStringLiteral("publisher"))).toString();
         entry.created = query.value(fieldNames.indexOf(QStringLiteral("created"))).toDateTime();
         entry.lastOpenedTime = query.value(fieldNames.indexOf(QStringLiteral("lastOpenedTime"))).toDateTime();
@@ -194,6 +205,7 @@ void BookDatabase::addEntry(const BookEntry &entry)
     newEntry.bindValue(QStringLiteral(":title"), entry.title);
     newEntry.bindValue(QStringLiteral(":series"), entry.series.join(QLatin1Char(',')));
     newEntry.bindValue(QStringLiteral(":author"), entry.author.join(QLatin1Char(',')));
+    newEntry.bindValue(QStringLiteral(":narrator"), entry.narrator.join(QLatin1Char(',')));
     newEntry.bindValue(QStringLiteral(":publisher"), entry.publisher);
     newEntry.bindValue(QStringLiteral(":publisher"), entry.publisher);
     newEntry.bindValue(QStringLiteral(":created"), entry.created);
@@ -248,6 +260,7 @@ void BookDatabase::updateEntry(const QString &fileName, const QString &property,
     const QStringList stringListValues{
         u"series"_s,
         u"author"_s,
+        u"narrator"_s,
         u"character"_s
         u"genres"_s,
         u"keywords"_s,

@@ -47,21 +47,39 @@ void applyMetadata(BookEntry &entry, const KFileMetaData::SimpleExtractionResult
     using namespace KFileMetaData;
     const auto properties = result.properties();
 
-    auto title = properties.value(Property::Title).toString().trimmed();
-    if (title.isEmpty()) {
-        title = properties.value(Property::Album).toString().trimmed();
+    const auto title = properties.value(Property::Title).toString().trimmed();
+    const auto album = properties.value(Property::Album).toString().trimmed();
+    const auto metadataTitle = title.isEmpty() ? album : title;
+    if (!metadataTitle.isEmpty()) {
+        entry.title = metadataTitle;
     }
-    if (entry.title == QFileInfo(entry.filename).completeBaseName() && !title.isEmpty()) {
-        entry.title = title;
+    if (BookFormats::isAudiobook(entry.filename)) {
+        entry.series.clear();
+        entry.seriesNumbers.clear();
+        if (!title.isEmpty() && !album.isEmpty() && title != album) {
+            entry.series.append(album);
+            entry.seriesNumbers.append(properties.value(Property::TrackNumber).toString());
+        }
     }
-    if (entry.author.isEmpty()) {
-        auto authors = properties.values(Property::Author);
-        if (authors.isEmpty()) {
-            authors = properties.values(Property::AlbumArtist);
+    if (BookFormats::isAudiobook(entry.filename)) {
+        const auto narrators = properties.values(Property::Performer);
+        entry.narrator.clear();
+        for (const auto &narrator : narrators) {
+            const auto name = narrator.toString().trimmed();
+            if (!name.isEmpty() && !entry.narrator.contains(name)) {
+                entry.narrator.append(name);
+            }
         }
-        if (authors.isEmpty()) {
-            authors = properties.values(Property::Artist);
-        }
+    }
+    auto authors = properties.values(Property::Author);
+    if (authors.isEmpty()) {
+        authors = properties.values(Property::AlbumArtist);
+    }
+    if (authors.isEmpty()) {
+        authors = properties.values(Property::Artist);
+    }
+    if (!authors.isEmpty()) {
+        entry.author.clear();
         for (const auto &author : authors) {
             const auto name = author.toString().trimmed();
             if (!name.isEmpty() && !entry.author.contains(name)) {
@@ -69,29 +87,31 @@ void applyMetadata(BookEntry &entry, const KFileMetaData::SimpleExtractionResult
             }
         }
     }
-    if (entry.publisher.isEmpty()) {
-        entry.publisher = properties.value(Property::Publisher).toString().trimmed();
+    const auto publisher = properties.value(Property::Publisher).toString().trimmed();
+    if (!publisher.isEmpty()) {
+        entry.publisher = publisher;
     }
-    if (entry.language.isEmpty()) {
-        entry.language = properties.value(Property::Language).toString().trimmed();
+    const auto language = properties.value(Property::Language).toString().trimmed();
+    if (!language.isEmpty()) {
+        entry.language = language;
     }
-    if (entry.rights.isEmpty()) {
-        entry.rights = properties.value(Property::Copyright).toString().trimmed();
+    const auto rights = properties.value(Property::Copyright).toString().trimmed();
+    if (!rights.isEmpty()) {
+        entry.rights = rights;
     }
-    if (entry.description.isEmpty()) {
-        const auto description = properties.value(Property::Description).toString().trimmed();
-        if (!description.isEmpty()) {
-            entry.description = description.split(QLatin1Char('\n'), Qt::SkipEmptyParts);
-        }
+    const auto description = properties.value(Property::Description).toString().trimmed();
+    if (!description.isEmpty()) {
+        entry.description = description.split(QLatin1Char('\n'), Qt::SkipEmptyParts);
     }
-    if (entry.genres.isEmpty()) {
-        auto subjects = properties.values(Property::Subject);
-        if (subjects.isEmpty()) {
-            subjects = properties.values(Property::Genre);
-        }
-        if (subjects.isEmpty()) {
-            subjects = properties.values(Property::Keywords);
-        }
+    auto subjects = properties.values(Property::Subject);
+    if (subjects.isEmpty()) {
+        subjects = properties.values(Property::Genre);
+    }
+    if (subjects.isEmpty()) {
+        subjects = properties.values(Property::Keywords);
+    }
+    if (!subjects.isEmpty()) {
+        entry.genres.clear();
         for (const auto &subject : subjects) {
             const auto value = subject.toString().trimmed();
             if (!value.isEmpty() && !entry.genres.contains(value)) {
@@ -99,8 +119,9 @@ void applyMetadata(BookEntry &entry, const KFileMetaData::SimpleExtractionResult
             }
         }
     }
-    if (entry.thumbnail.isEmpty()) {
-        entry.thumbnail = entry.saveCover(QImage::fromData(result.imageData().value(EmbeddedImageData::FrontCover)));
+    const auto cover = QImage::fromData(result.imageData().value(EmbeddedImageData::FrontCover));
+    if (!cover.isNull()) {
+        entry.thumbnail = entry.saveCover(cover, entry.thumbnail);
     }
 }
 }
@@ -209,11 +230,43 @@ public:
              * cache this would be a good place to start investigating.
              */
             if (QFileInfo::exists(entry.filename)) {
-                if (BookFormats::isAudiobook(entry.filename)) {
-                    if (!entry.thumbnail.isEmpty() && !QFileInfo::exists(entry.thumbnail)) {
-                        const auto result = extractMetadata(entry.filename, KFileMetaData::ExtractionResult::ExtractImageData);
-                        entry.thumbnail =
-                            entry.saveCover(QImage::fromData(result.imageData().value(KFileMetaData::EmbeddedImageData::FrontCover)), entry.thumbnail);
+                if (mimeDatabase.mimeTypeForFile(entry.filename).name() != "application/epub+zip"_L1) {
+                    const auto previous = entry;
+                    const auto result =
+                        extractMetadata(entry.filename, KFileMetaData::ExtractionResult::ExtractMetaData | KFileMetaData::ExtractionResult::ExtractImageData);
+                    applyMetadata(entry, result);
+                    if (entry.title != previous.title) {
+                        BookDatabase::self().updateEntry(entry.filename, QStringLiteral("title"), entry.title);
+                    }
+                    if (entry.author != previous.author) {
+                        BookDatabase::self().updateEntry(entry.filename, QStringLiteral("author"), entry.author);
+                    }
+                    if (entry.narrator != previous.narrator) {
+                        BookDatabase::self().updateEntry(entry.filename, QStringLiteral("narrator"), entry.narrator);
+                    }
+                    if (entry.series != previous.series) {
+                        BookDatabase::self().updateEntry(entry.filename, QStringLiteral("series"), entry.series);
+                    }
+                    if (entry.seriesNumbers != previous.seriesNumbers) {
+                        BookDatabase::self().updateEntry(entry.filename, QStringLiteral("seriesNumbers"), entry.seriesNumbers);
+                    }
+                    if (entry.publisher != previous.publisher) {
+                        BookDatabase::self().updateEntry(entry.filename, QStringLiteral("publisher"), entry.publisher);
+                    }
+                    if (entry.language != previous.language) {
+                        BookDatabase::self().updateEntry(entry.filename, QStringLiteral("language"), entry.language);
+                    }
+                    if (entry.rights != previous.rights) {
+                        BookDatabase::self().updateEntry(entry.filename, QStringLiteral("rights"), entry.rights);
+                    }
+                    if (entry.description != previous.description) {
+                        BookDatabase::self().updateEntry(entry.filename, QStringLiteral("description"), entry.description);
+                    }
+                    if (entry.genres != previous.genres) {
+                        BookDatabase::self().updateEntry(entry.filename, QStringLiteral("genres"), entry.genres);
+                    }
+                    if (entry.thumbnail != previous.thumbnail) {
+                        BookDatabase::self().updateEntry(entry.filename, QStringLiteral("thumbnail"), entry.thumbnail);
                     }
                 } else if (entry.thumbnail.isEmpty() && mimeDatabase.mimeTypeForFile(entry.filename).name() == "application/epub+zip"_L1) {
                     EPubContainer epub(nullptr);

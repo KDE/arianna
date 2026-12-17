@@ -24,6 +24,7 @@ struct BookEntry {
     Q_PROPERTY(QStringList seriesNumbers MEMBER seriesNumbers CONSTANT)
     Q_PROPERTY(QStringList seriesVolumes MEMBER seriesVolumes CONSTANT)
     Q_PROPERTY(QStringList author MEMBER author CONSTANT)
+    Q_PROPERTY(QStringList narrator MEMBER narrator CONSTANT)
     Q_PROPERTY(QString rights MEMBER rights CONSTANT)
     Q_PROPERTY(QString publisher MEMBER publisher CONSTANT)
     Q_PROPERTY(QDateTime created MEMBER created CONSTANT)
@@ -57,6 +58,7 @@ public:
     QStringList seriesNumbers;
     QStringList seriesVolumes;
     QStringList author;
+    QStringList narrator;
     QString rights;
     QString publisher;
     QDateTime created;
