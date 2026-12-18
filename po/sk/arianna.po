@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: arianna\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-04 00:58+0000\n"
+"POT-Creation-Date: 2026-12-18 00:59+0000\n"
 "PO-Revision-Date: 2023-11-15 18:24+0100\n"
 "Last-Translator: Ferdinand Galko <galko.ferdinand@gmail.com>\n"
 "Language-Team: Slovak <opensuse-translation@opensuse.org>\n"
@@ -56,42 +56,148 @@ msgstr "Nesprávne metadáta, nepodarilo sa získať cestu k metadátam obsahu"
 msgid "Table of Contents"
 msgstr "Obsah"
 
-#: main.cpp:44
+#: main.cpp:46
 #, kde-format
 msgid "Niccolò Venerandi"
 msgstr "Niccolò Venerandi"
 
-#: main.cpp:44 main.cpp:45
+#: main.cpp:46 main.cpp:47
 #, kde-format
 msgid "Maintainer"
 msgstr "Správca"
 
-#: main.cpp:45
+#: main.cpp:47
 #, kde-format
 msgid "Carl Schwan"
 msgstr "Carl Schwan"
 
-#: main.cpp:46
+#: main.cpp:48
 #, kde-format
 msgctxt "NAME OF TRANSLATORS"
 msgid "Your names"
 msgstr "Roman Paholík,Ferdinand Galko"
 
-#: main.cpp:46
+#: main.cpp:48
 #, kde-format
 msgctxt "EMAIL OF TRANSLATORS"
 msgid "Your emails"
 msgstr "wizzardsk@gmail.com,galko.ferdinand@gmail.com"
 
-#: main.cpp:59
+#: main.cpp:61
 #, kde-format
 msgid "E-book reader"
 msgstr "Čítačka e-kníh"
 
-#: main.cpp:60
+#: main.cpp:62
 #, kde-format
 msgid "Book file to open"
 msgstr "Súbor knihy, ktorý sa má otvoriť"
+
+#: qml/AudiobookPage.qml:57
+#, kde-format
+msgctxt "hours, minutes, seconds"
+msgid "%1:%2:%3"
+msgstr ""
+
+#: qml/AudiobookPage.qml:58
+#, kde-format
+msgctxt "minutes, seconds"
+msgid "%1:%2"
+msgstr ""
+
+#: qml/AudiobookPage.qml:125
+#, kde-format
+msgctxt "@action:button"
+msgid "Pause"
+msgstr ""
+
+#: qml/AudiobookPage.qml:125
+#, kde-format
+msgctxt "@action:button"
+msgid "Play"
+msgstr ""
+
+#: qml/AudiobookPage.qml:201
+#, kde-format
+msgid "Listening progress"
+msgstr ""
+
+#: qml/AudiobookPage.qml:207
+#, kde-format
+msgctxt "audiobook time remaining and total duration"
+msgid "%1 left · %2 total"
+msgstr ""
+
+#: qml/AudiobookPage.qml:222
+#, fuzzy, kde-format
+#| msgctxt "@info"
+#| msgid "Could not open this book."
+msgid "Could not play this audiobook. %1"
+msgstr "Túto knihu sa nepodarilo otvoriť."
+
+#: qml/AudiobookPage.qml:233
+#, fuzzy, kde-format
+#| msgctxt "@item:inlistbox"
+#| msgid "Chapter %1"
+msgctxt "@title"
+msgid "Chapters"
+msgstr "Kapitola %1"
+
+#: qml/AudiobookPage.qml:239
+#, kde-format
+msgid "No chapter markers available."
+msgstr ""
+
+#: qml/AudiobookPage.qml:254
+#, fuzzy, kde-format
+#| msgctxt "@item:inlistbox"
+#| msgid "Chapter %1"
+msgctxt "@item"
+msgid "Chapter %1"
+msgstr "Kapitola %1"
+
+#: qml/AudiobookPage.qml:302
+#, kde-format
+msgctxt "@action:button"
+msgid "Back 15 seconds"
+msgstr ""
+
+#: qml/AudiobookPage.qml:323
+#, fuzzy, kde-format
+#| msgctxt "@action:intoolbar"
+#| msgid "Forward in Book"
+msgctxt "@action:button"
+msgid "Forward 30 seconds"
+msgstr "Dopredu v knihe"
+
+#: qml/AudiobookPage.qml:346
+#, kde-format
+msgid "Playback position"
+msgstr ""
+
+#: qml/AudiobookPage.qml:367
+#, kde-format
+msgctxt "@action:button"
+msgid "Playback speed"
+msgstr ""
+
+#: qml/AudiobookPage.qml:385
+#, kde-format
+msgctxt "@item:inmenu playback speed multiplier"
+msgid "%1×"
+msgstr ""
+
+#: qml/AudiobookPage.qml:399
+#, kde-format
+msgctxt "@action:button"
+msgid "Unmute"
+msgstr ""
+
+#: qml/AudiobookPage.qml:399
+#, kde-format
+msgctxt "@action:button"
+msgid "Mute"
+msgstr ""
 
 #: qml/BookDetailsPage.qml:36
 #, kde-format
@@ -99,32 +205,44 @@ msgctxt "@info:title"
 msgid "Book Details"
 msgstr "Podrobnosti o knihe"
 
-#: qml/BookDetailsPage.qml:50
+#: qml/BookDetailsPage.qml:53
 #, kde-format
 msgid "Author:"
 msgstr "Autor:"
 
-#: qml/BookDetailsPage.qml:62
+#: qml/BookDetailsPage.qml:61
+#, kde-format
+msgid "Narrator:"
+msgstr ""
+
+#: qml/BookDetailsPage.qml:69
+#, fuzzy, kde-format
+#| msgctxt "Switch to the listing page showing items grouped by series"
+#| msgid "Series"
+msgid "Series:"
+msgstr "Série"
+
+#: qml/BookDetailsPage.qml:77
 #, kde-format
 msgid "Description:"
 msgstr "Popis:"
 
-#: qml/BookDetailsPage.qml:74
+#: qml/BookDetailsPage.qml:85
 #, kde-format
 msgid "Publisher:"
 msgstr "Vydavateľ:"
 
-#: qml/BookDetailsPage.qml:86
+#: qml/BookDetailsPage.qml:93
 #, kde-format
 msgid "Language:"
 msgstr "Jazyk:"
 
-#: qml/BookDetailsPage.qml:99
+#: qml/BookDetailsPage.qml:102
 #, kde-format
 msgid "Publishing date:"
 msgstr "Dátum vydania:"
 
-#: qml/BookDetailsPage.qml:117
+#: qml/BookDetailsPage.qml:116
 #, kde-format
 msgid "Copyright:"
 msgstr "Autorské práva:"
@@ -187,7 +305,7 @@ msgstr "Otvoriť súbor"
 msgid "Please choose a file"
 msgstr "Prosím, vyberte súbor"
 
-#: qml/EpubViewerPage.qml:211 qml/Main.qml:357
+#: qml/EpubViewerPage.qml:211
 #, kde-format
 msgctxt "@item:inlistbox File format filter"
 msgid "eBook files (%1)"
@@ -351,47 +469,47 @@ msgstr "Nové"
 msgid "Library"
 msgstr "Knižnica"
 
-#: qml/LibraryPage.qml:99
+#: qml/LibraryPage.qml:101
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Book Details"
 msgstr "Podrobnosti o knihe"
 
-#: qml/LibraryPage.qml:111
+#: qml/LibraryPage.qml:113
 #, kde-format
 msgctxt "@info placeholder"
 msgid "Add some books"
 msgstr "Pridať niekoľko kníh"
 
-#: qml/Main.qml:20 qml/Main.qml:295
+#: qml/Main.qml:29 qml/Main.qml:334
 #, kde-format
 msgid "Arianna"
 msgstr "Arianna"
 
-#: qml/Main.qml:107
+#: qml/Main.qml:118
 #, kde-format
 msgctxt "@info:accessibility"
 msgid "Search library"
 msgstr "Hľadať v knižnici"
 
-#: qml/Main.qml:196
+#: qml/Main.qml:207
 #, kde-format
 msgctxt "Switch to the listing page showing the most recently read books"
 msgid "Home"
 msgstr "Domov"
 
-#: qml/Main.qml:200
+#: qml/Main.qml:211
 #, kde-format
 msgid "Home"
 msgstr "Domov"
 
-#: qml/Main.qml:203
+#: qml/Main.qml:214
 #, kde-format
 msgctxt "Switch to the listing page showing the most recently discovered books"
 msgid "Recently Added Books"
 msgstr "Nedávno pridané knihy"
 
-#: qml/Main.qml:209
+#: qml/Main.qml:220
 #, kde-format
 msgctxt ""
 "Open a book from somewhere on disk (uses the open dialog, or a drilldown on "
@@ -399,13 +517,13 @@ msgctxt ""
 msgid "Open Other..."
 msgstr "Otvoriť inú..."
 
-#: qml/Main.qml:217
+#: qml/Main.qml:228
 #, kde-format
 msgctxt "Open the settings page"
 msgid "Settings"
 msgstr "Nastavenia"
 
-#: qml/Main.qml:226
+#: qml/Main.qml:237
 #, kde-format
 msgctxt ""
 "Heading for switching to listing page showing items grouped by some "
@@ -413,57 +531,65 @@ msgctxt ""
 msgid "Group By"
 msgstr "Zoskupiť podľa"
 
-#: qml/Main.qml:229
+#: qml/Main.qml:240
 #, kde-format
 msgctxt "Switch to the listing page showing items grouped by author"
 msgid "Author"
 msgstr "Autor"
 
-#: qml/Main.qml:235
+#: qml/Main.qml:246
 #, kde-format
 msgctxt "Switch to the listing page showing items grouped by series"
 msgid "Series"
 msgstr "Série"
 
-#: qml/Main.qml:237
+#: qml/Main.qml:248
 #, kde-format
 msgctxt "Title of the page with books grouped by what series they are in"
 msgid "Group by Series"
 msgstr "Zoskupiť podľa sérií"
 
-#: qml/Main.qml:241
+#: qml/Main.qml:252
 #, kde-format
 msgctxt "Switch to the listing page showing items grouped by publisher"
 msgid "Publisher"
 msgstr "Vydavateľ"
 
-#: qml/Main.qml:247
+#: qml/Main.qml:258
 #, kde-format
 msgctxt "Switch to the listing page showing items grouped by genres"
 msgid "Keywords"
 msgstr "Kľúčové slová"
 
-#: qml/Main.qml:249
+#: qml/Main.qml:260
 #, kde-format
 msgctxt "Title of the page with books grouped by genres"
 msgid "Group by Genres"
 msgstr "Zoskupiť podľa žánrov"
 
-#: qml/Main.qml:327 qml/SettingsPage.qml:17
+#: qml/Main.qml:366 qml/SettingsPage.qml:17
 #, kde-format
 msgid "Settings"
 msgstr "Nastavenia"
 
-#: qml/Main.qml:335
+#: qml/Main.qml:374
 #, kde-format
 msgctxt "@action:button"
 msgid "Add Books…"
 msgstr "Pridať knihu..."
 
-#: qml/Main.qml:356
+#: qml/Main.qml:395
 #, kde-format
 msgid "Please choose files"
 msgstr "Prosím, vyberte súbor"
+
+#: qml/Main.qml:396
+#, fuzzy, kde-format
+#| msgctxt "@item:inlistbox File format filter"
+#| msgid "eBook files (%1)"
+msgctxt "@item:inlistbox File format filter"
+msgid "Book files (%1)"
+msgstr "Súbory e-kníh (%1)"
 
 #: qml/SearchModel.qml:38
 #, kde-format
