@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: arianna\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-18 00:59+0000\n"
-"PO-Revision-Date: 2026-12-05 00:20+0100\n"
+"PO-Revision-Date: 2026-12-18 21:55+0100\n"
 "Last-Translator: Eloy Cuadra <ecuadra@eloihr.net>\n"
 "Language-Team: Spanish <kde-l10n-es@kde.org>\n"
 "Language: es\n"
@@ -16,7 +16,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Lokalize 26.08.3\n"
+"X-Generator: Lokalize 26.12.0\n"
 
 #: epubcontainer.cpp:38
 #, kde-format
@@ -101,61 +101,55 @@ msgstr "Archivo de libro a abrir"
 #, kde-format
 msgctxt "hours, minutes, seconds"
 msgid "%1:%2:%3"
-msgstr ""
+msgstr "%1:%2:%3"
 
 #: qml/AudiobookPage.qml:58
 #, kde-format
 msgctxt "minutes, seconds"
 msgid "%1:%2"
-msgstr ""
+msgstr "%1:%2"
 
 #: qml/AudiobookPage.qml:125
 #, kde-format
 msgctxt "@action:button"
 msgid "Pause"
-msgstr ""
+msgstr "Pausar"
 
 #: qml/AudiobookPage.qml:125
 #, kde-format
 msgctxt "@action:button"
 msgid "Play"
-msgstr ""
+msgstr "Reproducir"
 
 #: qml/AudiobookPage.qml:201
 #, kde-format
 msgid "Listening progress"
-msgstr ""
+msgstr "Avance de escucha"
 
 #: qml/AudiobookPage.qml:207
 #, kde-format
 msgctxt "audiobook time remaining and total duration"
 msgid "%1 left · %2 total"
-msgstr ""
+msgstr "%1 pendiente · %2 total"
 
 #: qml/AudiobookPage.qml:222
-#, fuzzy, kde-format
-#| msgctxt "@info"
-#| msgid "Could not open this book."
+#, kde-format
 msgid "Could not play this audiobook. %1"
-msgstr "No se ha podido abrir este libro."
+msgstr "No se ha podido reproducir este audiolibro. %1"
 
 #: qml/AudiobookPage.qml:233
-#, fuzzy, kde-format
-#| msgctxt "@item:inlistbox"
-#| msgid "Chapter %1"
+#, kde-format
 msgctxt "@title"
 msgid "Chapters"
-msgstr "Capítulo %1"
+msgstr "Capítulos"
 
 #: qml/AudiobookPage.qml:239
 #, kde-format
 msgid "No chapter markers available."
-msgstr ""
+msgstr "No hay marcadores de capítulo disponibles."
 
 #: qml/AudiobookPage.qml:254
-#, fuzzy, kde-format
-#| msgctxt "@item:inlistbox"
-#| msgid "Chapter %1"
+#, kde-format
 msgctxt "@item"
 msgid "Chapter %1"
 msgstr "Capítulo %1"
@@ -164,44 +158,42 @@ msgstr "Capítulo %1"
 #, kde-format
 msgctxt "@action:button"
 msgid "Back 15 seconds"
-msgstr ""
+msgstr "Retroceder 15 segundos"
 
 #: qml/AudiobookPage.qml:323
-#, fuzzy, kde-format
-#| msgctxt "@action:intoolbar"
-#| msgid "Forward in Book"
+#, kde-format
 msgctxt "@action:button"
 msgid "Forward 30 seconds"
-msgstr "Avanzar en el libro"
+msgstr "Avanzar 30 segundos"
 
 #: qml/AudiobookPage.qml:346
 #, kde-format
 msgid "Playback position"
-msgstr ""
+msgstr "Posición de reproducción"
 
 #: qml/AudiobookPage.qml:367
 #, kde-format
 msgctxt "@action:button"
 msgid "Playback speed"
-msgstr ""
+msgstr "Velocidad de reproducción"
 
 #: qml/AudiobookPage.qml:385
 #, kde-format
 msgctxt "@item:inmenu playback speed multiplier"
 msgid "%1×"
-msgstr ""
+msgstr "×%1"
 
 #: qml/AudiobookPage.qml:399
 #, kde-format
 msgctxt "@action:button"
 msgid "Unmute"
-msgstr ""
+msgstr "Restaurar sonido"
 
 #: qml/AudiobookPage.qml:399
 #, kde-format
 msgctxt "@action:button"
 msgid "Mute"
-msgstr ""
+msgstr "Silenciar"
 
 #: qml/BookDetailsPage.qml:36
 #, kde-format
@@ -217,14 +209,12 @@ msgstr "Autor:"
 #: qml/BookDetailsPage.qml:61
 #, kde-format
 msgid "Narrator:"
-msgstr ""
+msgstr "Narrador:"
 
 #: qml/BookDetailsPage.qml:69
-#, fuzzy, kde-format
-#| msgctxt "Switch to the listing page showing items grouped by series"
-#| msgid "Series"
+#, kde-format
 msgid "Series:"
-msgstr "Serie"
+msgstr "Serie:"
 
 #: qml/BookDetailsPage.qml:77
 #, kde-format
@@ -588,12 +578,10 @@ msgid "Please choose files"
 msgstr "Escoja archivos"
 
 #: qml/Main.qml:396
-#, fuzzy, kde-format
-#| msgctxt "@item:inlistbox File format filter"
-#| msgid "eBook files (%1)"
+#, kde-format
 msgctxt "@item:inlistbox File format filter"
 msgid "Book files (%1)"
-msgstr "Archivos de libros electrónicos (%1)"
+msgstr "Archivos de libros (%1)"
 
 #: qml/SearchModel.qml:38
 #, kde-format

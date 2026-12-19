@@ -11,7 +11,7 @@ msgstr ""
 "Project-Id-Version: arianna\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-18 00:59+0000\n"
-"PO-Revision-Date: 2026-12-04 10:01+0100\n"
+"PO-Revision-Date: 2026-12-18 12:41+0100\n"
 "Last-Translator: Josep M. Ferrer <txemaq@gmail.com>\n"
 "Language-Team: Catalan <kde-i18n-ca@kde.org>\n"
 "Language: ca\n"
@@ -104,61 +104,55 @@ msgstr "Fitxer de llibre a obrir"
 #, kde-format
 msgctxt "hours, minutes, seconds"
 msgid "%1:%2:%3"
-msgstr ""
+msgstr "%1:%2:%3"
 
 #: qml/AudiobookPage.qml:58
 #, kde-format
 msgctxt "minutes, seconds"
 msgid "%1:%2"
-msgstr ""
+msgstr "%1:%2"
 
 #: qml/AudiobookPage.qml:125
 #, kde-format
 msgctxt "@action:button"
 msgid "Pause"
-msgstr ""
+msgstr "Pausa"
 
 #: qml/AudiobookPage.qml:125
 #, kde-format
 msgctxt "@action:button"
 msgid "Play"
-msgstr ""
+msgstr "Reprodueix"
 
 #: qml/AudiobookPage.qml:201
 #, kde-format
 msgid "Listening progress"
-msgstr ""
+msgstr "Progrés de l'audició"
 
 #: qml/AudiobookPage.qml:207
 #, kde-format
 msgctxt "audiobook time remaining and total duration"
 msgid "%1 left · %2 total"
-msgstr ""
+msgstr "Queda %1 · total %2"
 
 #: qml/AudiobookPage.qml:222
-#, fuzzy, kde-format
-#| msgctxt "@info"
-#| msgid "Could not open this book."
+#, kde-format
 msgid "Could not play this audiobook. %1"
-msgstr "No s'ha pogut obrir aquest llibre."
+msgstr "No s'ha pogut reproduir aquest audiollibre. %1"
 
 #: qml/AudiobookPage.qml:233
-#, fuzzy, kde-format
-#| msgctxt "@item:inlistbox"
-#| msgid "Chapter %1"
+#, kde-format
 msgctxt "@title"
 msgid "Chapters"
-msgstr "Capítol %1"
+msgstr "Capítols"
 
 #: qml/AudiobookPage.qml:239
 #, kde-format
 msgid "No chapter markers available."
-msgstr ""
+msgstr "No hi ha disponible els marcadors de capítols."
 
 #: qml/AudiobookPage.qml:254
-#, fuzzy, kde-format
-#| msgctxt "@item:inlistbox"
-#| msgid "Chapter %1"
+#, kde-format
 msgctxt "@item"
 msgid "Chapter %1"
 msgstr "Capítol %1"
@@ -167,44 +161,42 @@ msgstr "Capítol %1"
 #, kde-format
 msgctxt "@action:button"
 msgid "Back 15 seconds"
-msgstr ""
+msgstr "Enrere 15 segons"
 
 #: qml/AudiobookPage.qml:323
-#, fuzzy, kde-format
-#| msgctxt "@action:intoolbar"
-#| msgid "Forward in Book"
+#, kde-format
 msgctxt "@action:button"
 msgid "Forward 30 seconds"
-msgstr "Endavant en el llibre"
+msgstr "Avança 30 segons"
 
 #: qml/AudiobookPage.qml:346
 #, kde-format
 msgid "Playback position"
-msgstr ""
+msgstr "Posició de reproducció"
 
 #: qml/AudiobookPage.qml:367
 #, kde-format
 msgctxt "@action:button"
 msgid "Playback speed"
-msgstr ""
+msgstr "Velocitat de reproducció"
 
 #: qml/AudiobookPage.qml:385
 #, kde-format
 msgctxt "@item:inmenu playback speed multiplier"
 msgid "%1×"
-msgstr ""
+msgstr "%1×"
 
 #: qml/AudiobookPage.qml:399
 #, kde-format
 msgctxt "@action:button"
 msgid "Unmute"
-msgstr ""
+msgstr "Activa el so"
 
 #: qml/AudiobookPage.qml:399
 #, kde-format
 msgctxt "@action:button"
 msgid "Mute"
-msgstr ""
+msgstr "Silencia"
 
 #: qml/BookDetailsPage.qml:36
 #, kde-format
@@ -220,14 +212,12 @@ msgstr "Autor:"
 #: qml/BookDetailsPage.qml:61
 #, kde-format
 msgid "Narrator:"
-msgstr ""
+msgstr "Narrador:"
 
 #: qml/BookDetailsPage.qml:69
-#, fuzzy, kde-format
-#| msgctxt "Switch to the listing page showing items grouped by series"
-#| msgid "Series"
+#, kde-format
 msgid "Series:"
-msgstr "Sèries"
+msgstr "Sèrie:"
 
 #: qml/BookDetailsPage.qml:77
 #, kde-format
@@ -591,12 +581,10 @@ msgid "Please choose files"
 msgstr "Trieu fitxers"
 
 #: qml/Main.qml:396
-#, fuzzy, kde-format
-#| msgctxt "@item:inlistbox File format filter"
-#| msgid "eBook files (%1)"
+#, kde-format
 msgctxt "@item:inlistbox File format filter"
 msgid "Book files (%1)"
-msgstr "Fitxers eBook (%1)"
+msgstr "Fitxers de llibre (%1)"
 
 #: qml/SearchModel.qml:38
 #, kde-format
