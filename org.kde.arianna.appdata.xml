@@ -69,7 +69,7 @@
   <summary xml:lang="ko">전자책 리더</summary>
   <summary xml:lang="lt">El. knygų skaitytuvė</summary>
   <summary xml:lang="lv">E-grāmatu lasītājs</summary>
-  <summary xml:lang="nl">E-book-lezer</summary>
+  <summary xml:lang="nl">EBook-lezer</summary>
   <summary xml:lang="pl">Czytnik Ebooków</summary>
   <summary xml:lang="pt-BR">Leitor de ebook</summary>
   <summary xml:lang="ru">Приложение для чтения электронных книг</summary>
@@ -159,6 +159,15 @@
     <release version="27.03.70" type="snapshot">
       <description>
         <p>Added support for M4B audiobooks with a built-in player, improved metadata extraction, navigation history, faster in-book search and quote image export.</p>
+        <p xml:lang="ca">S'ha afegit la implementació per als audiollibres M4B amb un reproductor incorporat, extracció de metadades millorada, historial de navegació, cerca més ràpida en llibres i exportació d'imatges de cites.</p>
+        <p xml:lang="cs">Přidána podpora pro audioknihy ve formátu M4B s integrovaným přehrávačem, vylepšené získávání metadat, historie navigace, rychlejší vyhledávání v knize a export obrázků citátů.</p>
+        <p xml:lang="es">Añadida compatibilidad con audiolibros M4B con un reproductor integrado, mejoras en la extracción de metadatos, historial de navegación, búsqueda en archivos más rápida y exportación de imágenes de citas.</p>
+        <p xml:lang="nl">Ondersteuning toegevoegd voor M4B-luisterboeken met een ingebouwde speler; verbeterde extractie van metagegevens, navigatiegeschiedenis, snellere zoekfunctie binnen boeken en export van citaten als afbeelding.</p>
+        <p xml:lang="pt-BR">Adicionado suporte a audiolivros no formato M4B com um reprodutor integrado; aprimorados a extração de metadados, o histórico de navegação, a busca dentro dos livros e a exportação de imagens de citações.</p>
+        <p xml:lang="ru">Добавлены поддержка аудиокниг M4B со встроенным проигрывателем, история переходов, экспорт цитат в виде изображений; улучшено извлечение метаданных и ускорен поиск по книге.</p>
+        <p xml:lang="sl">Dodana podpora za zvočne knjige M4B z vgrajenim predvajalnikom, izboljšano ekstrakcijo metapodatkov, zgodovino navigacije, hitrejše iskanje v knjigi in izvoz citiranih slik.</p>
+        <p xml:lang="tr">Yerleşik çalar, iyileştirilmiş üst veri çıkarma, dolaşma geçmişi, daha hızlı kitap içi arama ve alıntı görseli aktarımı ile M4B sesli kitaplar için destek eklendi.</p>
+        <p xml:lang="uk">Додано підтримку звукових книг у форматі M4B із вбудованим програвачем, покращено вилучення метаданих, журнал навігації, прискорено пошук усередині книг, а також додано можливість експорту цитат у вигляді зображень.</p>
       </description>
     </release>
     <release version="26.12.0" date="2026-12-10">
