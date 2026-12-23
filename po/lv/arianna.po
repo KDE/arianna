@@ -2,13 +2,14 @@
 # This file is distributed under the same license as the arianna package.
 #
 # SPDX-FileCopyrightText: 2024, 2025 Toms Trasūns <toms.trasuns@posteo.net>
+# SPDX-FileCopyrightText: 2026 Rihards Priedītis <rprieditis@gmail.com>
 msgid ""
 msgstr ""
 "Project-Id-Version: arianna\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-18 00:59+0000\n"
-"PO-Revision-Date: 2025-11-18 19:18+0200\n"
-"Last-Translator: Toms Trasuns <toms.trasuns@posteo.net>\n"
+"PO-Revision-Date: 2026-12-20 12:23+0200\n"
+"Last-Translator: Rihards Priedītis <rprieditis@gmail.com>\n"
 "Language-Team: Latvian <kde-i18n-doc@kde.org>\n"
 "Language: lv\n"
 "MIME-Version: 1.0\n"
@@ -51,7 +52,7 @@ msgstr "Neizdevās atrast un izmantot satura datnes"
 #: epubcontainer.cpp:179
 #, kde-format
 msgid "Malformed metadata, unable to get content metadata path"
-msgstr "Nekorekti metadati — neizdodas iegūt ceļu uz satura metadatiem"
+msgstr "Nepareizi metadati — neizdodas iegūt ceļu uz satura metadatiem"
 
 #: epubcontainer.cpp:224
 #, kde-format
@@ -86,114 +87,112 @@ msgid "Your emails"
 msgstr "toms.trasuns@posteo.net"
 
 #: main.cpp:61
-#, fuzzy, kde-format
-#| msgid "Epub reader"
+#, kde-format
 msgid "E-book reader"
-msgstr "„Epub“ datņu lasītājs"
+msgstr "E-grāmatu lasītājs"
 
 #: main.cpp:62
-#, fuzzy, kde-format
-#| msgid "Epub file to open"
+#, kde-format
 msgid "Book file to open"
-msgstr "Atveramā „Epub“ datne"
+msgstr "Atveramā grāmatas datne"
 
 #: qml/AudiobookPage.qml:57
 #, kde-format
 msgctxt "hours, minutes, seconds"
 msgid "%1:%2:%3"
-msgstr ""
+msgstr "%1:%2:%3"
 
 #: qml/AudiobookPage.qml:58
 #, kde-format
 msgctxt "minutes, seconds"
 msgid "%1:%2"
-msgstr ""
+msgstr "%1:%2"
 
 #: qml/AudiobookPage.qml:125
 #, kde-format
 msgctxt "@action:button"
 msgid "Pause"
-msgstr ""
+msgstr "Pauzēt"
 
 #: qml/AudiobookPage.qml:125
 #, kde-format
 msgctxt "@action:button"
 msgid "Play"
-msgstr ""
+msgstr "Atskaņot"
 
 #: qml/AudiobookPage.qml:201
 #, kde-format
 msgid "Listening progress"
-msgstr ""
+msgstr "Klausīšanās progress"
 
 #: qml/AudiobookPage.qml:207
 #, kde-format
 msgctxt "audiobook time remaining and total duration"
 msgid "%1 left · %2 total"
-msgstr ""
+msgstr "Atlicis %1 · kopā %2"
 
 #: qml/AudiobookPage.qml:222
 #, kde-format
 msgid "Could not play this audiobook. %1"
-msgstr ""
+msgstr "Šo audiogrāmatu neizdevās atskaņot. %1"
 
 #: qml/AudiobookPage.qml:233
 #, kde-format
 msgctxt "@title"
 msgid "Chapters"
-msgstr ""
+msgstr "Nodaļas"
 
 #: qml/AudiobookPage.qml:239
 #, kde-format
 msgid "No chapter markers available."
-msgstr ""
+msgstr "Nodaļu atzīmes nav pieejamas."
 
 #: qml/AudiobookPage.qml:254
 #, kde-format
 msgctxt "@item"
 msgid "Chapter %1"
-msgstr ""
+msgstr "%1. nodaļa"
 
 #: qml/AudiobookPage.qml:302
 #, kde-format
 msgctxt "@action:button"
 msgid "Back 15 seconds"
-msgstr ""
+msgstr "Atpakaļ par 15 sekundēm"
 
 #: qml/AudiobookPage.qml:323
 #, kde-format
 msgctxt "@action:button"
 msgid "Forward 30 seconds"
-msgstr ""
+msgstr "Uz priekšu par 30 sekundēm"
 
 #: qml/AudiobookPage.qml:346
 #, kde-format
 msgid "Playback position"
-msgstr ""
+msgstr "Atskaņošanas pozīcija"
 
 #: qml/AudiobookPage.qml:367
 #, kde-format
 msgctxt "@action:button"
 msgid "Playback speed"
-msgstr ""
+msgstr "Atskaņošanas ātrums"
 
 #: qml/AudiobookPage.qml:385
 #, kde-format
 msgctxt "@item:inmenu playback speed multiplier"
 msgid "%1×"
-msgstr ""
+msgstr "%1×"
 
 #: qml/AudiobookPage.qml:399
 #, kde-format
 msgctxt "@action:button"
 msgid "Unmute"
-msgstr ""
+msgstr "Atjaunot skaņu"
 
 #: qml/AudiobookPage.qml:399
 #, kde-format
 msgctxt "@action:button"
 msgid "Mute"
-msgstr ""
+msgstr "Apklusināt"
 
 #: qml/BookDetailsPage.qml:36
 #, kde-format
@@ -209,14 +208,12 @@ msgstr "Autors:"
 #: qml/BookDetailsPage.qml:61
 #, kde-format
 msgid "Narrator:"
-msgstr ""
+msgstr "Lasītājs:"
 
 #: qml/BookDetailsPage.qml:69
-#, fuzzy, kde-format
-#| msgctxt "Switch to the listing page showing items grouped by series"
-#| msgid "Series"
+#, kde-format
 msgid "Series:"
-msgstr "Sērija"
+msgstr "Sērija:"
 
 #: qml/BookDetailsPage.qml:77
 #, kde-format
@@ -249,33 +246,31 @@ msgid "Color theme"
 msgstr "Krāsu motīvs"
 
 #: qml/EpubViewerPage.qml:89
-#, fuzzy, kde-format
-#| msgctxt "@action:intoolbar"
-#| msgid "Search"
+#, kde-format
 msgid "Searching…"
-msgstr "Meklēt"
+msgstr "Meklē…"
 
 #: qml/EpubViewerPage.qml:91
 #, kde-format
 msgid "Could not search this book"
-msgstr ""
+msgstr "Šajā grāmatā neizdevās meklēt"
 
 #: qml/EpubViewerPage.qml:93
 #, kde-format
 msgid "No search results"
-msgstr "Neko neatrada"
+msgstr "Nav meklēšanas rezultātu"
 
 #: qml/EpubViewerPage.qml:140
 #, kde-format
 msgctxt "@action:intoolbar"
 msgid "Back in Book"
-msgstr ""
+msgstr "Atpakaļ grāmatā"
 
 #: qml/EpubViewerPage.qml:147
 #, kde-format
 msgctxt "@action:intoolbar"
 msgid "Forward in Book"
-msgstr ""
+msgstr "Uz priekšu grāmatā"
 
 #: qml/EpubViewerPage.qml:154
 #, kde-format
@@ -307,7 +302,7 @@ msgstr "Izvēlieties datni"
 #, kde-format
 msgctxt "@item:inlistbox File format filter"
 msgid "eBook files (%1)"
-msgstr ""
+msgstr "E-grāmatu datnes (%1)"
 
 #: qml/EpubViewerPage.qml:262
 #, kde-format
@@ -317,36 +312,36 @@ msgstr "Kopēt"
 #: qml/EpubViewerPage.qml:268
 #, kde-format
 msgid "Find"
-msgstr "Atrast"
+msgstr "Meklēt"
 
 #: qml/EpubViewerPage.qml:278
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Export Quote as Image…"
-msgstr ""
+msgstr "Eksportēt citātu kā attēlu…"
 
 #: qml/EpubViewerPage.qml:296
 #, kde-format
 msgctxt "@title:window"
 msgid "Export Quote as Image"
-msgstr ""
+msgstr "Eksportēt citātu kā attēlu"
 
 #: qml/EpubViewerPage.qml:299
 #, kde-format
 msgctxt "@item:inlistbox File format filter"
 msgid "PNG images (*.png)"
-msgstr ""
+msgstr "PNG attēli (*.png)"
 
 #: qml/EpubViewerPage.qml:334
 #, kde-format
 msgctxt "Book reading progress"
 msgid "%1%"
-msgstr "%1%"
+msgstr "%1 %"
 
 #: qml/EpubViewerPage.qml:354
 #, kde-format
 msgid "Time left in chapter:"
-msgstr "Atlikušais laiks nodaļai"
+msgstr "Atlikušais laiks nodaļā:"
 
 #: qml/EpubViewerPage.qml:355 qml/EpubViewerPage.qml:359
 #, kde-format
@@ -356,7 +351,7 @@ msgstr "Ielādē"
 #: qml/EpubViewerPage.qml:358
 #, kde-format
 msgid "Time left in book:"
-msgstr "Atlikušais laiks grāmatai"
+msgstr "Atlikušais laiks grāmatā:"
 
 #: qml/EpubViewerPage.qml:369
 #, kde-format
@@ -442,19 +437,19 @@ msgstr "Iet uz bibliogrāfiju"
 #, kde-format
 msgctxt "@info"
 msgid "Could not open this book."
-msgstr ""
+msgstr "Šo grāmatu neizdevās atvērt."
 
 #: qml/EpubViewerPage.qml:485
 #, kde-format
 msgctxt "@info"
 msgid "Quote image saved."
-msgstr ""
+msgstr "Citāta attēls saglabāts."
 
 #: qml/EpubViewerPage.qml:487
 #, kde-format
 msgctxt "@info"
 msgid "Could not save the quote image."
-msgstr ""
+msgstr "Citāta attēlu neizdevās saglabāt."
 
 #: qml/GridBrowserDelegate.qml:147
 #, kde-format
@@ -488,7 +483,7 @@ msgstr "Arianna"
 #, kde-format
 msgctxt "@info:accessibility"
 msgid "Search library"
-msgstr ""
+msgstr "Meklēt bibliotēkā"
 
 #: qml/Main.qml:207
 #, kde-format
@@ -527,7 +522,7 @@ msgctxt ""
 "Heading for switching to listing page showing items grouped by some "
 "properties"
 msgid "Group By"
-msgstr "Kārtot pēc"
+msgstr "Grupēt pēc"
 
 #: qml/Main.qml:240
 #, kde-format
@@ -545,7 +540,7 @@ msgstr "Sērija"
 #, kde-format
 msgctxt "Title of the page with books grouped by what series they are in"
 msgid "Group by Series"
-msgstr "Sakārtots pēc sērijas"
+msgstr "Grupēts pēc sērijas"
 
 #: qml/Main.qml:252
 #, kde-format
@@ -563,7 +558,7 @@ msgstr "Atslēgas vārdi"
 #, kde-format
 msgctxt "Title of the page with books grouped by genres"
 msgid "Group by Genres"
-msgstr "Sakārtots pēc žanra"
+msgstr "Grupēts pēc žanra"
 
 #: qml/Main.qml:366 qml/SettingsPage.qml:17
 #, kde-format
@@ -582,17 +577,16 @@ msgid "Please choose files"
 msgstr "Izvēlieties datnes"
 
 #: qml/Main.qml:396
-#, fuzzy, kde-format
-#| msgid "Epub file to open"
+#, kde-format
 msgctxt "@item:inlistbox File format filter"
 msgid "Book files (%1)"
-msgstr "Atveramā „Epub“ datne"
+msgstr "Grāmatu datnes (%1)"
 
 #: qml/SearchModel.qml:38
 #, kde-format
 msgctxt "@item:inlistbox"
 msgid "Chapter %1"
-msgstr ""
+msgstr "%1. nodaļa"
 
 #: qml/SettingsPage.qml:20
 #, kde-format
@@ -647,12 +641,12 @@ msgstr "Dalīt zilbēs pārnešanai"
 #: qml/SettingsPage.qml:120
 #, kde-format
 msgid "Line height:"
-msgstr "Rindiņas augstums"
+msgstr "Rindiņas augstums:"
 
 #: qml/SettingsPage.qml:137
 #, kde-format
 msgid "Brightness:"
-msgstr "Gaišums:"
+msgstr "Spilgtums:"
 
 #: qml/SettingsPage.qml:155
 #, kde-format
