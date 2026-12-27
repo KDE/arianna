@@ -209,11 +209,9 @@ msgid "Narrator:"
 msgstr ""
 
 #: qml/BookDetailsPage.qml:69
-#, fuzzy, kde-format
-#| msgctxt "Switch to the listing page showing items grouped by series"
-#| msgid "Series"
+#, kde-format
 msgid "Series:"
-msgstr "系列"
+msgstr ""
 
 #: qml/BookDetailsPage.qml:77
 #, kde-format
