@@ -172,6 +172,7 @@
         <p xml:lang="sl">Dodana podpora za zvočne knjige M4B z vgrajenim predvajalnikom, izboljšano ekstrakcijo metapodatkov, zgodovino navigacije, hitrejše iskanje v knjigi in izvoz citiranih slik.</p>
         <p xml:lang="tr">Yerleşik çalar, iyileştirilmiş üst veri çıkarma, dolaşma geçmişi, daha hızlı kitap içi arama ve alıntı görseli aktarımı ile M4B sesli kitaplar için destek eklendi.</p>
         <p xml:lang="uk">Додано підтримку звукових книг у форматі M4B із вбудованим програвачем, покращено вилучення метаданих, журнал навігації, прискорено пошук усередині книг, а також додано можливість експорту цитат у вигляді зображень.</p>
+        <p xml:lang="zh-CN">增加了对带内置播放器的 M4B 有声书的支持，改进了元数据提取、导航历史记录、书内搜索速度和引用图像导出。</p>
       </description>
     </release>
     <release version="26.12.0" date="2026-12-10">
